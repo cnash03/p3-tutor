@@ -1,0 +1,16 @@
+{
+  "id": "0001",
+  "items": [
+    {"id": "q1", "answer": "b",
+     "rationale": "Sharp sugar crystals cut air pockets into the solid butter as it's beaten. Baking soda (a) and steam (c) only inflate bubbles that are already there in the oven; they don't make new ones.",
+     "distractors": {"a": "M3", "c": "M3", "d": "M4"}},
+    {"id": "q2", "answer": 65, "tolerance": 5,
+     "rationale": "About 65°F: soft enough to dent but still solid. Anything in the 60s counts. Warmer butter starts to melt and turn greasy, can't hold air pockets, and the cookie loses lift and spreads more."},
+    {"id": "q3",
+     "answer": "Longer creaming traps more air bubbles, and leavening gas and steam only inflate bubbles that are already there, so more bubbles means more rise and a lighter, cakier cookie; creaming less traps fewer bubbles, so the cookie is denser and chewier.",
+     "accepted": [
+       "Creaming puts air in the dough and the leaveners just blow up those bubbles, so more creaming means more rise and a cakey cookie and less creaming means a dense, chewy one."
+     ],
+     "rationale": "Full credit needs both halves (longer means more air, so cakier; shorter means less air, so chewier) and the reason creaming time matters: leaveners and steam only inflate existing bubbles. Giving only the 'longer' half, or leaving out why, is partial."}
+  ]
+}

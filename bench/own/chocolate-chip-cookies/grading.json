@@ -1,0 +1,13 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {"id": "q1", "verdict": "correct", "misconception": null,
+       "why": "Picked b, the keyed option: the sugar crystals cut the air pockets into the butter."},
+      {"id": "q2", "verdict": "wrong", "misconception": null,
+       "why": "80°F is outside the 60s range. Butter that warm is starting to melt and turn greasy, so it can't hold air pockets and the cookie loses lift and spreads more. Right that it should be soft, but not that soft, and a number item gets no partial credit."},
+      {"id": "q3", "verdict": "partial", "misconception": null,
+       "why": "Gets the cause and effect for creaming longer (more air, more rise, cakier) but leaves out two things: that leaveners only inflate bubbles already there, and the other half of the question, that creaming less gives a denser, chewier cookie."}
+    ]
+  }
+}

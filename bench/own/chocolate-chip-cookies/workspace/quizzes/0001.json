@@ -1,0 +1,20 @@
+    {
+  "id": "0001",
+  "objective": "O1",
+  "title": "Creaming butter and sugar",
+  "items": [
+    {"id": "q1", "type": "mcq", "objective": "O1",
+     "stem": "When you cream butter and sugar, what actually creates the tiny air bubbles?",
+     "options": [
+       {"id": "a", "text": "The baking soda reacting with the butter"},
+       {"id": "b", "text": "The sugar crystals cutting pockets into the fat as it's beaten"},
+       {"id": "c", "text": "Water in the butter turning to steam"},
+       {"id": "d", "text": "The eggs trapping air"}
+     ]},
+    {"id": "q2", "type": "numeric", "objective": "O1",
+     "stem": "About what temperature should butter be for creaming?",
+     "unit": "°F"},
+    {"id": "q3", "type": "short", "objective": "O1",
+     "stem": "Why does creaming longer make a cakier cookie, and creaming less make a chewier one?"}
+  ]
+}

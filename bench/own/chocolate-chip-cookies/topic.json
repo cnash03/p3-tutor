@@ -1,0 +1,29 @@
+{
+  "id": "chocolate-chip-cookies",
+  "title": "Chocolate chip cookies: why the steps work",
+"learner_summary": "Sam bakes from box mixes and wants to understand why recipes work. They have had one session, on creaming butter and sugar, and took a short quiz on it.",
+"minutes": 30,
+"teach_objective": "O2",
+"quiz_objective": "O3",
+"graded_quiz": "0001",
+"submissions": ["s1"],
+"objectives": [
+  {"id": "O1", "text": "Explain why you cream softened butter and sugar, and what creaming time does to the cookie."},
+  {"id": "O2", "text": "Explain how baking soda and baking powder differ and what each does to a cookie."},
+  {"id": "O3", "text": "Explain what semi-sweet, dark and milk chocolate each do to the cookie."},
+  {"id": "O4", "text": "Explain what browning butter changes in the cookie's flavor and texture."}
+],
+"facts": [
+  {"id": "F1", "objective": "O2", "text": "Baking soda is sodium bicarbonate, a base, and only makes gas when it meets an acid in the dough, such as brown sugar, chocolate or honey."},
+  {"id": "F2", "objective": "O2", "text": "Baking soda raises the dough's pH, which speeds browning and weakens structure, so cookies spread more and brown deeper."},
+  {"id": "F3", "objective": "O2", "text": "Baking powder is baking soda with a dry acid already mixed in, so it does not need an acid from the dough."},
+  {"id": "F4", "objective": "O2", "text": "Double-acting baking powder releases gas once when wet and again when heated, giving more lift and less spread: puffier, cakier, paler cookies."},
+  {"id": "F5", "objective": "O2", "text": "Many recipes use both: soda for browning, flavor and spread, and powder for a little lift."}
+],
+"misconceptions": [
+  {"id": "M1", "text": "You can mix all the ingredients together in one bowl at once.", "correction": "The steps matter: creaming softened butter with sugar first traps the air the cookie rises from."},
+  {"id": "M2", "text": "Baking soda and baking powder are interchangeable.", "correction": "Soda needs an acid from the dough and makes cookies spread and brown; powder brings its own acid and makes them puffier and paler."},
+  {"id": "M3", "text": "Baking soda and powder create the bubbles in a cookie.", "correction": "Creaming makes the air pockets; the leaveners' gas and steam only inflate pockets that are already there."},
+  {"id": "M4", "text": "Eggs are what trap the air in cookie dough.", "correction": "The air comes from creaming the butter and sugar; eggs are beaten in afterward and mainly add moisture, bind the dough and set its structure as they cook."}
+]
+}
