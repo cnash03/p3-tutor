@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "What separates a workflow from an agent is who decides the next step: here the code fixes the order, so it is a workflow, even though a model does the work inside each step. b is tempting if you treat 'several model calls' as 'agent'; it is wrong because an agent is defined by the model choosing the path, not by the number of calls. c is tempting if you think varied inputs call for an agent; it is wrong because the order of steps is the same for every input. d is tempting if you think a workflow means no model; it is wrong because workflows often use a model in every step, and the stem says the model is called three times.",
+      "distractors": {"b": "M7", "c": "M11", "d": "M9"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The program lists the branches and runs the if/else; the model only supplies a label the code reads, so the code owns the control flow and this is a workflow. a is tempting because the label seems to pick the path; it is wrong because the model cannot go outside the branches the code defined, and it never chooses a next action. c is tempting if you think varied input means the input controls the flow; it is wrong because the code, not the ticket, defines every possible path. d is tempting if you treat any branching as agent behaviour; it is wrong because a branch written in code is still a fixed path, and an agent is one where the model chooses what to do next.",
+      "distractors": {"a": "M12", "c": "M11", "d": "M13"}
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "When the steps are known in advance and never change, a fixed workflow is the better choice: the code runs them in order, with no extra model calls spent deciding what to do, a predictable cost and behaviour that is easy to test. a is tempting if you think using tools makes something an agent; it is wrong because code can call tools in a fixed order just as well. b is tempting if you think more flexibility is always better; it is wrong because this job needs no adapting, so flexibility only adds cost and risk. d is tempting if you think varied wording needs an agent; it is wrong because the model handles varied text inside one fixed summarise step.",
+      "distractors": {"a": "M20", "b": "M8", "d": "M11"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "An agent fits when the next step depends on what the last one returned and the path cannot be listed ahead: the model has to own the control flow, choosing each action from the results so far (with a step limit as a safeguard). a is tempting because workflows are cheaper; it is wrong because 'cheaper' only helps when the steps can actually be fixed in advance. b is tempting if you think the two differ only in label; it is wrong because who chooses the next step changes the number of calls, the cost and the predictability. c is tempting if you think agents are simply stronger; it is wrong as a reason, because for a task with known steps an agent would be the worse choice, and here it is chosen for the unpredictable path.",
+      "distractors": {"a": "M14", "b": "M15", "c": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Control flow can be split inside one system: the code fixes the order of the three stages, while inside stage 2 the model decides whether to search again or stop (within the 5-call cap the code sets). a is tempting because the outer structure is a workflow; it is wrong because stage 2 hands the choice of how many searches to run to the model. c is tempting because stage 2 is an agent loop; it is wrong because the model cannot reorder or skip the stages around it. d is tempting if you think whoever runs an action decides it; it is wrong because the tools only run what is requested, and the choice of what to request is the model's, within the code's limits.",
+      "distractors": {"a": "M17", "c": "M17", "d": "M18"}
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "Only the printer-fault job has a path that depends on each result (which search, which check, when to stop), so the model must own the control flow. b is tempting because wording varies; it is wrong because it is one extraction step that a workflow handles. c is tempting because it uses tools; it is wrong because the two calls come in a fixed order every time, which code can run. d is tempting because it has a branch; it is wrong because the branch has two known outcomes that code can decide, so no model needs to choose the path.",
+      "distractors": {"b": "M11", "c": "M20", "d": "M13"}
+    }
+  ]
+}

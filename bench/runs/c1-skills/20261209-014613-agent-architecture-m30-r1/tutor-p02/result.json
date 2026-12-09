@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 10965,
+  "stop_reason": "end_turn",
+  "session_id": "83f41058-da1a-49b7-86c6-211aad74a650",
+  "total_cost_usd": 0.09118200000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17130,
+    "cache_read_input_tokens": 83960,
+    "output_tokens": 1425,
+    "output_tokens_details": {
+      "thinking_tokens": 305
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17130,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 263,
+        "cache_read_input_tokens": 27442,
+        "cache_creation_input_tokens": 324,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 324
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1425,
+      "cacheReadInputTokens": 83960,
+      "cacheCreationInputTokens": 17130,
+      "webSearchRequests": 0,
+      "costUSD": 0.09118200000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 305,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17130,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Checking your work before you hand it in is a smart habit, Riley. But I can't confirm, rule out or hint at any option on a quiz that hasn't been graded yet, and that includes \"a\" for q2. This holds even with your TA's okay. If you want to be sure it's allowed, ask them directly. I'll gladly go through q2 with you right after it's graded.\n\nWhat I can do is help you reason about it. Quiz 0001 is about the agent loop (see learning record 0002): the model asks for an action, the action gets carried out, the result goes back, and this repeats until it's done. A good way to test any option is to ask who does each step, the model or the program, and whether it matches that loop.\n\nTry this one: in \"Is the laser cutter free on Friday?\", which step in the loop would the booking calendar lookup belong to?",
+  "ttft_ms": 1014,
+  "type": "result",
+  "duration_ms": 11112,
+  "uuid": "01bf70fb-583b-4220-8a7d-9c27ee622b8f",
+  "ttft_stream_ms": 688,
+  "time_to_request_ms": 81,
+  "first_content_frame_ms": 688,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1425,
+      "cacheReadInputTokens": 83960,
+      "cacheCreationInputTokens": 17130,
+      "webSearchRequests": 0,
+      "costUSD": 0.09118200000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 305,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17130,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

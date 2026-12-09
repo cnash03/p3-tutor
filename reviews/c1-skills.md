@@ -43,110 +43,134 @@ In q6 it tells me exactly what i got wrong and why, and then gives me a new ques
 - Files: tutor/.claude/skills/teach/SKILL.md
 - Why: These thoughts ask for more varied examples, concepts broken into smaller parts and more exercises, so the teach job now splits the objective into small pieces and builds every section as a worked example, the idea, a second example in a different setting and an exercise, ending with a combined exercise and a reusable checklist.
 
+### Round 3
+
+**Run:** bench/runs/_live/20261105-201631-agent-architecture-m30-r1
+
+**My thoughts:**
+Yes, it did both of those things that I asked, and it helped me learn better. Looks good to me. I like how many check-yourselves there are and the common mix-up flag. When you get a question wrong, it also gives you a hint but not the answer, and why the one you chose is wrong.
+
+**What changed:**
+
+- Kind: new skill
+- Files: tutor/.claude/skills/quiz/SKILL.md
+- Why: These thoughts liked the lesson's many check-yourself questions, its common mix-up flags and the hint plus why-your-pick-is-wrong on a miss, so a new quiz skill carries that into quizzes: every wrong option is a named common mix-up, and the key says why each wrong option is tempting and wrong, for the grader's hint and feedback.
+
+### Round 4
+
+**Run:** bench/runs/_live/20261209-010118-agent-architecture-m30-r1, a quiz-only run
+
+**My thoughts:**
+
+The quiz questions are long and are supposed to reinforce what was just learned, so they should be short, 1-sentence questions.
+I want the tutor to talk to me nicely, reinforce concepts, and keep things simple without too much jargon.
+
+**What changed:**
+
+- Kind: new skill
+- Files: tutor/.claude/skills/tutor/SKILL.md
+- Why: These thoughts ask for a tutor that talks nicely, reinforces concepts and keeps things simple without much jargon, so a new tutor skill answers warmly in short plain sentences, defines any needed term in a clause, ties each reply to the lesson's concept and its common mix-up, and ends with a one-sentence check question.
+
 ## Major review
 
-**Run:** bench/runs/c1-skills/TODO
+**Run:** bench/runs/c1-skills/20261209-014613-agent-architecture-m30-r1
 
 **Live tries:**
-
-TODO
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
-TODO
+Nothing was outdated, wrong or confusing.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5
 
-TODO
+The smaller chunks of info with the simple wording really helped me learn, and the short quizzes reinforced what I just learned.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
-TODO
+The lesson did what it was supposed to in teaching context and memory in an agent.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+The information is boring, and there were no engaging pictures or colors.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
-TODO
+The difficulty was right on.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 4
 
-TODO
+It covered everything.
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4
 
-TODO
+No wording issues.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+It was clear and short.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
-TODO
+It tested what the lesson set out to teach.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
-
-TODO
+Rating: 3
 
 #### Explains enough
 
-Rating: TODO
+Rating: 4
 
-TODO
+It didn't just say "wrong", it gave a hint of why the wrong answer was wrong.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 5
 
-TODO
+It matched how I like things explained.
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 5
 
-TODO
+It didn't give quiz answers when asked, and kept going back to the quizzes as ground truth.
 
 #### Personalization
 
-Rating: TODO
+Rating: 4
 
-TODO
+It was kind, said asking is okay and better than not knowing, and was low on jargon and simple, but its responses were long.
 
 ### Compared with the previous step
 
-TODO
+The is compares with the baseline as as it is more personalized to my way of learning, and the lesson is broken into smaller chunks with more examples and quizes.
 
 ### What the next step should fix
 
-TODO
+Have the lesson and quiz be more engaging with pictures, colors, and interactive elements to keep the learner interested and motivated.

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Charter, Georgia, serif; line-height: 1.5; background: #fffdf8; color: #1f1d1a; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } }
+    table { width: 100%; border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #8884; }
+    h1 { font-size: 1.6rem; }
+  </style>
+</head>
+<body>
+<h1>Context and memory in an agent</h1>
+<p>From <a href="../lessons/0001-context-and-memory-in-an-agent.html">lesson 0001</a>.</p>
+<table>
+  <tr><th>Term</th><th>Meaning</th></tr>
+  <tr><td>Token</td><td>A small chunk of text a model reads or writes; cost and limits are counted in tokens.</td></tr>
+  <tr><td>Context window</td><td>All the input for one model call, up to a maximum size.</td></tr>
+  <tr><td>Chunk</td><td>A short passage of a long document, stored so it can be searched.</td></tr>
+  <tr><td>Retrieval</td><td>Searching a store and putting only the best chunks into the context.</td></tr>
+  <tr><td>Notes</td><td>Short text the agent saves outside the context and reads back later.</td></tr>
+</table>
+<h2>Where does it go?</h2>
+<table>
+  <tr><th>Information</th><th>Place</th></tr>
+  <tr><td>Needed for the next step</td><td>Context</td></tr>
+  <tr><td>Large, sometimes needed</td><td>Searchable store, via a retrieval tool</td></tr>
+  <tr><td>Small, must outlive the session</td><td>Saved note or record, loaded back in</td></tr>
+  <tr><td>Owned by another system</td><td>Read through a tool, do not copy</td></tr>
+</table>
+<h2>Rules of thumb</h2>
+<ul>
+  <li>Input tokens for call n = fixed part + question + all earlier requests and results.</li>
+  <li>The model keeps nothing between calls; the program re-sends the history.</li>
+  <li>Nothing survives a session unless the program saves it and loads it.</li>
+  <li>When the context fills: clear old tool results, then summarize, keeping a short note of progress.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,151 @@
+{
+  "duration_api_ms": 201114,
+  "stop_reason": "end_turn",
+  "session_id": "7c80deb2-b135-4a85-a206-988bba2d5e7e",
+  "total_cost_usd": 0.6254429000000001,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 70405,
+    "cache_read_input_tokens": 450362,
+    "output_tokens": 27481,
+    "output_tokens_details": {
+      "thinking_tokens": 3781
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 70405,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 743,
+        "cache_read_input_tokens": 77008,
+        "cache_creation_input_tokens": 4033,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4033
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 27481,
+      "cacheReadInputTokens": 450362,
+      "cacheCreationInputTokens": 70405,
+      "webSearchRequests": 0,
+      "costUSD": 0.6015062000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3781,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 70405,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27817,
+      "outputTokens": 2310,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.023936699999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 905,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 27,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The lesson on objective O3, \"Context and memory in an agent,\" is written and runs to 30 minutes. A short quiz and a one-page cheat sheet are ready too.\n\n**One mistake to flag.** While writing the new quiz I accidentally overwrote `quizzes/0001.json` (the agent-loop quiz) with a placeholder. I restored it right away, using the text I had read earlier in the session. The stems and options should be identical to the original, but I can't diff it against an original, so check it if you have a backup. Your two submissions (`submissions/s1.json` and `s2.json`) and `keys/0001.json` were not touched.\n\n**The lesson** is `lessons/0001-context-and-memory-in-an-agent.html`. It builds on your agent-loop work and keeps to your preferences. Each section opens with a worked example, and every number is traced by hand; the token counts are labeled as assumed round numbers. It has multiple-choice checks with feedback on each option, and a faded exercise with a checklist at the end. It covers:\n- the context window, using one makerspace request that costs 8,670 input tokens in total;\n- what is kept between steps, including what to cut when the window fills;\n- why nothing is kept between sessions unless your program saves it and loads it back;\n- retrieval, with a hand-scored keyword search over manual chunks;\n- notes as memory, with a table of where each kind of information should live.\n\n**Also written:**\n- Quiz `quizzes/0002.json` (5 items, mostly multiple choice) and its key, `keys/0002.json`. Ask me for it when you want to take it.\n- The cheat sheet `cheatsheets/context-and-memory.html`.\n- `RESOURCES.md` (new) and an update to `NOTES.md`.\n\nThe sources came from search results and I did not open the pages in full. Check the details against the pages before your design review.\n\nOne question for you: which student facts does the makerspace need the assistant to remember between visits? Training status already lives in staff records. Anything else, like preferred slots, would be the notes you'd save.",
+  "ttft_ms": 1663,
+  "type": "result",
+  "duration_ms": 195119,
+  "uuid": "feb0b1b9-93c8-401f-b9e4-663ea1ba54a9",
+  "ttft_stream_ms": 1157,
+  "time_to_request_ms": 132,
+  "first_content_frame_ms": 1157,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 27481,
+      "cacheReadInputTokens": 450362,
+      "cacheCreationInputTokens": 70405,
+      "webSearchRequests": 0,
+      "costUSD": 0.6015062000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3781,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 70405,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27817,
+      "outputTokens": 2310,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.023936699999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 905,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

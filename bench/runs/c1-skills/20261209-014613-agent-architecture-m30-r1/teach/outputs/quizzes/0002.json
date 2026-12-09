@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student told the makerspace assistant that they prefer morning slots. The program saved nothing. On Tuesday, in a new session, the student asks for a booking. What does the model know about the morning preference?",
+      "options": [
+        {"id": "a", "text": "It recalls the preference, since it took part in Monday's conversation"},
+        {"id": "b", "text": "Nothing, unless the program loaded a saved note into Tuesday's input"},
+        {"id": "c", "text": "It knows the preference, as long as its context window is large"},
+        {"id": "d", "text": "It recalls the preference, because training stored it in the model"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one request, the fixed part of the input (system prompt plus tool descriptions) is 1,000 tokens and the student's question is 50 tokens. After each model call, the program appends 100 tokens for the model's tool request and 400 tokens for the tool's result. How many input tokens does the third model call read?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A 600-page manual happens to fit inside your model's context window. Why is it still usually better to retrieve only a few relevant pages for each question?",
+      "options": [
+        {"id": "a", "text": "The manual would be read once, so the cost is paid only once"},
+        {"id": "b", "text": "Each call re-reads the whole context, raising cost and adding noise"},
+        {"id": "c", "text": "A model refuses to read any text that fills most of its window"},
+        {"id": "d", "text": "Retrieval lets the model remember the manual in all later sessions"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A makerspace agent has used 30 steps on a long scheduling task and its context is nearly full. Which approach keeps its progress while freeing space?",
+      "options": [
+        {"id": "a", "text": "Write a short note of progress, then clear the old tool results"},
+        {"id": "b", "text": "Keep every tool result and switch to a smaller context window"},
+        {"id": "c", "text": "Delete the system prompt and tool descriptions to free up space"},
+        {"id": "d", "text": "Start over with an empty context and no note about the progress"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Query: \"reset z axis\". Chunk 1: \"Reset the emergency stop before homing.\" Chunk 2: \"The z axis is reset by homing the machine.\" Chunk 3: \"Clean the rails and the axis guards weekly.\" Ranking by the number of exact query words each chunk contains, which chunk ranks first?",
+      "options": [
+        {"id": "a", "text": "Chunk 1, since it shares only the query word \"reset\""},
+        {"id": "b", "text": "Chunk 3, since it shares only the query word \"axis\""},
+        {"id": "c", "text": "Chunk 2, since it shares all three of the query words"},
+        {"id": "d", "text": "All three tie, since each shares at least one query word"}
+      ]
+    }
+  ]
+}

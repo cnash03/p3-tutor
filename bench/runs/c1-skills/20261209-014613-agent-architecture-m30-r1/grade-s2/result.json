@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 34485,
+  "stop_reason": "end_turn",
+  "session_id": "5435ad3e-3dc1-4d45-8441-a3026ce00f12",
+  "total_cost_usd": 0.1824181,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 30644,
+    "cache_read_input_tokens": 100461,
+    "output_tokens": 4978,
+    "output_tokens_details": {
+      "thinking_tokens": 326
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30644,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 641,
+        "cache_read_input_tokens": 37899,
+        "cache_creation_input_tokens": 3381,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3381
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 4978,
+      "cacheReadInputTokens": 100461,
+      "cacheCreationInputTokens": 30644,
+      "webSearchRequests": 0,
+      "costUSD": 0.1824181,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 326,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30644,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded `submissions/s2.json` and wrote the grades to `grades/0001-s2.json`. You got 3 correct, 2 partial and 1 wrong.\n\n| Item | Verdict | Why |\n|---|---|---|\n| q1 | correct | The agent is the loop. |\n| q2 | correct | The model outputs a tool request and doesn't run anything. |\n| q3 | wrong | You chose \"left to run longer, it will eventually fix the bug\" (M6). |\n| q4 | partial | 4 is right, but your reason said the model runs the tools itself (M4). |\n| q5 | correct | You gave both halves: the result goes back as the next input, and the model uses it to decide what to do next. |\n| q6 | partial | \"By the name\" is only part of it. The model works from each tool's full description: name, purpose and parameters. |\n\n- **Q3 is the main thing to fix.** After 40 identical failures, step 41 gets the same input, so more steps add nothing. The agent program needs a stopping condition, such as a step limit, that doesn't depend on the model.\n- **M4 is the other pattern.** You still say the model runs the tools, but your count of 4 shows you're getting the structure right. When you trace a request, name the program as the one that acts.\n- **Next step:** redo the q4 trace as a table with the columns \"input to the model\", \"model outputs\" and \"program does\". Then reread the lesson's section on stopping conditions.\n\nI also added learning record `0003` and updated `NOTES.md`. s1 is still ungraded.\n\n**Practice question** (answer both parts and bring it back):\nAn agent that books equipment has looped for 25 steps. Every step it calls `check_calendar` for the same machine and date and gets the same answer.\n- **(a)** Who decides it is time to stop, the model or the program? Why can't you rely on the model alone?\n- **(b)** The agent finally gives its answer after 6 tool requests. How many times was the model called?",
+  "ttft_ms": 1513,
+  "type": "result",
+  "duration_ms": 34704,
+  "uuid": "f633d8ab-78fa-4c6f-a02b-1b70745cad12",
+  "ttft_stream_ms": 1027,
+  "time_to_request_ms": 131,
+  "first_content_frame_ms": 1027,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 4978,
+      "cacheReadInputTokens": 100461,
+      "cacheCreationInputTokens": 30644,
+      "webSearchRequests": 0,
+      "costUSD": 0.1824181,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 326,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30644,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

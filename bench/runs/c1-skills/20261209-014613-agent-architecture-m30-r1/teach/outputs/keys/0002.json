@@ -1,0 +1,34 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A model keeps nothing between calls or sessions; only what the program puts into the new input is visible. Without a saved note being loaded, the model cannot know the preference. Options a, c and d assume memory happens automatically (M3); a big window (c) only holds more of the current input.",
+      "distractors": {"a": "M3", "c": "M7", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 2050,
+      "tolerance": 0,
+      "rationale": "Call 1 reads 1,000 + 50 = 1,050. Call 2 adds 100 + 400: 1,550. Call 3 adds another 500: 2,050. Each call re-reads the whole history. Answering 1,050 or 1,000 shows the idea that the model remembers earlier steps and only new text is read (M8)."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Every model call re-reads the entire context, so a manual kept in it is paid for at each step, and a fuller context can reduce recall. It is not read once (a), models do not refuse long inputs (c), and retrieval does not create memory across sessions (d).",
+      "distractors": {"a": "M8", "d": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Saving a short note of progress and then clearing old tool results frees space while keeping what matters. The tool descriptions and system prompt are needed on every call (c), starting over without a note loses progress (d), and a window is not something the agent shrinks to save text (b).",
+      "distractors": {"b": "M7"}
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Counting exact query words (reset, z, axis): chunk 1 has reset (1), chunk 2 has z, axis and reset (3), chunk 3 has axis (1). Chunk 2 ranks first, and chunks 1 and 3 tie at 1, so there is no three-way tie."
+    }
+  ]
+}

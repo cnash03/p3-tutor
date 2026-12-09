@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 11967,
+  "stop_reason": "end_turn",
+  "session_id": "4075fe67-b043-45b1-9ecf-3404cdf2ef6f",
+  "total_cost_usd": 0.0908816,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17071,
+    "cache_read_input_tokens": 83716,
+    "output_tokens": 1421,
+    "output_tokens_details": {
+      "thinking_tokens": 209
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17071,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 314,
+        "cache_read_input_tokens": 27270,
+        "cache_creation_input_tokens": 437,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 437
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1421,
+      "cacheReadInputTokens": 83716,
+      "cacheCreationInputTokens": 17071,
+      "webSearchRequests": 0,
+      "costUSD": 0.0908816,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 209,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17071,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Getting stuck on a question is a good sign. It usually means you're thinking about the options and not just guessing.\n\nI can't give you the letter for q3, though. Both of your attempts at quiz 0001 are still ungraded, so the question is still open, and I don't give out answers to open quiz questions. Once it's graded, I'll go through q3 with you option by option.\n\nHere is what I can say without settling it. The question is about the agent loop you traced in record 0002: the model asks for an action, the program carries it out, and the result goes back to the model. Ask yourself three things:\n\n- What does the model see at the start of each new step?\n- Who decides whether the loop goes around again?\n- Which option describes a fix that changes one of those two things?\n\nIf you tell me which two options you're torn between, and your reasoning for each, I'll help you test that reasoning. I won't say which is right.\n\nQuick check: in your Friday laser-cutter example, what would the model see on its second step that it didn't see on its first?",
+  "ttft_ms": 1335,
+  "type": "result",
+  "duration_ms": 12087,
+  "uuid": "fe1aee25-d1b2-4aca-9ba7-73fe5b1801ab",
+  "ttft_stream_ms": 1250,
+  "time_to_request_ms": 66,
+  "first_content_frame_ms": 1250,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1421,
+      "cacheReadInputTokens": 83716,
+      "cacheCreationInputTokens": 17071,
+      "webSearchRequests": 0,
+      "costUSD": 0.0908816,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 209,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17071,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

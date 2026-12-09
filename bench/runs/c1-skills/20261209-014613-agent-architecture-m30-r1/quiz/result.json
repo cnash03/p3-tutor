@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 69257,
+  "stop_reason": "end_turn",
+  "session_id": "a0dd0289-e06e-4d0c-84f3-f592abd1c798",
+  "total_cost_usd": 0.23328680000000002,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 33956,
+    "cache_read_input_tokens": 98868,
+    "output_tokens": 8756,
+    "output_tokens_details": {
+      "thinking_tokens": 4134
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 33956,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 266,
+        "cache_read_input_tokens": 36783,
+        "cache_creation_input_tokens": 7809,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7809
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 8756,
+      "cacheReadInputTokens": 98868,
+      "cacheCreationInputTokens": 33956,
+      "webSearchRequests": 0,
+      "costUSD": 0.23328680000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4134,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 33956,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the quiz to `quizzes/0002.json` and its key to `keys/0002.json`. The title is \"Workflows, agents and who owns the control flow\".\n\nIt has six multiple-choice questions on O4, each in a setting new to you: a recipe app, ticket routing, a weekly report, a coding assistant, a mixed pipeline and the makerspace assistant. The questions cover:\n- who owns the control flow, the code or the model;\n- what does and doesn't make something an agent;\n- a pipeline where the code and the model each own part of the flow;\n- when a fixed workflow is the better choice, and when an agent is.\n\nThere was no lesson on O4 yet, so this quiz is ahead of the lessons. It checks the objective as worded.\n\nYou can take it here in the chat, or hand it in when you're ready.",
+  "ttft_ms": 1265,
+  "type": "result",
+  "duration_ms": 69459,
+  "uuid": "9268fef5-92aa-4756-892a-b1b36dab5750",
+  "ttft_stream_ms": 831,
+  "time_to_request_ms": 132,
+  "first_content_frame_ms": 831,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 8756,
+      "cacheReadInputTokens": 98868,
+      "cacheCreationInputTokens": 33956,
+      "webSearchRequests": 0,
+      "costUSD": 0.23328680000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4134,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 33956,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

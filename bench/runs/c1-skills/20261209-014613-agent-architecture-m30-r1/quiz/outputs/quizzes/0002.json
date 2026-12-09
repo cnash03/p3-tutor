@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A recipe app runs this code for every upload: call the model to extract the ingredients, then call the model to convert them to metric units, then call the model to format the result as a card. The code always runs the three calls in this order. What is this system?",
+      "options": [
+        {"id": "a", "text": "A workflow, because the code fixes the order of the steps and the model only does each one"},
+        {"id": "b", "text": "An agent, because it makes several model calls in a row to finish one task"},
+        {"id": "c", "text": "An agent, because uploads come in many different wordings that it must handle"},
+        {"id": "d", "text": "A workflow, because none of its steps is allowed to use a language model"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A support system asks the model to label each ticket as billing, technical or other. The program then runs an if/else on the label and sends the ticket to the matching fixed reply template. Who owns the control flow here?",
+      "options": [
+        {"id": "a", "text": "The model, because the label it writes decides which branch the program runs"},
+        {"id": "b", "text": "The program, because it defines the branches and the model only fills in a label"},
+        {"id": "c", "text": "The customer, because the wording of the ticket decides which path is taken"},
+        {"id": "d", "text": "Neither, because any system with an if/else branch is automatically an agent"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every Monday, a team's code pulls last week's closed tickets from their tracker, asks the model to summarise them, and emails the summary. The steps never change. They are choosing between a fixed workflow and an agent. Which choice fits best?",
+      "options": [
+        {"id": "a", "text": "An agent, because the job calls tools such as the tracker and the email service"},
+        {"id": "b", "text": "An agent, because a model can adapt itself if the process ever changes"},
+        {"id": "c", "text": "A workflow, because the steps are known ahead, so code can run them with fewer calls and a known cost"},
+        {"id": "d", "text": "An agent, because the summary has different wording every week"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team's coding assistant is given a failing test in a codebase it has never seen. What it should read, edit or run next depends on what the previous step showed, and nobody can list the steps in advance. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because it is always cheaper and so always the right choice"},
+        {"id": "b", "text": "Either one, because both end up making the same calls and differ only in name"},
+        {"id": "c", "text": "An agent, because an agent is always the more capable choice for every task"},
+        {"id": "d", "text": "An agent, because the path depends on results, so the model has to choose each next step"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A pipeline's code runs three stages in a fixed order: (1) extract a question from an email, (2) let the model call a search tool, in a loop, up to 5 times until it has an answer, (3) format the answer as a reply. Who owns the control flow?",
+      "options": [
+        {"id": "a", "text": "The code owns all of it, because the pipeline as a whole is a workflow"},
+        {"id": "b", "text": "Split: the code owns the stage order, and the model owns how many searches stage 2 makes"},
+        {"id": "c", "text": "The model owns all of it, because one stage contains a loop the model drives"},
+        {"id": "d", "text": "The tools own it, because they are what actually run each action in stage 2"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace assistant has four jobs. Which one most needs an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Finding the cause of a vague 3D printer fault by trying manual searches and calendar checks, each chosen from the last result"},
+        {"id": "b", "text": "Reading a booking message in any wording and extracting the machine, date and time into a form"},
+        {"id": "c", "text": "Calling check_calendar and then book_slot, the same two tools in the same order each time"},
+        {"id": "d", "text": "Sending a reminder email if a booking was used or a no-show notice if it was not"}
+      ]
+    }
+  ]
+}
