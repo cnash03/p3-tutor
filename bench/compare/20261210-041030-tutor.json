@@ -1,0 +1,113 @@
+{
+  "session": "20261210-041030-tutor",
+  "job": "tutor",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-10T04:10:30Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p06"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p06"
+    }
+  ],
+  "picks": [],
+  "complete": false
+}

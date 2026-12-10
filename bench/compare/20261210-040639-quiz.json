@@ -1,0 +1,48 @@
+{
+  "session": "20261210-040639-quiz",
+  "job": "quiz",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-10T04:06:39Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "quiz"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "quiz"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "left",
+      "reason": "The questions are shorter but still just as effective to test the student",
+      "could_tell": true,
+      "picked_at": "2026-12-10T04:08:23Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "The questions are shorter but still just as effective to test the student",
+      "could_tell": true,
+      "picked_at": "2026-12-10T04:08:41Z"
+    }
+  ],
+  "complete": true
+}

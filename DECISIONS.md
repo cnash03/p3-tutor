@@ -35,8 +35,13 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
+Loop	c1	c2	Increase
+Teach	578k	1.67M	about 2.9×
+Quiz	142k	697k	about 4.9×
+Grade	about 135k per session	477k and 428k	about 3.3×
 
+This quiz loop earned its cost, because it caught the problem of long stems and long feedback, which the reviewer fixed to short stems and short feedback. It also it replaced a question that didn't test the objective, made "better" specific in q4, and varied answer positions that had repeated.
+The loop that did not earn its coset was the grade loop, because it did a small change for a bigger cost of just making the feedback shorter. 
 ---
 
 ## 3. Step 3: whether splitting the teach job paid
@@ -45,7 +50,7 @@ TODO: your answer to prompt 2.
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+I would not pay that price again because the lesson did not get better by my own ratings, and the split cost 3.09M tokens against 1.67M in c2, almost 2x.
 
 ---
 

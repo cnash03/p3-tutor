@@ -1,0 +1,224 @@
+{
+  "session": "20261210-040900-grade",
+  "job": "grade",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-10T04:09:00Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q1"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q2"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q3"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q4"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q5"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q6"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q1"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q2"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q3"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q4"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q5"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261104-031911-agent-architecture-m30-r1",
+        "20261210-031612-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q6"
+    },
+    {
+      "pair_id": "013",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q1"
+    },
+    {
+      "pair_id": "014",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q2"
+    },
+    {
+      "pair_id": "015",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q3"
+    },
+    {
+      "pair_id": "016",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q4"
+    },
+    {
+      "pair_id": "017",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q5"
+    },
+    {
+      "pair_id": "018",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q6"
+    },
+    {
+      "pair_id": "019",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q1"
+    },
+    {
+      "pair_id": "020",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q2"
+    },
+    {
+      "pair_id": "021",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q3"
+    },
+    {
+      "pair_id": "022",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q4"
+    },
+    {
+      "pair_id": "023",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q5"
+    },
+    {
+      "pair_id": "024",
+      "run_pair": [
+        "20261104-032543-agent-architecture-m30-r2",
+        "20261210-032801-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q6"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "left",
+      "reason": "They are basically the same but one is shorter and less overwhelming",
+      "could_tell": true,
+      "picked_at": "2026-12-10T04:09:38Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "The answer is shorter and is less overwhelming to a user who needs to understand what they got wrong.",
+      "could_tell": true,
+      "picked_at": "2026-12-10T04:10:05Z"
+    }
+  ],
+  "complete": false
+}
