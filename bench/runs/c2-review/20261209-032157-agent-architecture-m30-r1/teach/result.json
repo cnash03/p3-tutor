@@ -1,0 +1,126 @@
+{
+  "duration_api_ms": 577477,
+  "stop_reason": "end_turn",
+  "session_id": "9eb27dc5-a365-442e-871e-dac7d82a4f37",
+  "total_cost_usd": 1.7260692499999999,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 24329,
+    "cache_read_input_tokens": 345124,
+    "output_tokens": 20637,
+    "output_tokens_details": {
+      "thinking_tokens": 1280
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24329,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 731,
+        "cache_read_input_tokens": 129533,
+        "cache_creation_input_tokens": 539,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 539
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 50,
+      "outputTokens": 84228,
+      "cacheReadInputTokens": 1261539,
+      "cacheCreationInputTokens": 213763,
+      "webSearchRequests": 0,
+      "costUSD": 1.6820954000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 18762,
+      "cacheCreationEphemeral5mInputTokens": 94327,
+      "cacheCreationEphemeral1hInputTokens": 119436,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 56364,
+      "outputTokens": 7154,
+      "cacheReadInputTokens": 7570,
+      "cacheCreationInputTokens": 37478,
+      "webSearchRequests": 3,
+      "costUSD": 0.04397385,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2046,
+      "cacheCreationEphemeral5mInputTokens": 37478,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxfkhd68-5a9c85fc"
+  },
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 4
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The O3 lesson is written, and a five-item quiz is ready (quiz 2, `quizzes/0002.json`). I didn't open the finished lesson in a browser, so the step-through widget and the click-to-check questions haven't been tried. The lesson is `lessons/0001-context-and-memory.html`, set for 30 minutes.\n\nIt opens with a puzzle: a 40-token question sends 11,230 input tokens, and the assistant forgets Sam's project between visits. It then covers four pieces:\n1. **Context window:** what the model sees on each call. The first call is counted by hand: 600 + 900 + 40 = 1,540 tokens.\n2. **Between steps:** how the context grows over four calls and what that costs. The lesson includes a step-through widget with a \"clear the manual text\" toggle, and context rot is introduced here.\n3. **Between sessions:** nothing carries over unless the program saves a note and loads it back.\n4. **Retrieval:** a keyword search done by hand, where keywords fail, and a table comparing window, notes and retrieval.\n\nEvery number in the lesson is an invented round figure, and the lesson says so. They are there so you can trace each sum. Each section follows your preferences: worked example first, a second contrasting case, and a click-to-check question. The lesson ends with a five-question decision ladder, a combined exercise and a reusable checklist. All claims and links come from pages I read this session. Those are Anthropic's context-engineering article, the context-window and memory-tool docs, and the Contextual Retrieval post, which is the optional box in Section 4.\n\nThe lesson went through two review passes and I fixed the accuracy problems they found. I did not add a separate decision-flowchart figure or click-to-place buttons for the exercise. The review record is `review-records/0001-teach.md`. I also added the sources to `RESOURCES.md` and updated `NOTES.md`.\n\nThe quiz is multiple choice with one numeric item. Its key is `keys/0002.json`. Quiz 1 is still ungraded.\n\nAsk me anything about the lesson, or tell me when you want to take the quiz. Do you want a shorter or longer version, or a one-page cheat sheet of the placement checklist?",
+  "ttft_ms": 11293,
+  "type": "result",
+  "duration_ms": 110963,
+  "uuid": "b720434d-1011-4579-82f3-389db9935cf5",
+  "ttft_stream_ms": 901,
+  "time_to_request_ms": 72,
+  "first_content_frame_ms": 901,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {}
+}

@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 12810,
+  "stop_reason": "end_turn",
+  "session_id": "9bcc2d84-d5eb-4135-b7ef-792bc9741532",
+  "total_cost_usd": 0.0963371,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17919,
+    "cache_read_input_tokens": 85251,
+    "output_tokens": 1612,
+    "output_tokens_details": {
+      "thinking_tokens": 232
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17919,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 327,
+        "cache_read_input_tokens": 28134,
+        "cache_creation_input_tokens": 421,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 421
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1612,
+      "cacheReadInputTokens": 85251,
+      "cacheCreationInputTokens": 17919,
+      "webSearchRequests": 0,
+      "costUSD": 0.0963371,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 232,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17919,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Good question to ask. Wanting to know how the best agents are built is the right instinct.\n\nReinforcement learning (RL) means a model is retrained over many rounds. It gets a score for each attempt and is nudged toward attempts that scored higher. PPO is one popular way to do those nudges without changing the model too much at once. A real derivation needs probability and calculus you haven't met yet, and your mission leaves training out of scope. You also don't need it: you can make your assistant call tools better by writing clearer tool descriptions. That's the \"write a clear description for one of our tools\" goal.\n\n**Example:** change `book(machine, time)` to \"Books a machine. `machine` is one of: laser_cutter, 3d_printer. `time` is like 2026-12-11 14:00.\"\n\nThis ties back to the agent loop from your learning record 0002. The model picks the tool each time around the loop, and a clearer description helps it pick well.\n\n**Check:** In that loop, who actually runs the booking tool, the model or your program?",
+  "ttft_ms": 1139,
+  "type": "result",
+  "duration_ms": 12974,
+  "uuid": "4ca6e326-b6b8-4f5c-9ae0-a02bd524c903",
+  "ttft_stream_ms": 1118,
+  "time_to_request_ms": 96,
+  "first_content_frame_ms": 1118,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1612,
+      "cacheReadInputTokens": 85251,
+      "cacheCreationInputTokens": 17919,
+      "webSearchRequests": 0,
+      "costUSD": 0.0963371,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 232,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17919,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

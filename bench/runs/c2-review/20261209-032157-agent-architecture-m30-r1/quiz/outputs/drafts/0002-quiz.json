@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "\"Control flow\" means deciding which step runs next. Design X: code sends a ticket to a model for a label, then, if the label is \"billing\", calls the model again to draft a reply. Design Y: the model gets the tools search_orders, issue_refund and send_email and picks among them. Which statement is correct?",
+      "options": [
+        {"id": "a", "text": "X is a workflow and Y is an agent, because the code owns X's control flow and the model owns Y's"},
+        {"id": "b", "text": "X is a workflow and Y is an agent, because Y typically makes more model calls per request than X"},
+        {"id": "c", "text": "X and Y are both agents, because in both designs a language model does part of the work"},
+        {"id": "d", "text": "X is an agent and Y is a workflow, because X contains a branch that picks between two steps"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking request needs the same three steps: read the request, check the calendar, write the booking. Your model budget is small. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "An agent, because giving the model more autonomy gives better results on any task"},
+        {"id": "b", "text": "A fixed workflow, because the steps never vary, so cost and behavior are predictable"},
+        {"id": "c", "text": "An agent, because it skips steps it does not need, so it costs less than fixed code"},
+        {"id": "d", "text": "An agent, because only an agent is able to call a calendar tool and write a booking"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A model labels each booking request as \"new\", \"change\" or \"cancel\". Python code maps each label to a fixed prompt and tool call, and no other step can ever run. How should this system be described?",
+      "options": [
+        {"id": "a", "text": "An agent, because the code branches into different paths depending on the request"},
+        {"id": "b", "text": "An agent, because the model chooses a path that the developer did not write"},
+        {"id": "c", "text": "A workflow, because it makes only two model calls, and agents make more than two"},
+        {"id": "d", "text": "A workflow, because every path is written by the developer and the model supplies a label"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A refund must follow one policy rule exactly (order under 30 days old, then refund) on every request, and a wrong refund costs real money. Which design is the better choice?",
+      "options": [
+        {"id": "a", "text": "An agent, because it can judge each refund case more flexibly than fixed rules can"},
+        {"id": "b", "text": "An agent, because a model that reads the policy text will never misapply the rule"},
+        {"id": "c", "text": "A workflow, because code that is written once does not need to be tested again"},
+        {"id": "d", "text": "A workflow, because code can enforce the rule on every request and be tested in advance"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student reports scorched laser cuts. There are dozens of possible causes across materials and settings, and each check's result changes which cause to try next. Which design fits this request best?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow that runs every possible check in one set order, since fixed code is cheaper"},
+        {"id": "b", "text": "A fixed workflow, since a task that uses tools must be coded as steps the developer controls"},
+        {"id": "c", "text": "An agent, because each next step depends on what the last result showed and cannot be listed in advance"},
+        {"id": "d", "text": "An agent, because a longer run of steps gives a more accurate answer than a short one"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In one program, plain code checks a student's training record, then hands their question to a model with a search_manuals tool that loops until it decides it can answer, and then the code logs the answer. Which statement fits this system?",
+      "options": [
+        {"id": "a", "text": "The code owns the outer sequence, and the middle step is an agent because the model owns its control flow"},
+        {"id": "b", "text": "The whole system is an agent, because one step contains a loop that the model controls"},
+        {"id": "c", "text": "The whole system is a workflow, because the code calls the middle step at a fixed place"},
+        {"id": "d", "text": "The whole system is an agent, because the model uses a tool at some point in the run"}
+      ]
+    }
+  ]
+}

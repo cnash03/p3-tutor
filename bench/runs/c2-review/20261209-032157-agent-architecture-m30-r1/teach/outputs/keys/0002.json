@@ -1,0 +1,34 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model sees only what is in the request. Nothing sent today contains the name, so it is not available unless the program saved it and loaded it back. Option a treats chatting as learning (M8); option c assumes old windows persist automatically (M3); option d is false, since a program can store notes.",
+      "distractors": {"a": "M8", "c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 2780,
+      "tolerance": 0,
+      "rationale": "Call 2's input is call 1's input plus the model's reply plus the tool result: 1,200 + 80 + 300 = 1,580. Total sent is 1,200 + 1,580 = 2,780. An answer of 1,580 counts only the second call; 1,580 + 80 + 300 = 1,960 adds the reply and result a second time."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Everything in the window is re-sent and billed on every call, and recall tends to get worse as the window fills (context rot), so a large window does not remove the need to choose what goes in. Chunking is not required for reading (b), chunks are in the window for that run only (c, M9), and tool results can still be added (d).",
+      "distractors": {"c": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "A preference of one student that should survive between sessions is a small, per-user fact: a saved note. The safety rule is short and needed on every call (system prompt), the manual is long and searched per question (retrieval), and the greeting is the same for all students (system prompt)."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "A summary is lossy, so a detail that matters later may be dropped; saving key facts as notes outside the window keeps them safe. Compaction does not change the model's training (a, M8), it makes later calls cheaper, not dearer (b), and it does not stop tool calls (d).",
+      "distractors": {"a": "M8"}
+    }
+  ]
+}

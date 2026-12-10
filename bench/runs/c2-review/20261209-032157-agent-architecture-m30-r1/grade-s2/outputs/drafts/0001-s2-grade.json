@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop is what makes an agent. The model picks an action, the program runs it, and the result comes back. A longer prompt or bigger model only changes what one call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the model only writes a request (text naming the tool and its inputs): check_calendar, laser cutter, tomorrow's date. The program around it runs the tool and returns the result."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose 'left to run longer, it will eventually fix the bug', assuming more steps will eventually work. It is tempting because retrying feels like progress. Rule: an agent needs a stopping rule, because a step only helps if it brings new information. Step 41 gets the same failing test as step 1, so nothing new arrives. A step limit (b) ends the loop and reports back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your 4 is right: 3 tool requests plus 1 final answer. But you wrote that the model 'runs' each tool itself. If it did, the whole request would be 1 call. Ask yourself: who actually runs check_calendar? The program does; the model only requests it, so each request is its own call."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, with both parts: the result goes back in as the model's next input, and it is there so the model can decide its next step. Your group-chat picture fits."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You said the name tells it which tool, and a name like check_calendar does hint at the job. But the name alone is not enough. The model also reads each tool's description (what it does) and its parameters (the inputs it takes, like machine and date). Two tools named check_calendar and book_slot may differ only there. What would the model need to read to tell viewing from booking?"
+    }
+  ],
+  "summary": "You scored 3 of 6 correct, 2 partial, 1 wrong. The loop and the model-asks, program-runs split are solid on direct questions (q1, q2, q5), but slip when you apply them (q4). The gap to work on: what the model gets to see and do. For q6 that means tool descriptions. Next step: write a two-line description for check_calendar. Practice: an agent calls search_manuals, gets 'no results', and calls it again with the same words, 30 times. Which program change is best? (a) a longer prompt, (b) a step limit that stops and reports, (c) a bigger context window, (d) more tools."
+}

@@ -22,7 +22,7 @@ An example of a finished entry:
 
 - Kind: skill
 - Step added: c1-skills
-- Purpose: TODO
+- Purpose: How you gain the knowledge in the first place, before you get graded on it.
 - With and without: reviews/c1-skills.md, Round 1 (without) and Round 2 (with)
 - Review: TODO
 - Kept in final: TODO
@@ -31,7 +31,7 @@ An example of a finished entry:
 
 - Kind: skill
 - Step added: c1-skills
-- Purpose: TODO
+- Purpose: Feedback, so you understand it when you got something wrong.
 - With and without: reviews/c1-skills.md, Round 2 (without) and Round 3 (with)
 - Review: TODO
 - Kept in final: TODO
@@ -40,7 +40,7 @@ An example of a finished entry:
 
 - Kind: skill
 - Step added: c1-skills
-- Purpose: TODO
+- Purpose: Repetition for the user, to make sure they got it right.
 - With and without: reviews/c1-skills.md, Round 3 (without) and Round 4 (with)
 - Review: TODO
 - Kept in final: TODO
@@ -49,7 +49,34 @@ An example of a finished entry:
 
 - Kind: skill
 - Step added: c1-skills
-- Purpose: TODO
+- Purpose: More help when the user is confused about what was taught.
 - With and without: reviews/c1-skills.md, Round 4 (without) and Round 5 (with)
+- Review: TODO
+- Kept in final: TODO
+
+### lesson-reviewer
+
+- Kind: subagent
+- Step added: c2-review
+- Purpose: To review the lesson content and provide feedback on its clarity and effectiveness.
+- With and without: reviews/c2-review.md, Round 1 (without) and Round 2 (with)
+- Review: TODO
+- Kept in final: TODO
+
+### quiz-reviewer
+
+- Kind: subagent
+- Step added: c2-review
+- Purpose: To review the quiz content and provide feedback on its quality and effectiveness.
+- With and without: reviews/c2-review.md, Round 2 (without) and Round 3 (with)
+- Review: TODO
+- Kept in final: TODO
+
+### grade-reviewer
+
+- Kind: subagent
+- Step added: c2-review
+- Purpose: TODO
+- With and without: reviews/c2-review.md, Round 3 (without) and Round 4 (with)
 - Review: TODO
 - Kept in final: TODO

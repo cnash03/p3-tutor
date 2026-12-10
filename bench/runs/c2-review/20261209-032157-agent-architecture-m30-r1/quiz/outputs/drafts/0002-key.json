@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "What separates a workflow from an agent is who owns the control flow: in X the developer's code fixes the steps and their order, and in Y the model chooses the next step and when to stop. b is tempting if you count model calls as the difference; it is wrong because a workflow can call the model many times and an agent can finish in one or two, so the count does not say who decides. c is tempting if you treat any use of a model as agent behavior; it is wrong because X's model only produces text inside steps the code has already laid out. d is tempting if you think a branch means something is choosing, so branching means agent; it is wrong because the branch in X was written by the developer, so the code, not the model, still owns the flow.",
+      "distractors": {"b": "M9", "c": "M8", "d": "M10"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "When the steps are known and the same every time, a fixed workflow does the job with the fewest model calls, and its behavior is easy to predict, which matters on a small budget. a is tempting if you believe more autonomy is always better; it is wrong because autonomy only pays when the path cannot be known in advance, and here it adds cost and risk. c is tempting if you assume an agent economizes by skipping steps; it is wrong because an agent spends extra calls deciding what to do next, so it usually costs more than a fixed sequence. d is tempting if you think tools belong only to agents; it is wrong because a workflow can call tools too, the code simply decides when.",
+      "distractors": {"a": "M7", "c": "M12", "d": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "Every path, and the rule that maps a label to a path, was written by the developer in advance, and the model's output is only a label that fills a slot in that code, so the code owns the control flow and this is a workflow (often called routing). a is tempting if you think any branching makes a system an agent; it is wrong because a workflow can branch, as long as the developer defined the branches. b is tempting because the label does influence which path runs; it is wrong because the stem says no other step can ever run, so the model is not choosing anything the developer did not write. c is tempting if you tell the two apart by call count; it is wrong because the number of model calls does not decide who owns the flow, and the reason given would make a two-call agent a workflow.",
+      "distractors": {"a": "M10", "b": "M11", "c": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "When the steps and the rule are known and an error is costly, a fixed workflow is better: the code applies the rule the same way on every request, and you can test it before release. a is tempting if you believe more autonomy is always better; it is wrong because flexibility is a risk when the rule must be applied exactly, not an advantage. b is tempting if you trust a model to follow written text perfectly; it is wrong because a model can misread or skip a rule, and nothing guarantees it will not. c is tempting if you think finished code is automatically correct; it is wrong because a workflow still needs testing, its advantage being that it can be tested in advance because its steps are fixed.",
+      "distractors": {"a": "M7", "b": "M20", "c": "M18"}
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "When each next step depends on what the previous result shows and the possible causes are too many to list, no fixed order can be written in advance, so the model should own the control flow: that is where an agent earns its extra cost. a is tempting if you think fixed code is always the cheaper, safer choice; it is wrong because running every check in one order wastes calls and cannot react to what a check finds. b is tempting if you think using tools means the developer should control the steps; it is wrong because the deciding question is whether the path is known in advance, not whether tools appear. d is tempting if you believe more steps always means a better answer; it is wrong because an agent is chosen for adaptivity, and extra steps can just add cost.",
+      "distractors": {"a": "M13", "b": "M17", "d": "M7"}
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "Control flow is judged part by part: here the code fixes the outer sequence (a workflow), and inside the middle step the model decides what to search and when to stop (an agent), so one system can mix both. b is tempting if you think one agent part turns the whole system into an agent; it is wrong because the code still decides that the step runs and what comes before and after it. c is tempting if you think a fixed call position makes the step itself a workflow step; it is wrong because inside that step the model, not the code, chooses the actions. d is tempting if you believe tool use is what defines an agent; it is wrong because tools can be used in workflows too, and what matters is who chooses the next action.",
+      "distractors": {"b": "M16", "c": "M19", "d": "M8"}
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop is what makes an agent. The model picks an action, the program runs it, and the result comes back. A longer prompt or bigger model only changes what one call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the model only writes a request (text naming the tool and its inputs): check_calendar, laser cutter, tomorrow's date. The program around it runs the tool and returns the result."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose 'left to run longer, it will eventually fix the bug'. Retrying feels like progress, which makes it tempting. Rule: an agent needs a stopping rule (here, a step limit, b), because a step only helps if it brings new information. What new information did step 41 give the agent that step 1 didn't?"
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your 4 is right: 3 tool requests plus 1 final answer. The part that is off is 'the model can only run one tool itself'. The program runs the tools; those runs are not model calls. The model is called again each time because a result has to be handed back to it. Who actually runs check_calendar?"
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, with both parts: the result goes back in as the model's next input, and it is there so the model can decide its next step. Your group-chat picture fits."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You said it goes by the name, and check_calendar does hint at the job. But the model never sees the code, so the description is all it has. It reads each tool's description (what it does) and parameters (the inputs it takes, like machine and date). Two similar names, like get_slots and get_slot_info, are told apart only there. What would it need to read to tell viewing from booking?"
+    }
+  ],
+  "summary": "3 of 6 correct, 2 partial, 1 wrong. You are sound on the loop (q1, q2, q5), but you credit the model with more than it has: it can't stop itself (q3), run tools (q4) or see their code (q6). Next: for check_calendar, write a two-line description a model could choose it from. Practice: a student asks about 2 machines. The model requests one tool for each machine, then writes its answer. How many model calls was that? (a) 1 (b) 2 (c) 3 (d) 4"
+}

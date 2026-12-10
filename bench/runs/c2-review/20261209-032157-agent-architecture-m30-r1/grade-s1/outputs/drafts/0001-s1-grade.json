@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop (the model picks an action, the program runs it, the result comes back) is what makes an agent. A longer prompt, memory or a bigger model changes what one call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked (a), as if the model opens the booking system itself. It is tempting because the final answer shows calendar facts, so the model seems to have looked. But a model only writes text: its output is a request naming the tool and its arguments (the values passed in). Here: check_calendar, machine = laser cutter, date = tomorrow. The program runs it. Ask yourself: who runs check_calendar?"
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the agent repeats the same failure, so more room (a) or more urging (d) won't stop it, and (c) assumes it will eventually succeed. A step limit ends the loop and reports back."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You had the model receive the question once, then run 3 tools itself, so one call. One question feels like one call, but the program runs the tools, and each result goes back to the model as new input. Rule: one model call per input it receives. Inputs: the question (1) plus three tool results (3) = 4 calls. Check: after each tool runs, who is called next?"
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "'It sends it back to the model' is the right what: the result goes into the model's next input. The why is missing: the model has not seen the result, so it needs it to choose its next step or write the final answer. Whenever a question asks why, finish with 'so that...'."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Right: the program sends a list of tools, each with a name and description, and the model picks the best fit. Wrong: 'it remembers which tool it picked in earlier sessions'. That is tempting because it seems to know its tools, but it sees only the text it is given on each call, so nothing carries over unless the program re-sends it. Check: what does the model see on each call?"
+    }
+  ],
+  "summary": "2 correct, 2 partial, 2 wrong. You have the loop (q1) and a stopping condition (q3). In q2 and q4 you treated the model as running the tools; it only writes requests, and the program runs them and calls the model again. Reread the lesson's tool-calling section. Practice: the model requests check_calendar, then search_manuals, then writes the answer. How many model calls? (a) 2 (b) 3 (c) 4 (d) 1"
+}

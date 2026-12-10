@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chatted with your assistant last week and gave their name. Today they open a new chat. The program sends only the system prompt, the tool definitions and today's first message, and saves no notes. What is true about the name?",
+      "options": [
+        {"id": "a", "text": "The model recalls it, because it learned from last week's chat"},
+        {"id": "b", "text": "The model lacks it, because nothing sent today contains it"},
+        {"id": "c", "text": "The model recalls it, because old windows are kept by default"},
+        {"id": "d", "text": "The model lacks it, because names can never be stored"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one request, call 1 sends 1,200 input tokens. The model replies with an 80-token tool request. The tool returns a 300-token result, and the program calls the model again with everything so far. How many input tokens were sent in total across these two calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The sponsor offers a model whose context window could hold your whole 400-page manual. Why might you still retrieve a few chunks for each question instead of sending the whole manual?",
+      "options": [
+        {"id": "a", "text": "Sending it every call costs more and recall can get worse"},
+        {"id": "b", "text": "Models cannot read text unless it was split into chunks"},
+        {"id": "c", "text": "Chunks the model reads are remembered in all later sessions"},
+        {"id": "d", "text": "A large window forbids any tool results from being added"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which piece of information is the best fit for a saved note about one student, rather than the system prompt or manual retrieval?",
+      "options": [
+        {"id": "a", "text": "The rule never to leave a running machine unattended"},
+        {"id": "b", "text": "That this student prefers booking morning time slots"},
+        {"id": "c", "text": "The full text of the laser cutter manual"},
+        {"id": "d", "text": "The wording of the assistant's greeting for all students"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A long-running agent's context is nearly full, so the program compacts it: it summarizes the conversation and starts a new window with that summary. What is the main risk, and what reduces it?",
+      "options": [
+        {"id": "a", "text": "The summary rewrites the model's training; avoid by compacting less"},
+        {"id": "b", "text": "The next call costs more than before; avoid by caching"},
+        {"id": "c", "text": "The summary may drop a detail; avoid by saving key facts as notes"},
+        {"id": "d", "text": "The program can no longer call tools; avoid by restarting it"}
+      ]
+    }
+  ]
+}

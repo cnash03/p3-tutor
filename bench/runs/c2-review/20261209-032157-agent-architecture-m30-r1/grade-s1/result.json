@@ -1,0 +1,109 @@
+{
+  "duration_api_ms": 118339,
+  "stop_reason": "end_turn",
+  "session_id": "13b918eb-e16f-4598-9a16-ad3bf8ee4a94",
+  "total_cost_usd": 0.4426850000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 5654,
+    "cache_read_input_tokens": 91792,
+    "output_tokens": 3142,
+    "output_tokens_details": {
+      "thinking_tokens": 52
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5654,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 375,
+        "cache_read_input_tokens": 47112,
+        "cache_creation_input_tokens": 3222,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3222
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 17016,
+      "cacheReadInputTokens": 390525,
+      "cacheCreationInputTokens": 69543,
+      "webSearchRequests": 0,
+      "costUSD": 0.4426850000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4283,
+      "cacheCreationEphemeral5mInputTokens": 29845,
+      "cacheCreationEphemeral1hInputTokens": 39698,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxfkc4yf-aa6b9107"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I've graded submission s1 for quiz 0001 and written the grades to `grades/0001-s1.json`.\n\n**Score: 2 correct, 2 partial, 2 wrong.**\n\n- **Correct:** q1 (the loop is what makes an agent) and q3 (a step limit stops a stuck loop).\n- **Partial:** q5 gave the what (the result goes back to the model) but not the why. q6 was right that the model picks a tool from its description, but wrong that it remembers earlier sessions on its own.\n- **Wrong:** q2 and q4 both treated the model as running the tools. Only the program runs them, then it calls the model again with the result. That means q4 is 4 model calls: the question plus three tool results.\n\nFor next steps, state the why in q5, and remember that the model sees only what is sent on each call (q6).\n\nI also added learning record `0003` and updated `NOTES.md` with these results. s2 is not graded yet.\n\n**Practice question:** The model requests check_calendar, then search_manuals, then writes the answer. How many model calls is that?\n(a) 2 (b) 3 (c) 4 (d) 1",
+  "ttft_ms": 1167,
+  "type": "result",
+  "duration_ms": 20855,
+  "uuid": "a5ffc80d-5d32-4219-b084-f2301733abfb",
+  "ttft_stream_ms": 714,
+  "time_to_request_ms": 60,
+  "first_content_frame_ms": 714,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {}
+}

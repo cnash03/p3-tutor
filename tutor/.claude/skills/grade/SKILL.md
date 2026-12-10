@@ -63,7 +63,7 @@ In every item:
 
 - Tie the correction to the lesson when there is one: name the section that covers it, so the learner can reread exactly that.
 - Never just restate the key's answer; the reason is the point.
-- Write it as a few short sentences, longer for a `wrong` item than a `correct` one, and only as long as the reasoning needs.
+- Keep it short, because the learner found longer feedback hard to get through: about 40 words for a `correct` item, 60 for `partial`, 70 for `wrong`, and about 80 for the summary. Say each point once; one sentence of the key's rationale is usually enough.
 
 ## Summary
 
@@ -76,9 +76,16 @@ The `summary` speaks to the learner about the whole submission, in this order:
 
 ## Write
 
-1. Write `grades/NNNN-sN.json`, named after the quiz and the submission, exactly as `FORMATS.md` shows, with one item per quiz item in the same order, including items left blank.
-2. Write a learning record when the grades are evidence, real understanding of something non-trivial or a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`.
-3. Update `NOTES.md` with what the learner knows, what they do not yet know, and any mistake that keeps coming back across grades.
+1. Draft the grade to `drafts/NNNN-sN-grade.json`, never to `grades/` yet, exactly as `FORMATS.md` shows, with one item per quiz item in the same order, including items left blank.
+2. Have the draft reviewed, at most two passes:
+   1. Start the `grade-reviewer` subagent with the Agent tool. Its task message names the draft grade, the quiz, its key and the submission, and nothing of your own reasoning about the verdicts.
+      Wait for its report before you do anything else.
+   2. Fix every finding in the draft, or decide on purpose not to and note why.
+   3. If the report had any finding in section 1 (useful) or check 3.1 (length), review the revised draft once more; otherwise, or after the second pass, stop.
+   4. Write the final grade once to `grades/NNNN-sN.json` with the Write tool (never copy it with the shell).
+   5. Write `review-records/NNNN-sN-grade.md`: how many passes ran, each finding by check number and item id, and what you changed for it or why you did not.
+3. Write a learning record when the grades are evidence, real understanding of something non-trivial or a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`.
+4. Update `NOTES.md` with what the learner knows, what they do not yet know, and any mistake that keeps coming back across grades.
 
 ## Finish
 

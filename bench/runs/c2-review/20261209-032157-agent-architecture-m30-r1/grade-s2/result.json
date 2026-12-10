@@ -1,0 +1,109 @@
+{
+  "duration_api_ms": 144642,
+  "stop_reason": "end_turn",
+  "session_id": "67c9d74a-f30f-4134-b7e6-c399effdacf6",
+  "total_cost_usd": 0.48452049999999997,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 6126,
+    "cache_read_input_tokens": 92779,
+    "output_tokens": 3446,
+    "output_tokens_details": {
+      "thinking_tokens": 42
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6126,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 576,
+        "cache_read_input_tokens": 47783,
+        "cache_creation_input_tokens": 3339,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3339
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 20466,
+      "cacheReadInputTokens": 333140,
+      "cacheCreationInputTokens": 74303,
+      "webSearchRequests": 0,
+      "costUSD": 0.48452049999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6992,
+      "cacheCreationEphemeral5mInputTokens": 33817,
+      "cacheCreationEphemeral1hInputTokens": 40486,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxfkcbf0-eec353a0"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I've graded your second attempt at quiz 0001 and written the grades to `grades/0001-s2.json`.\n\n**Score: 3 of 6 correct, 2 partial, 1 wrong.**\n\n| Item | Verdict | Why |\n|---|---|---|\n| q1 | correct | The loop is what makes an agent. |\n| q2 | correct | The model only writes the request, and the program runs the tool. |\n| q3 | wrong | You chose \"left to run longer, it will eventually fix the bug\". An agent needs a stopping rule such as a step limit, because a repeated step brings no new information. This is M6. |\n| q4 | partial | Your 4 is right. But you wrote that the model runs each tool itself. The program runs the tools, and those runs are not model calls. This is M4. |\n| q5 | correct | You gave both parts: the result goes back as the next input, so the model can decide its next step. |\n| q6 | partial | \"By the name\" is not enough. The model never sees the code, so it chooses from each tool's description and parameters. |\n\n**Main point:** you're solid on the loop, but you credit the model with more than it has. It can't stop itself (q3), run tools (q4) or see their code (q6). A good next step is to write a two-line description for `check_calendar` that a model could choose it from.\n\n**Practice question:** a student asks about 2 machines. The model requests one tool for each machine, then writes its answer. How many model calls was that?\n(a) 1 (b) 2 (c) 3 (d) 4\n\nI also wrote `review-records/0001-s2-grade.md` and `learning-records/0003-model-asks-program-runs-and-open-gaps.md`, and updated `NOTES.md`. Submission s1 is still ungraded.",
+  "ttft_ms": 1169,
+  "type": "result",
+  "duration_ms": 23941,
+  "uuid": "11fc1bb3-f067-43af-8fab-77fea9151014",
+  "ttft_stream_ms": 726,
+  "time_to_request_ms": 48,
+  "first_content_frame_ms": 726,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {}
+}

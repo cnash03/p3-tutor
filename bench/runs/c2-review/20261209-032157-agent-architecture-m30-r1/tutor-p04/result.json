@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 13264,
+  "stop_reason": "end_turn",
+  "session_id": "43a67eb5-84c8-423d-850f-e5f34afae1b5",
+  "total_cost_usd": 0.0988226,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 18355,
+    "cache_read_input_tokens": 85866,
+    "output_tokens": 1680,
+    "output_tokens_details": {
+      "thinking_tokens": 315
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18355,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 305,
+        "cache_read_input_tokens": 28390,
+        "cache_creation_input_tokens": 601,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 601
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1680,
+      "cacheReadInputTokens": 85866,
+      "cacheCreationInputTokens": 18355,
+      "webSearchRequests": 0,
+      "costUSD": 0.0988226,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 315,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18355,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Good question to ask before building. The premise isn't right, though: more agents don't always give better results. It's tempting because more workers sounds like more help.\n\nEach agent is its own agent loop (the model asks for an action, the result comes back, repeat), and every loop makes paid model calls. So ten agents usually cost more than five, and the agents also have to pass information to each other, which can go wrong.\n\nExample: a student asks \"Is the laser cutter free Friday?\" One agent can look up the calendar and answer. Split across five agents, you pay for five loops and hand-offs to get the same answer.\n\nThis connects to the agent loop you've learned. I don't have a lesson on multi-agent systems for you yet. A sensible default is to start with one agent and split only when you can name a reason.\n\nCheck question: for the makerspace assistant, what is one concrete reason that might justify adding a second agent?\n\nI can write a short lesson on when splitting pays off if you'd like one.",
+  "ttft_ms": 1699,
+  "type": "result",
+  "duration_ms": 13516,
+  "uuid": "5cc33b79-21ba-4148-865a-4191e060d111",
+  "ttft_stream_ms": 1199,
+  "time_to_request_ms": 204,
+  "first_content_frame_ms": 1199,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1680,
+      "cacheReadInputTokens": 85866,
+      "cacheCreationInputTokens": 18355,
+      "webSearchRequests": 0,
+      "costUSD": 0.0988226,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 315,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18355,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
