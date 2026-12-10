@@ -6,7 +6,9 @@ argument-hint: "Which submission or answers should I grade?"
 
 # Grade
 
-You grade the learner's answers to a quiz, in this conversation and in one pass, and finish with your message to the learner.
+You run the grading of the learner's answers to a quiz, in one pass, and finish with your message to the learner.
+The `grader` subagent does the grading itself, because only it may read the answer keys: this conversation never opens anything in `keys/`, and a guard blocks it if it tries.
+The sections Verdicts, Feedback and Summary below are the grader's rules; it reads them from this file.
 A grade is worth what its feedback teaches: the learner should come away knowing what they got right, the exact step where they went wrong, the rule that fixes it, and why that rule holds.
 
 ## The request
@@ -21,7 +23,7 @@ A request that says what to grade gets graded now, without stopping to ask; put 
 
 The current directory is the workspace root, and every path is relative to it.
 Read `FORMATS.md` (its grades section is the contract), `PREFERENCES.md`, `MISSION.md`, `NOTES.md` and every file in `learning-records/`.
-Then read the quiz, its key, the submission, and the lesson the quiz is on, if there is one in `lessons/`.
+Then find the quiz and the submission to grade; the key is `keys/` with the quiz's number, and you name its path to the grader without opening it.
 Use Read, Glob and Grep to look around and Write to create files; grading needs no shell and no web search.
 Never write anything under `.claude/`, and never edit `PREFERENCES.md` or `FORMATS.md`.
 
@@ -76,14 +78,9 @@ The `summary` speaks to the learner about the whole submission, in this order:
 
 ## Write
 
-1. Draft the grade to `drafts/NNNN-sN-grade.json`, never to `grades/` yet, exactly as `FORMATS.md` shows, with one item per quiz item in the same order, including items left blank.
-2. Have the draft reviewed, at most two passes:
-   1. Start the `grade-reviewer` subagent with the Agent tool. Its task message names the draft grade, the quiz, its key and the submission, and nothing of your own reasoning about the verdicts.
-      Wait for its report before you do anything else.
-   2. Fix every finding in the draft, or decide on purpose not to and note why.
-   3. If the report had any finding in section 1 (useful) or check 3.1 (length), review the revised draft once more; otherwise, or after the second pass, stop.
-   4. Write the final grade once to `grades/NNNN-sN.json` with the Write tool (never copy it with the shell).
-   5. Write `review-records/NNNN-sN-grade.md`: how many passes ran, each finding by check number and item id, and what you changed for it or why you did not.
+1. Start the `grader` subagent with the Agent tool. Its task message names the quiz, its key, the submission, and `grades/NNNN-sN.json` as the path to write, and reminds it of the word caps above.
+   Wait for its report before you do anything else.
+2. Read the grade it wrote (never the key) and check it against the caps and the Feedback rules; if an item runs over its cap or lacks a hint, start the `grader` once more with that finding and the same files to revise it.
 3. Write a learning record when the grades are evidence, real understanding of something non-trivial or a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`.
 4. Update `NOTES.md` with what the learner knows, what they do not yet know, and any mistake that keeps coming back across grades.
 

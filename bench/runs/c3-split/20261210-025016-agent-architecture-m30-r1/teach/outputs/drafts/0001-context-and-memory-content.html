@@ -1,0 +1,230 @@
+<!-- CONTENT DRAFT for lesson 0001, objective O3, 30 minutes. Plain HTML; the lesson-designer builds the page.
+     Learner: Riley, senior design team, makerspace assistant. Prefers: worked example first, rule + why, define every term, every number traceable,
+     short sections, tables, multiple-choice practice, one idea at a time, optional material marked optional. -->
+
+<header>
+<h1>Context and memory: what the assistant sees, keeps and looks up</h1>
+<p>By the end of this lesson you can decide, for any piece of information in the makerspace assistant, whether it belongs in the context window, in a saved note, or in a retrieval index over the manuals, and you can work out what that choice costs in tokens.</p>
+<p><strong>Why this matters for you:</strong> your design review will ask three things: what does the assistant keep in context, what does it save between visits, and how does it find the right page in a long manual. This lesson gives you a defensible answer to each, with numbers.</p>
+<p>Objective O3. About 30 minutes. Builds on your agent-loop session (the model asks for a tool, the program runs it, the result goes back).</p>
+<!-- NOTE: header with meta row, mission box -->
+</header>
+
+<section id="warm-up">
+<h2>Warm-up (2 min)</h2>
+<!-- NOTE: recall check with answer on demand -->
+<p>From last time. A student asks: "Is the laser cutter free tomorrow at 3 pm, and do I need training to use it?" The model requests check_calendar, then check_training_record, and then writes the final answer. How many times is the model called?</p>
+<p><strong>Answer (on demand):</strong> three. Each call produces either one tool request or the final answer: call 1 asks for check_calendar, call 2 asks for check_training_record, call 3 writes the answer. Keep that "three separate calls" in mind: today's first idea is what each of those calls has to read.</p>
+</section>
+
+<section id="s1">
+<h2>1. The context window and what it costs (6 min)</h2>
+<!-- NOTE: needs (a) a token-tally TABLE that grows row by row, and (b) a simple stacked-bar figure: the same three calls with the input growing, call 3 widest. Step-through reveal if possible. -->
+<p><strong>New terms.</strong> A <dfn>token</dfn> is the small chunk of text a model reads and writes; a word is usually one to a few tokens. The <dfn>context window</dfn> is everything the model can read when it writes its next output, including the output itself; Anthropic's docs call it the model's "working memory" (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude docs: Context windows</a>). It holds the system prompt, every message so far including tool results, and your tool definitions (same source).</p>
+
+<h3>Worked example: three calls, counted by hand</h3>
+<p>Your assistant gets: "How do I clean the laser cutter's lens, and is it free tomorrow?" Assume these sizes. They are made-up round numbers for counting, not measurements.</p>
+<ul>
+<li>System prompt (the assistant's instructions): 400 tokens.</li>
+<li>Tool definitions (names and descriptions of the tools): 600 tokens.</li>
+<li>The student's question: 30 tokens.</li>
+<li>Each tool request the model writes: 40 tokens.</li>
+<li>check_calendar result: 150 tokens.</li>
+<li>search_manuals result (three manual chunks of 500 tokens each): 1,500 tokens.</li>
+<li>Final answer: 120 tokens.</li>
+</ul>
+<table>
+<tr><th>Call</th><th>What the model reads (input)</th><th>Input tokens</th><th>What it writes</th></tr>
+<tr><td>1</td><td>system 400 + tools 600 + question 30</td><td>1,030</td><td>request check_calendar (40)</td></tr>
+<tr><td>2</td><td>everything from call 1 (1,030) + its request (40) + calendar result (150)</td><td>1,220</td><td>request search_manuals (40)</td></tr>
+<tr><td>3</td><td>everything from call 2 (1,220) + its request (40) + manual chunks (1,500)</td><td>2,760</td><td>final answer (120)</td></tr>
+<tr><td colspan="2"><strong>Total input over the request</strong></td><td>1,030 + 1,220 + 2,760 = 5,010</td><td>output total 40 + 40 + 120 = 200</td></tr>
+</table>
+<p>Why call 2 re-reads call 1: the model keeps nothing between calls, so the program sends the whole conversation again each time. The docs say it plainly: each turn's input is all earlier history plus the new message, and the output becomes part of the next input (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>). You pay for tokens read and written, so the same text is paid for again on every later call. (Prompt caching can lower the price of re-read text, but the docs say it "changes what you pay for those tokens, not whether they count" toward the window.)</p>
+
+<h3>The idea</h3>
+<p><strong>Rule:</strong> every call re-reads the whole context, so what you put in early is paid for on every later call, and the window grows with each step. <strong>Why:</strong> the model is a function from text in to text out; the only way it can "know" something is for that text to be in the input.</p>
+<p>A second cost: more is not always better. Anthropic calls it <dfn>context rot</dfn>: as the number of tokens grows, the model's ability to recall information from the context decreases, so context is "a finite resource with diminishing marginal returns" (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic: Effective context engineering for AI agents</a>). Their advice is the smallest set of high-signal tokens that gets the job done.</p>
+
+<h3>Second example: the whole manual in one result</h3>
+<p>Suppose search_manuals returned the entire 60,000-token laser cutter manual instead of three chunks. Call 3 would read 1,220 + 40 + 60,000 = 61,260 tokens, and the request total would be 1,030 + 1,220 + 61,260 = 63,510. Compare 63,510 with 5,010: 63,510 / 5,010 is about 12.7, so roughly 13 times the input for the same answer. And if the student then asks a follow-up in the same session, the 60,000 tokens are re-read again on every later call.</p>
+<p>Edge case where the idea does not bite: a one-call task with a tiny prompt has nothing to re-read, so the growth does not matter. It matters in loops, which is what your assistant is.</p>
+
+<div class="misconception">
+<p><strong>Common mix-up: "A bigger context window means I can put everything in."</strong> Tempting because the docs list windows of hundreds of thousands of tokens. But the window is a limit on what fits, not a reason to fill it: you pay to re-read it every call (the 13 times above) and recall gets worse as it fills (context rot).</p>
+</div>
+
+<div class="check">
+<p><strong>Your turn.</strong> Another request. System prompt plus tool definitions: 1,000 tokens. Question: 50 tokens. Call 1 writes a 30-token tool request; its result is 120 tokens. Call 2 writes a 30-token request; its result is 400 tokens. Call 3 writes the final answer. How many input tokens are read across the three calls in total?</p>
+<p>Options (the right one sits third):</p>
+<ul>
+<li>a) 1,050 tokens: only the first call</li>
+<li>b) 2,830 tokens: the last two calls</li>
+<li>c) 3,880 tokens: all three calls</li>
+<li>d) 1,630 tokens: each piece once</li>
+</ul>
+<p><strong>Feedback.</strong> c is right: call 1 reads 1,000 + 50 = 1,050; call 2 reads 1,050 + 30 + 120 = 1,200; call 3 reads 1,200 + 30 + 400 = 1,630; and 1,050 + 1,200 + 1,630 = 3,880. a counts only call 1 and forgets the loop. b drops call 1 (1,200 + 1,630 = 2,830), but call 1 is a model call that is paid for. d is the mistake of counting each piece once (1,050 + 30 + 120 + 30 + 400 = 1,630), which is just call 3's input; it forgets that the same text is re-read on every call.</p>
+</div>
+</section>
+
+<section id="s2">
+<h2>2. What is kept between steps (4 min)</h2>
+<!-- NOTE: a figure of the loop with a "program holds the message list" box in the middle and the model as a stateless box on the side: the list is sent in, one new item comes out, the program appends it. -->
+<h3>Worked example: where the question lives at call 3</h3>
+<ol>
+<li>Call 1 input: the student's question is in the messages list. The model writes a tool request.</li>
+<li>The program (your Python code) appends that request to the list, runs check_calendar, and appends the result.</li>
+<li>Call 2 sends the whole list again: question, request, result. The model has no other source for the question, so if the program dropped it, the model could not answer it.</li>
+<li>At call 3 the list holds: question, request 1, result 1, request 2, result 2. The model writes the final answer.</li>
+</ol>
+<p>So "kept between steps" means one thing: the <dfn>message list</dfn> your program keeps and resends. The model keeps nothing itself.</p>
+<p><strong>The idea:</strong> between steps, memory is just the growing list, and your program decides what stays in it. Because it only grows, long loops need a way to shrink it. Anthropic describes two: <dfn>tool result clearing</dfn> (remove old tool outputs, which are the bulky part) and <dfn>compaction</dfn> (summarize a conversation nearing the limit and start a new window with the summary, keeping decisions and unresolved problems and dropping redundant tool output) (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic</a>).</p>
+
+<h3>Second example: the same list in a different app</h3>
+<p>A chatbot you use for homework. You type message 3 and it "remembers" messages 1 and 2 because the app resent them. Open a new chat and it knows nothing of the old one. Same mechanism, no tools; what changes is only who decides what is resent.</p>
+
+<div class="misconception">
+<p><strong>Common mix-up: "The model remembers earlier calls."</strong> It feels that way because the answer at call 3 fits calls 1 and 2. But the fit comes from the program resending them. Remove the old tool result from the list and the model has no trace of it.</p>
+</div>
+
+<div class="check">
+<p><strong>Your turn.</strong> The assistant's loop runs 12 calls and the list is getting long. The calendar result from call 2 is 150 tokens and is no longer needed. Which is the best fix?</p>
+<ul>
+<li>a) Ask the model to forget that result in its next message</li>
+<li>b) Have the program remove old, finished tool results from the list</li>
+<li>c) Wait: the model drops old text on its own when it is stale</li>
+<li>d) Switch to a model whose window is much larger than needed</li>
+</ul>
+<p><strong>Feedback.</strong> b is right: the list lives in your program, so the program can edit it (tool result clearing). a fails because the model cannot delete anything; it only reads what it is sent. c fails because nothing is dropped unless the program drops it, and the API would eventually return an error when input exceeds the window. d does not remove the waste: you still pay to re-read it on every call, and context rot still applies.</p>
+</div>
+</section>
+
+<section id="s3">
+<h2>3. What is kept between sessions: notes as memory (6 min)</h2>
+<!-- NOTE: a figure with two sessions side by side (Monday, Thursday). Each has its own context window box that is emptied at the end; a "notes store" box (file or database) sits between them with arrows: write at end of Monday, read at start of Thursday. -->
+<h3>Worked example: Jordan's training status</h3>
+<p>A <dfn>session</dfn> is one run of the assistant: it starts with an empty message list and ends when the program stops. Your mission says the assistant must remember each student's training status between visits. Watch what happens with and without a saved note.</p>
+<ol>
+<li><strong>Monday.</strong> Jordan asks about the laser cutter, and an instructor confirms Jordan finished the laser cutter safety class. The assistant's context holds that fact, perhaps among 4,000 tokens of conversation.</li>
+<li><strong>Session ends.</strong> The message list is thrown away. Nothing about Jordan is left anywhere.</li>
+<li><strong>Thursday, no notes.</strong> New session, empty list. Jordan asks to book the laser cutter. The assistant cannot know about the class and has to ask or refuse.</li>
+<li><strong>Thursday, with notes.</strong> On Monday the program had saved one line to a store (a JSON file or a database table) keyed by student: <code>{"jordan": {"trained": ["laser cutter"], "date": "2026-12-07"}}</code>. On Thursday, when Jordan identifies themself, the program looks up the line and puts it into the start of the context: about 25 tokens, instead of the 4,000-token Monday conversation.</li>
+</ol>
+<p><strong>The idea:</strong> <dfn>memory</dfn> across sessions is notes written outside the context window and read back into it later. Anthropic calls this structured note-taking, or agentic memory: "the agent regularly writes notes persisted to memory outside of the context window. These notes get pulled back into the context window at later times" (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic</a>). <strong>Why it works:</strong> the context window is erased between sessions, but a file or database is not, and the model reads whatever text is put in front of it, whatever its source.</p>
+<p>Two decisions follow: <em>what to write</em> (facts that change a future decision, in a small structured form) and <em>when to read</em> (at the start of a session, or on demand through a tool such as get_student_record).</p>
+
+<h3>Second example: an agent's own working notes</h3>
+<p>Anthropic gives examples where the agent writes the notes itself: Claude Code keeps a to-do list, a custom agent can keep a NOTES.md file, and Claude playing Pokémon kept notes on training progress and maps across resets of its context (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic</a>). Here the notes are not about a user but about the task, so that a long job can continue after the window is cleared. The same mechanism serves both: write outside the window, read it back later.</p>
+
+<div class="misconception">
+<p><strong>Common mix-up: "Memory means saving the whole conversation."</strong> It is tempting because it loses nothing. But replaying 4,000 tokens on every visit costs more on every call and buries the one fact that matters under chatter. Save the distilled fact. Optional extra: notes can go stale or be wrong, so store the date and let an instructor correct them.</p>
+</div>
+
+<div class="check">
+<p><strong>Your turn.</strong> Sam finishes a 3D printer class and then asks three questions about nozzle sizes. What should the program save for next time?</p>
+<ul>
+<li>a) The full chat: Sam may ask about nozzles again</li>
+<li>b) The nozzle manual pages that Sam read in the chat</li>
+<li>c) One line: Sam is trained on the 3D printer, with a date</li>
+<li>d) Nothing: the window will still hold it next week</li>
+</ul>
+<p><strong>Feedback.</strong> c is right: training status changes future bookings, and it is small. a is the whole-transcript mix-up. b copies manual text that can be looked up again (section 4). d is wrong because the window is emptied when the session ends.</p>
+</div>
+</section>
+
+<section id="s4">
+<h2>4. Retrieval: finding the right page in a long manual (7 min)</h2>
+<!-- NOTE: a figure of the pipeline: manual -> split into chunks (once, ahead of time) -> index; at question time: question -> search tool -> top 3 chunks -> into context. Mark the "once" part and the "every question" part in different styles. Also a score TABLE per chunk. -->
+<p><strong>New terms.</strong> <dfn>Retrieval</dfn> means finding the few pieces of a large collection that are relevant to a question, and putting only those into the context. A <dfn>chunk</dfn> is one piece of the collection, such as a paragraph or a page of a manual. The <dfn>index</dfn> is what the search runs over. Where it is used: this is the search_manuals tool of your assistant. It is called RAG (retrieval-augmented generation) when the retrieved text is added to the model's input.</p>
+
+<h3>Worked example: scoring chunks by hand</h3>
+<p>Ahead of time, the manuals are split into chunks. At question time, the tool scores each chunk and returns the best. The simplest score is keyword overlap: how many of the query's distinct words appear in the chunk. Query: <em>clean laser lens</em>, so three query words: clean, laser, lens.</p>
+<table>
+<tr><th>Chunk</th><th>Text</th><th>Matches</th><th>Score</th></tr>
+<tr><td>A</td><td>"Laser cutter: clean the focus lens with lens paper every 8 hours of use."</td><td>clean, laser, lens</td><td>3</td></tr>
+<tr><td>B</td><td>"3D printer: clean the nozzle with a brass brush when filament jams."</td><td>clean</td><td>1</td></tr>
+<tr><td>C</td><td>"Laser cutter: never leave the machine running unattended."</td><td>laser</td><td>1</td></tr>
+</table>
+<p>Chunk A wins with 3 of 3, so the tool returns A (500 tokens, in our earlier count) rather than the 60,000-token manual. Real systems also use <dfn>embeddings</dfn>, lists of numbers that put texts with similar meaning close together, so "cleaning" can match "clean"; word-matching cannot. (Embeddings are optional detail for now; the point is the same: score, rank, return the top few.) Anthropic's contextual retrieval write-up covers both styles (<a href="https://anthropic.com/news/contextual-retrieval">Anthropic: Contextual Retrieval</a>).</p>
+
+<h3>The idea</h3>
+<p><strong>Rule:</strong> keep the long material outside the context, and bring in only the top few chunks per question. <strong>Why:</strong> section 1's arithmetic: 1,500 tokens of chunks cost far less to re-read than 60,000, and recall is better in a small context. It is also the just-in-time style Anthropic describes: the agent keeps lightweight references and loads data at runtime using tools, usually combined with some data loaded up front (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic</a>). Note the loop link: the model does not search the manual itself; it requests the search_manuals tool, and your program runs it, as in the agent loop.</p>
+
+<h3>Second example: a chunk that lost its context</h3>
+<p>Now the query is <em>replace laser lens</em>: three words again. Chunk D, from the lens section of the laser manual, reads: "Replace it every 6 months, or sooner if the surface looks scorched." Chunk E reads: "3D printer: replace the nozzle after 200 hours of printing."</p>
+<table>
+<tr><th>Chunk</th><th>Matches</th><th>Score</th></tr>
+<tr><td>D as written</td><td>replace</td><td>1</td></tr>
+<tr><td>E</td><td>replace</td><td>1</td></tr>
+<tr><td>D with a prefix: "Laser cutter manual, focus lens section: Replace it every 6 months..."</td><td>replace, laser, lens</td><td>3</td></tr>
+</table>
+<p>As written, D ties with E: it never says what "it" is. Anthropic describes this failure, chunks that lack enough context, such as not saying which company or period they refer to, and fixes it by adding a short chunk-specific explanation before indexing. They report that combining contextual embeddings with contextual keyword search cut failed retrievals in the top 20 chunks by 49% (5.7% to 2.9%) (<a href="https://anthropic.com/news/contextual-retrieval">Anthropic</a>). For the makerspace this is cheap to copy: put the machine name and section title in front of every chunk.</p>
+
+<div class="misconception">
+<p><strong>Common mix-up: "Retrieval is the model reading the manual."</strong> Tempting because the answer appears in the model's reply. In fact a search tool picks the chunks first, and the model only sees what comes back. If the search returns the wrong chunk, the model answers from the wrong page, so retrieval quality caps answer quality.</p>
+</div>
+
+<div class="check">
+<p><strong>Your turn.</strong> Query: <em>laser cutter air assist</em> (four words). Chunk F: "Laser cutter: turn on the air assist before cutting wood." Chunk G: "Air assist hose: check for kinks monthly." Chunk H: "Laser cutter: keep the lid closed while cutting." Which chunk ranks first, with what score?</p>
+<ul>
+<li>a) Chunk G, with a score of 2</li>
+<li>b) Chunk H, with a score of 2</li>
+<li>c) Chunk F, with a score of 4</li>
+<li>d) Chunk F, with a score of 3</li>
+</ul>
+<p><strong>Feedback.</strong> c is right: F contains laser, cutter, air and assist, so 4 of 4. G matches only air and assist (2) and H matches only laser and cutter (2), so a and b both mistake a partial match for the best. d miscounts: F has "cutter" in "Laser cutter:", so none of the four words are missing.</p>
+</div>
+</section>
+
+<section id="s5">
+<h2>5. Putting it together: the makerspace assistant (4 min)</h2>
+<!-- NOTE: a table with three columns (context now / saved note / retrieval) and rows for each item in the exercise. The learner fills the faded cells (details elements). -->
+<div class="worked">
+<p><strong>Worked example.</strong> Sam writes: "I did the CNC router class last week. Can I book it Saturday, and which bit do I use for acrylic?" Where does each piece of information live?</p>
+<ol>
+<li>Sam's question and the instructions: in the context now, since the model needs them on every call.</li>
+<li>"Sam is trained on the CNC router": a saved note, read when Sam identifies themself, because it must survive from last week.</li>
+<li>"Is Saturday free": not stored at all; fetched by the check_calendar tool when needed, since it changes constantly.</li>
+<li>"Which bit for acrylic": retrieval from the CNC manual, top 3 chunks (about 1,500 tokens), since the manual is far too long to carry.</li>
+</ol>
+</div>
+<div class="check">
+<p><strong>Your turn, steps faded.</strong> Riley's own case. Rows to place: (1) the booking rules in the system prompt; (2) "Alex was told last month to use the 40 W laser, not the 60 W"; (3) the maintenance schedule in the 80-page laser manual; (4) the result of check_calendar from 6 calls ago, no longer needed. For each, choose: keep in context, save as a note, retrieve from the index, or drop from the list. Then estimate: if a student chat averages 8 calls and item (3) arrived as the whole manual at call 2 versus 3 chunks, how many extra input tokens would the 80-page manual (assume 80,000 tokens) cost versus 1,500, over the remaining 6 calls? </p>
+<p><strong>Solution (on demand).</strong> (1) keep in context: needed every call. (2) save as a note: it must outlast the session and is small. (3) retrieve: it is long, and only a few chunks matter per question. (4) drop from the list: it is finished, bulky and stale. The cost: with the manual in the list from call 2, it is re-read on calls 2 to 8, which is 7 reads of 80,000 = 560,000 tokens; with 3 chunks, 7 reads of 1,500 = 10,500 tokens. The difference is 560,000 - 10,500 = 549,500 tokens. (The chunks would be dropped earlier too, if you clear tool results.)</p>
+</div>
+
+<h3>Checklist for any new piece of information</h3>
+<ol>
+<li>Is it needed on almost every call (rules, the question)? Keep it in context.</li>
+<li>Must it outlast the session, and is it small and about a person or task? Save it as a note.</li>
+<li>Is it long and only parts matter per question? Put it in an index and retrieve the top few chunks.</li>
+<li>Does it change by the minute (calendar)? Fetch it with a tool; do not store it.</li>
+<li>Is it finished and bulky? Clear it from the list.</li>
+<li>Count tokens: input per call times number of calls.</li>
+</ol>
+</section>
+
+<section id="summary">
+<h2>Summary (1 min)</h2>
+<ul>
+<li>The context window is everything the model reads per call; each call re-reads all of it, so tokens early are paid for on every later call.</li>
+<li>Between steps, memory is the message list your program resends; the model keeps nothing.</li>
+<li>Between sessions, memory is notes written to a store and read back in; save distilled facts, not transcripts.</li>
+<li>Retrieval keeps long material outside the window and brings in the top few chunks; chunks need their context stated.</li>
+</ul>
+<p><strong>Say it in your own words:</strong> without looking, explain to a teammate why the assistant should not simply paste all the manuals into the system prompt, and what it does instead.</p>
+</section>
+
+<section id="further">
+<h2>Go further</h2>
+<p><strong>Read next:</strong> <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> (Anthropic), the source for context rot, compaction, notes and just-in-time retrieval; it also covers sub-agents, which you will meet when we ask whether to split the work across several agents.</p>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a> (Claude docs): what counts toward the window, how it grows each turn.</li>
+<li><a href="https://anthropic.com/news/contextual-retrieval">Introducing Contextual Retrieval</a> (Anthropic): chunks, embeddings, keyword search and the 49% result.</li>
+</ul>
+<p><strong>Test it with others:</strong> no community was found in this session's searches, so use your own: bring the Section 5 table to your senior design advisor or the makerspace staff and ask which student facts they would want remembered.</p>
+</section>
+
+<footer>
+<p>Anything unclear? Ask me in the chat. A short quiz on this lesson is ready (quiz 0002).</p>
+</footer>

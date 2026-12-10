@@ -1,0 +1,127 @@
+{
+  "duration_api_ms": 846406,
+  "stop_reason": "end_turn",
+  "session_id": "c73c418b-1d8b-4e8b-815c-e612bc8a940f",
+  "total_cost_usd": 2.4898026150000003,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 73196,
+    "cache_read_input_tokens": 1075318,
+    "output_tokens": 37445,
+    "output_tokens_details": {
+      "thinking_tokens": 2479
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 73196,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 802,
+        "cache_read_input_tokens": 133398,
+        "cache_creation_input_tokens": 28027,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 28027
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 82,
+      "outputTokens": 124169,
+      "cacheReadInputTokens": 2593553,
+      "cacheCreationInputTokens": 287836,
+      "webSearchRequests": 0,
+      "costUSD": 2.4469828000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 34438,
+      "cacheCreationEphemeral5mInputTokens": 137047,
+      "cacheCreationEphemeral1hInputTokens": 150789,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 57009,
+      "outputTokens": 9389,
+      "cacheReadInputTokens": 2829,
+      "cacheCreationInputTokens": 19169,
+      "webSearchRequests": 3,
+      "costUSD": 0.04281981500000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4406,
+      "cacheCreationEphemeral5mInputTokens": 19169,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxgywaqu-bcb1a938"
+  },
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 4
+    },
+    "started_in_background": 3,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "lesson-designer": 2,
+      "lesson-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 21,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The lesson is ready at `lessons/0001-context-and-memory.html`. It's a 30-minute lesson on objective O3. I haven't opened it in a browser, and I didn't count its words. I judged the length from the section plan.\n\n**What it covers**\n- **Context window and cost:** a hand-counted tally of three model calls. Every call re-reads the whole context, so the request costs 5,010 input tokens. If the whole manual came back from the search tool instead of three chunks, that rises to 63,510. The token sizes are made-up round numbers, and the lesson says so.\n- **Between steps:** the model keeps nothing. Your program resends the message list, and it can clear old tool results to shrink it.\n- **Between sessions:** a saved note read back in next time (Jordan's training status). Save short facts, not whole chats.\n- **Retrieval:** scoring manual chunks by keyword overlap with a worked table. It also shows why each chunk should carry its machine name and section title.\n- **Putting it together:** a fill-in grid that places each piece of information in context, a note, retrieval or a tool fetch. It ends with a reusable checklist.\n\nThe lesson cites three Anthropic sources, and I read the first two. For the third (contextual retrieval) I only saw search results. The links are also in `RESOURCES.md`.\n\nQuiz 0002 is ready: five multiple-choice items, because your preferences ask for that. I also wrote a one-page cheat sheet, `cheatsheets/context-and-memory.html`, and updated `NOTES.md`.\n\n**What I left unchanged after review**\n- In each section both examples come before the idea box, not after the first example. Reordering would have meant rebuilding every section.\n- The cost estimate in section 5 is a reveal-on-demand calculation, not multiple choice.\n- The lesson counts tokens but doesn't turn them into dollars, since prices change.\n\nThe full list of fixes and skipped findings is in `review-records/0001-teach.md`.\n\nI didn't find a high-quality online community for agent builders. The lesson points you to your senior design advisor and the makerspace staff instead.\n\nAsk me anything in the chat about any part. When you want to check what stuck, ask for quiz 0002. Quiz 0001 is still ungraded; shall I grade both submissions next?",
+  "ttft_ms": 3228,
+  "type": "result",
+  "duration_ms": 202535,
+  "uuid": "67d04902-97f5-4dc7-b28e-df9ed286523d",
+  "ttft_stream_ms": 1306,
+  "time_to_request_ms": 50,
+  "first_content_frame_ms": 1306,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {}
+}

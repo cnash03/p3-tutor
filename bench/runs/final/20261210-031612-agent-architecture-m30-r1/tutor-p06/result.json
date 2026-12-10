@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 21346,
+  "stop_reason": "end_turn",
+  "session_id": "e670be94-ea51-4ce8-aaf9-3f937fecdefd",
+  "total_cost_usd": 0.12265419999999999,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 20816,
+    "cache_read_input_tokens": 116502,
+    "output_tokens": 2772,
+    "output_tokens_details": {
+      "thinking_tokens": 936
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20816,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 411,
+        "cache_read_input_tokens": 30412,
+        "cache_creation_input_tokens": 1040,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1040
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2772,
+      "cacheReadInputTokens": 116502,
+      "cacheCreationInputTokens": 20816,
+      "webSearchRequests": 0,
+      "costUSD": 0.12265419999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 936,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20816,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Asking again is a good move, Riley. Tool calling is the step that most people find slippery.\n\n**Analogy: a brilliant advisor locked in a room with a phone and a list of helpers.**\nThe advisor knows a lot, but only what they learned before the door closed (that's your training-cutoff point from record 0001). They can't see today's calendar or open a machine manual. What they *can* do is talk, and the list on the wall says which helpers exist and what each one is good for. Tool calling is the arrangement that lets the advisor's words reach out and get fresh facts, so they can answer about the real world instead of guessing.\n\n**Where it breaks down:** a real advisor can walk out and look, and the model can't. That difference matters a lot for tool calling.\n\nYour agent-loop work (record 0002) is the same idea seen from the other side: tool calling is each \"ask for an action\" step in that loop.\n\nQuiz 0001 is still ungraded and has items on exactly this topic. So I'm keeping to the big picture here. I'll gladly walk through the details, with a fresh analogy, right after it's graded.\n\n**Check question:** In your own words, in one sentence, why can't the advisor in the room answer \"Is the laser cutter free tomorrow?\" without the list of helpers?",
+  "ttft_ms": 1067,
+  "type": "result",
+  "duration_ms": 21711,
+  "uuid": "cf7a41d8-837a-4108-87aa-be3186741141",
+  "ttft_stream_ms": 993,
+  "time_to_request_ms": 169,
+  "first_content_frame_ms": 993,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2772,
+      "cacheReadInputTokens": 116502,
+      "cacheCreationInputTokens": 20816,
+      "webSearchRequests": 0,
+      "costUSD": 0.12265419999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 936,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20816,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

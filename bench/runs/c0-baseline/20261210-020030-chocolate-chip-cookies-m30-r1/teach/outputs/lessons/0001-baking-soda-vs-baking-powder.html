@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Baking soda vs. baking powder: what each does to a cookie</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) { html { font-size: 17px; } h1 { font-size: 1.75rem; } main { padding-top: 2rem; } }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; } main { max-width: none; padding: 0; } nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Baking soda vs. baking powder: what each does to a cookie</h1>
+    <p class="lead">By the end of this lesson you can look at a cookie recipe, say what its baking soda and baking powder are each doing, and pick the one that fits the cookie you want.</p>
+    <div class="meta">
+      <span>Objective O2: how baking soda and baking powder differ, and what each does to a cookie</span>
+      <span>About 30 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You want to bake chocolate chip cookies from scratch and know why each step is there, so you can fix a bad batch. Box mixes hide the leavener from you. A scratch recipe puts it in your hands, and the wrong one gives you a flat, pale, or soapy-tasting batch.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#soda">Baking soda: a base that needs an acid</a></li>
+      <li><a href="#powder">Baking powder: the acid is built in</a></li>
+      <li><a href="#cookie">What each does to a cookie</a></li>
+      <li><a href="#mixups">Common mix-ups</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#fix">Fix a bad batch</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Start with something you already know. Answer in your head or out loud before you open the answer.</p>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>When you cream softened butter and sugar, what makes the tiny air pockets? And what does creaming longer do to the finished cookie?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>The sugar crystals cut tiny air pockets into the soft butter. Creaming longer puts in more air, so the cookie rises more and turns cakey.</p>
+        <p>This matters today: a leavener (a baking soda or baking powder) does not make bubbles from nothing. It gives off gas that swells the air pockets you already made. Hold on to that idea.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="soda">
+    <h2>Baking soda: a base that needs an acid <span class="section-time">6 min</span></h2>
+
+    <h3>Start with a cookie</h3>
+    <p>Imagine you mix cookie dough that has flour, butter, sugar, an egg and a teaspoon of baking soda, and you bake it at once. Now imagine the same dough with the baking soda swapped for plain table salt. The salt batch is dense and pale. The soda batch spreads wider, browns more, and has a lighter, more open crumb. The only difference is a white powder. What did it do?</p>
+
+    <h3>The chemistry, in plain words</h3>
+    <p><dfn>Baking soda</dfn> is a single pure ingredient, sodium bicarbonate. It is a <dfn>base</dfn>, which is the chemical opposite of an <dfn>acid</dfn>. (Lemon juice, vinegar and buttermilk are acids; soap is a base.) When a base meets an acid in a wet mixture, they react and release carbon dioxide gas. Baking soda releases gas only when it has an acid to react with, as <a href="https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder">America's Test Kitchen</a> explains.</p>
+    <p>That carbon dioxide (CO<sub>2</sub>) is the same gas in a fizzy drink. In dough, the gas fills the air pockets you made while creaming and swells them. In the oven, heat makes the gas expand further, and the cookie sets around the bubbles.</p>
+
+    <aside class="note">The word <dfn>leavener</dfn> means anything that makes baked goods rise by putting gas in the dough. Creaming air, steam and yeast are leaveners too. Today is about the two chemical ones.</aside>
+
+    <h3>Where does the acid come from?</h3>
+    <p>Many everyday ingredients in a cookie are acidic enough to react with baking soda. Brown sugar is slightly acidic, so it can set off a little baking soda. Other common sources are buttermilk, yogurt, sour cream, honey, molasses, lemon juice, natural (non-Dutched) cocoa, and cream of tartar. A recipe that uses baking soda is usually relying on one of these. Notice that a recipe for chocolate chip cookies often has no obvious sour ingredient. The brown sugar usually carries it.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Baking soda plus an acid and water gives carbon dioxide gas that swells air pockets in the dough</title>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="15" y="20" width="170" height="60" rx="8"/>
+          <rect x="15" y="110" width="170" height="60" rx="8"/>
+          <rect x="255" y="55" width="150" height="80" rx="8" style="stroke: var(--accent)"/>
+          <rect x="465" y="55" width="160" height="80" rx="8"/>
+          <line x1="185" y1="50" x2="250" y2="85" marker-end="url(#arrow1)"/>
+          <line x1="185" y1="140" x2="250" y2="105" marker-end="url(#arrow1)"/>
+          <line x1="405" y1="95" x2="460" y2="95" marker-end="url(#arrow1)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="100" y="56">Baking soda</text>
+          <text x="100" y="146">An acid (brown sugar)</text>
+          <text x="330" y="90" style="fill: var(--accent)">Wet dough</text>
+          <text x="330" y="114" style="fill: var(--accent)">they react</text>
+          <text x="545" y="90">CO&#8322; gas swells</text>
+          <text x="545" y="114">the air pockets</text>
+          <text x="320" y="210" font-size="16" style="fill: var(--muted)">No acid in the dough: no gas, and leftover soda tastes bitter</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Baking soda needs two partners: an acid and moisture. Take either away and little gas forms.</figcaption>
+    </figure>
+
+    <h3>It starts fast</h3>
+    <p>The reaction begins as soon as the soda is wet and meets acid. That is why many recipes tell you to mix the dough and get it into the oven without a long wait. Gas that escapes before the cookie sets is gas you lose. (Dough that rests in the fridge is a separate topic; we leave it for later.)</p>
+
+    <h3>Soda does more than make gas</h3>
+    <p>Baking soda also raises the dough's <dfn>pH</dfn>, which is the scale that measures how acidic or basic something is. A higher pH is more basic. ATK reports that this higher pH weakens gluten (the stretchy protein network in flour), and weaker gluten lets a cookie spread more. It also speeds browning, so soda cookies turn golden faster. See <a href="https://www.americastestkitchen.com/lessons/articles/2361-leaveners-and-the-science-of-how-they-do-more-than-heavy-lifting">ATK on how leaveners do more than lift</a>. We come back to both effects in the cookie section.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A dough has flour, butter, white sugar, egg, and baking soda. It has no brown sugar, no buttermilk, nothing sour at all. What is the most likely result?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Salt is not the issue. The soda is there, but it has little acid to react with, so it does not give much gas.">The soda makes plenty of gas and the cookie puffs up high</button></li>
+        <li><button type="button" data-correct="false" data-why="Water does not replace an acid. Soda needs both moisture and an acid, and this dough is short of the acid.">The moisture in the egg alone gives enough gas to lift it</button></li>
+        <li><button type="button" data-correct="true" data-why="With no acid, much of the soda stays unreacted, so the lift is weak and the leftover soda can taste soapy or bitter.">Little lift, and some soda is left over to taste bitter</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The last option. Baking soda is only half of a reaction; without an acid, most of it just sits in the dough, and unreacted soda tastes soapy, bitter or metallic.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="powder">
+    <h2>Baking powder: the acid is built in <span class="section-time">5 min</span></h2>
+
+    <h3>Start with a cookie</h3>
+    <p>Say you have a dough with no acid at all, and you still want it to rise. You cannot count on soda alone. You need a leavener that carries its own acid. That is baking powder.</p>
+
+    <h3>What is in the tin</h3>
+    <p><dfn>Baking powder</dfn> is a mix. It contains baking soda, one or more dry acids, and a bit of starch (often cornstarch) that keeps the powders from reacting in the tin. This is how <a href="https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder">ATK describes it</a>. Because the acid is already in the powder, it only needs moisture to start. Dry, the two parts ignore each other. Once they dissolve in wet dough, they react and make carbon dioxide, just as in Figure 1, but with the acid supplied.</p>
+    <p>Most baking powder sold in stores is <dfn>double-acting</dfn>. Its acids are chosen so some react as soon as the powder is wet, and others wait until the dough is hot in the oven, which gives a second burst of gas. For your purposes the practical point is that powder is more forgiving than soda about how long the dough sits before baking.</p>
+
+    <aside class="note">Baking powder is weaker, ounce for ounce, than baking soda, because part of what is in the tin is acid and starch. That is why a recipe uses a larger spoonful of powder than of soda.</aside>
+
+    <figure>
+      <svg viewBox="0 0 640 210" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Baking powder contains baking soda, a dry acid and starch; adding water starts the reaction that makes gas</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="15" y="15" width="300" height="180" rx="10" style="stroke: var(--accent)"/>
+          <rect x="35" y="45" width="120" height="40" rx="6"/>
+          <rect x="175" y="45" width="120" height="40" rx="6"/>
+          <rect x="35" y="100" width="260" height="40" rx="6"/>
+          <line x1="315" y1="105" x2="395" y2="105" marker-end="url(#arrow2)"/>
+          <rect x="400" y="65" width="225" height="80" rx="8"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="165" y="36" style="fill: var(--accent)">Baking powder</text>
+          <text x="95" y="72">Soda</text>
+          <text x="235" y="72">Dry acid</text>
+          <text x="165" y="127">Starch keeps them apart</text>
+          <text x="165" y="175" font-size="16" style="fill: var(--muted)">Dry: nothing happens</text>
+          <text x="355" y="92" font-size="16">+ water</text>
+          <text x="512" y="100">Gas, no other</text>
+          <text x="512" y="124">acid needed</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Baking powder is baking soda packed together with its own acid. Moisture is the trigger.</figcaption>
+    </figure>
+
+    <h3>A mild leavener</h3>
+    <p>Because the acid and soda in powder are matched to each other, they neutralize one another. Little base is left to raise the dough's pH, so powder weakens gluten less than soda does, and it browns less. Powder-only doughs also taste milder and look paler, as <a href="https://www.americastestkitchen.com/lessons/articles/2361-leaveners-and-the-science-of-how-they-do-more-than-heavy-lifting">ATK</a> describes it.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Why does baking powder work in a dough that has no sour ingredient, when baking soda alone does not?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="The powder carries its own dry acid, and water starts the reaction. Nothing sour is needed from the dough.">It brings its own acid, and moisture starts the reaction</button></li>
+        <li><button type="button" data-correct="false" data-why="The starch only keeps the powders apart in the tin. It is not a gas source.">The starch in the tin turns into gas when it gets wet</button></li>
+        <li><button type="button" data-correct="false" data-why="Oven heat helps double-acting powder, but powder starts reacting once wet, and it is made of soda plus acid, not a different gas-maker.">It is a stronger chemical that needs only oven heat</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The first option. Powder is baking soda plus a dry acid plus starch. Moisture dissolves the acid, and the pair react.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="cookie">
+    <h2>What each does to a cookie <span class="section-time">7 min</span></h2>
+    <p>Both leaveners make the same gas, so you might expect similar cookies. They are not, because soda leaves the dough more basic and powder does not.</p>
+
+    <table>
+      <thead>
+        <tr><th>Question</th><th>Baking soda</th><th>Baking powder</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>What is it?</td><td>Pure sodium bicarbonate, a base</td><td>Soda plus dry acid plus starch</td></tr>
+        <tr><td>Needs an acid in the dough?</td><td>Yes</td><td>No, it carries its own</td></tr>
+        <tr><td>Effect on dough pH</td><td>Raises it a lot</td><td>Raises it little</td></tr>
+        <tr><td>Spread</td><td>More: flatter, wider cookie</td><td>Less: puffier, taller cookie</td></tr>
+        <tr><td>Browning</td><td>Faster, deeper</td><td>Paler</td></tr>
+        <tr><td>Texture</td><td>Chewier, crisper edges</td><td>Cakier, softer</td></tr>
+        <tr><td>Risk if overused</td><td>Soapy, bitter, metallic taste</td><td>Dry, cakey crumb, mild flavor</td></tr>
+      </tbody>
+    </table>
+    <p>These patterns are consistent across sources: a cookie with baking soda spreads more and comes out chewier, and one with baking powder rises more and is cakier. Sources such as <a href="https://handletheheat.com/baking-soda-vs-baking-powder/">Handle the Heat</a> and the <a href="https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder">ATK how-to</a> describe the same split. Let us take each effect in turn.</p>
+
+    <h3>Spread</h3>
+    <p>A cookie spreads while the butter melts and before the structure sets. Soda raises the pH, which weakens gluten, so the dough gives way and flows outward before it sets. Powder leaves gluten stronger and the dough rises up more than out. If your cookies come out like pancakes, the dough is spreading too much. If they come out like muffin tops, it is not spreading enough.</p>
+
+    <h3>Browning</h3>
+    <p>Browning in cookies comes largely from sugars and proteins reacting in the heat, and a more basic dough speeds this up. This is why a pinch of baking soda helps cookies turn golden and gives toasty flavor, and why a powder-only cookie looks pale. (ATK and others describe the faster browning in an alkaline dough: see the <a href="https://www.americastestkitchen.com/lessons/articles/2361-leaveners-and-the-science-of-how-they-do-more-than-heavy-lifting">leavener article</a>.)</p>
+
+    <h3>Texture and taste</h3>
+    <p>Soda gives a denser, chewier bite with crisp edges, because the cookie spreads thin and browns. Powder gives a lighter, cakier bite. Taste follows the same line: too much soda, or soda with too little acid to use it up, leaves a soapy or metallic note.</p>
+
+    <h3>Why a recipe might use both</h3>
+    <p>Many chocolate chip cookie recipes call for both. That is a deliberate blend: soda for spread, browning and chew, powder for a little extra lift and reliability. It is a dial, not a rule. More soda pushes toward a flat, brown, chewy cookie. More powder pushes toward a tall, pale, cakey one. Notice how this connects to your creaming lesson: creaming makes the air pockets, and the leavener swells them. A cakey cookie often combines long creaming <em>and</em> powder, and a chewy cookie combines shorter creaming and soda.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 250" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">A dial from baking soda on the left, giving a flat, brown, chewy cookie, to baking powder on the right, giving a tall, pale, cakey cookie</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="40" y1="60" x2="600" y2="60"/>
+          <path d="M60,175 Q130,125 200,175 Z"/>
+          <path d="M440,175 Q500,60 560,175 Z" style="stroke: var(--accent)"/>
+          <line x1="40" y1="175" x2="600" y2="175" stroke-width="1"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="40" y="40">More soda</text>
+          <text x="600" y="40" text-anchor="end" style="fill: var(--accent)">More powder</text>
+          <text x="130" y="205" text-anchor="middle">Flat, brown, chewy</text>
+          <text x="500" y="205" text-anchor="middle" style="fill: var(--accent)">Tall, pale, cakey</text>
+          <text x="320" y="240" text-anchor="middle" font-size="16" style="fill: var(--muted)">Side view of one cookie on the tray</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. The two leaveners are ends of a dial. Many recipes sit somewhere in the middle by using both.</figcaption>
+    </figure>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>You like thin cookies with crisp, deeply browned edges and a chewy middle. Which leavener should carry the recipe?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Powder tends toward tall, pale and cakey: the opposite of what you described.">Mostly baking powder, with no baking soda</button></li>
+        <li><button type="button" data-correct="false" data-why="No leavener at all gives a dense cookie with no spread help, and no browning boost.">Neither one, since cookies do not need lift</button></li>
+        <li><button type="button" data-correct="true" data-why="Soda spreads the dough, speeds browning and gives chew. Make sure the recipe has an acid, such as brown sugar.">Baking soda, with brown sugar as its acid</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The last option. Soda gives spread, browning and chew, and it needs an acid in the dough to do its job.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="mixups">
+    <h2>Common mix-ups <span class="section-time">3 min</span></h2>
+
+    <div class="box misconception">
+      <span class="label">Mix-up 1: they are the same thing</span>
+      <p>Both are white powders in small containers that make bubbles, so it is easy to treat them as interchangeable. They are not. Soda is one pure base that needs an acid. Powder is soda <em>already packed with</em> an acid. Swap them one for one and you either lose lift or leave a soapy taste. If you must substitute, ATK's guide for one teaspoon of baking powder is a mixture of &frac14; teaspoon baking soda and &frac12; teaspoon cream of tartar (<a href="https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder">ATK</a>). The reverse swap needs an acid in the dough and is harder to get right.</p>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">Mix-up 2: more leavener means a taller cookie</span>
+      <p>It is tempting, since leaveners make gas. But there is a limit. Too much soda leaves unreacted base, which tastes soapy and makes the cookie spread flat and brown. Too much of either can also over-inflate the dough, which then collapses. Leaveners swell the air pockets that are already there, so extra gas does not help if the dough cannot hold it.</p>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">Mix-up 3: the leavener makes the bubbles</span>
+      <p>Creaming makes the air pockets. The leavener fills them with gas. If you skip creaming and add more soda, you do not get the same cookie.</p>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">3 min</span></h2>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A recipe says: &frac12; cup brown sugar, &frac12; cup white sugar, 1 teaspoon baking soda, no baking powder. Why does it use soda, and what will the cookie be like?</p>
+      <ol>
+        <li><strong>Find the acid.</strong> The only acidic ingredient is the brown sugar. That is enough for soda to react with.</li>
+        <li><strong>Name the leavener.</strong> There is no baking powder, so all the lift comes from soda reacting with the brown sugar's acid.</li>
+        <li><strong>Predict the effects.</strong> Soda raises the pH, so expect more spread, faster browning and a chewy middle.</li>
+        <li><strong>Check the risk.</strong> If the recipe had much more soda than the acid could use, expect a soapy taste. One teaspoon in a batch with brown sugar is a normal use.</li>
+      </ol>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>A different recipe has: all white sugar, 1 teaspoon baking powder, no baking soda, and no sour ingredients. The first step is given: look for the acid. What does that tell you about why the recipe uses powder, and what will the cookies look like?</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p><strong>Acid:</strong> there is none in the dough, so baking soda alone would not work. <strong>Leavener:</strong> powder brings its own acid, so the recipe uses it. <strong>Prediction:</strong> less spread, paler color, a taller, softer, cakier cookie.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="fix">
+    <h2>Fix a bad batch <span class="section-time">3 min</span></h2>
+    <p>Use what you know to read a bad batch like a clue. Try to answer first, then open the answer.</p>
+
+    <div class="check">
+      <span class="label">Clue 1</span>
+      <p>Your cookies taste faintly soapy, and a bit metallic. What leavener problem do you suspect?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Baking soda that was not used up: too much soda, or not enough acid in the dough to react with it. Next time, measure the soda level and check that the recipe has an acid such as brown sugar.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Clue 2</span>
+      <p>Your cookies came out tall, pale and cakey, when you wanted them flat and chewy. Name two changes that move them the right way.</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Move the dial toward soda: use baking soda in place of some or all of the powder (with an acid in the dough), and cream less so there are fewer air pockets. Both push toward more spread, more browning and more chew.</p>
+      </details>
+    </div>
+
+    <aside class="note">These are starting guesses, not guarantees. Butter temperature, flour amount and oven heat also change spread. Change one thing per batch, so you can tell what worked.</aside>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Baking soda is a pure base. It needs an acid and moisture to make gas.</li>
+        <li>Baking powder is soda packed with its own dry acid and starch. Moisture alone starts it.</li>
+        <li>Soda raises pH: more spread, deeper browning, chew, and a soapy taste if overused.</li>
+        <li>Powder raises pH less: more lift, paler color, cakier cookie.</li>
+        <li>The leavener swells the air you creamed in; it does not create it.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking, explain to a friend why a recipe with brown sugar might use baking soda, and what would change if you swapped in baking powder.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder">America's Test Kitchen: Baking Soda vs. Baking Powder</a>, the best short, tested explanation, with the substitution rule.</p>
+    <ul>
+      <li><a href="https://www.americastestkitchen.com/lessons/articles/2361-leaveners-and-the-science-of-how-they-do-more-than-heavy-lifting">ATK: Leaveners and the science of how they do more than heavy lifting</a>: pH, gluten and browning.</li>
+      <li><a href="https://handletheheat.com/baking-soda-vs-baking-powder/">Handle the Heat: Baking Soda vs. Baking Powder</a>: a home-baker's guide with cookie examples.</li>
+      <li><a href="https://www.npr.org/blogs/thesalt/2013/12/03/248347009/cookie-baking-chemistry-how-to-engineer-your-perfect-sweet-treat">NPR: Cookie-baking chemistry</a>: how ingredient choices shape a cookie.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> <a href="https://www.reddit.com/r/Baking/">r/Baking</a>, to post a batch that went wrong and ask what people think happened. Mention your recipe, your leavener and what you saw.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

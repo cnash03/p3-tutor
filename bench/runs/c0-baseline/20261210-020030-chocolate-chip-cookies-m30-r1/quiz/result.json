@@ -1,0 +1,151 @@
+{
+  "duration_api_ms": 49677,
+  "stop_reason": "end_turn",
+  "session_id": "4521abc1-87a2-49cd-8953-0dc19af0e81b",
+  "total_cost_usd": 0.223213,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 32611,
+    "cache_read_input_tokens": 181939,
+    "output_tokens": 6248,
+    "output_tokens_details": {
+      "thinking_tokens": 1493
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32611,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 368,
+        "cache_read_input_tokens": 41577,
+        "cache_creation_input_tokens": 1670,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1670
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 6248,
+      "cacheReadInputTokens": 181939,
+      "cacheCreationInputTokens": 32611,
+      "webSearchRequests": 0,
+      "costUSD": 0.2111459,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1493,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 32611,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14146,
+      "outputTokens": 1305,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0120671,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 265,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 18,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the six-question quiz on O3 and its answer key. The quiz is ready to take.\n\n- **Files:** `quizzes/0002.json` and `keys/0002.json`.\n- **Format:** four multiple-choice items and two short-answer items, on sweetness, bitterness, creaminess and what a cacao percentage means.\n- **Ahead of the lessons:** No lesson covers O3 yet, so I based the quiz on what I found in a web search of cooking sites. Those sources were recipe tests and food guides, not controlled studies.\n- **Left out:** They disagreed on how each chocolate affects cookie spread and cocoa butter, so I left spread out of the quiz.\n- **Misconceptions:** The key tags two new misconception ids, M5 and M6. M5 is \"more cocoa or a sweet-sounding name means a sweeter cookie.\" M6 is \"milk chocolate has more chocolate flavor.\" I added both to `NOTES.md`.\n\nI haven't run the final read-through where I answer each item from its stem alone.\n\nDo you want a short lesson on O3 before taking the quiz?",
+  "ttft_ms": 1408,
+  "type": "result",
+  "duration_ms": 50023,
+  "uuid": "4343dbfd-0f6b-48ce-bc01-ddced3896eb6",
+  "ttft_stream_ms": 933,
+  "time_to_request_ms": 223,
+  "first_content_frame_ms": 933,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 6248,
+      "cacheReadInputTokens": 181939,
+      "cacheCreationInputTokens": 32611,
+      "webSearchRequests": 0,
+      "costUSD": 0.2111459,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1493,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 32611,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14146,
+      "outputTokens": 1305,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0120671,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 265,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -117,28 +117,26 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
    A hard idea becomes two or three pieces, never one long section.
 4. **Plan to the minutes:** give each piece its own section with a word budget, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
    Spend the budget on examples and exercises before explanation: when the length allows more, add another example or exercise, not more prose.
-5. **Draft the lesson** to `drafts/NNNN-<slug>.html`, never to `lessons/` yet, following `FORMATS.md` and the template: beautiful and self-contained, with figures and citations, and every section built the same way:
+5. **Write the lesson's content** to `drafts/NNNN-<slug>-content.html`, never to `lessons/` yet: the content only, in plain HTML with one `<section>` per piece and a short note at the top of each saying which diagram, comparison or interaction it needs; the `lesson-designer` subagent builds the page from it in the next step. Every section is built the same way:
    1. **One concrete example first,** worked step by step, with real values or a real scenario, before the general idea; every number or value in it can be traced to where it came from.
    2. **The idea in one or two plain sentences,** and why it holds.
    3. **A second, different example:** a different setting from the first (another kind of system, another everyday case, an edge case or a case where the idea does not apply), so the learner sees what stays the same and what changes.
    4. **A short exercise the learner does,** with feedback on demand that says why the right answer is right and why each tempting wrong answer is wrong.
    After the sections, one exercise that combines the pieces, with the steps faded, then a checklist the learner can reuse on any new case.
-   Make it engaging, not just correct: every main section gets at least one visual that carries meaning (an inline SVG diagram, a before-and-after picture, a small table or a colored comparison), one color per recurring role (the idea, the example, the common mix-up, the exercise), and something the learner does (a reveal-the-answer exercise or a click-to-check choice, in inline HTML, CSS and script); open with a concrete scenario from the learner's world, and never run more than about 150 words of plain prose without breaking it up.
-6. **Have the draft reviewed,** at most two passes:
-   1. Start the `lesson-reviewer` subagent with the Agent tool. Its task message names the draft's path and the objective's id and text, and nothing of your own reasoning about the draft.
-      Wait for its report before you do anything else.
-   2. Fix every finding in the draft, or decide on purpose not to and note why.
-   3. If the report had any finding in section A or D, review the revised draft once more; otherwise, or after the second pass, stop.
-   4. Write the final lesson once to `lessons/NNNN-<slug>.html` with the Write tool (never copy it with the shell), so `lessons/` only ever holds the finished lesson.
-   5. Write `review-records/NNNN-teach.md`: how many passes ran, each finding by check number, and what you changed for it or why you did not.
-7. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
-8. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
-9. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
+   Open with a concrete scenario from the learner's world, flag the common mix-up for each idea, keep the citations with the claims they support, and never run more than about 150 words of plain prose without an example, a diagram note or an exercise.
+6. **Have the page designed:** start the `lesson-designer` subagent with the Agent tool. Its task message names the content draft, the path `drafts/NNNN-<slug>.html` to write the page to, and the objective's id and the lesson's length in minutes.
+   Wait for its report, then check that the page exists and that no fact, example, exercise or citation from the content draft went missing; restore anything that did, in the page.
+7. **Check the designed page yourself, then publish it:**
+   1. Read the page once as the learner will: every fact still matches its source, every number can be traced, the section times add up to the requested minutes, every section has its step-through diagram and click-to-check exercise, and the `p3-minutes` and `p3-objective` meta tags are right. Fix what you find in the page.
+   2. Write the final lesson once to `lessons/NNNN-<slug>.html` with the Write tool (never copy it with the shell), so `lessons/` only ever holds the finished lesson.
+8. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
+9. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
+10. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
    Never put a quiz answer in the message.
 
 ## Quiz
 
-Read `references/QUIZZES.md`, the lessons on the objective, and the earlier quizzes, keys and grades.
+Read `references/QUIZZES.md`, the lessons on the objective, and the earlier quizzes and grades; never open `keys/`.
 
 1. Pin down the objective, its id and the number of items asked for.
 2. Find the objective's core in its lessons or, when there are none, in a high-trust source you search for and read.
@@ -150,10 +148,10 @@ When the learner wants to take a quiz in the chat, show its title, stems and opt
 
 ## Grade
 
-Read `references/GRADING.md`, the quiz, its key, the submission, and the lesson the quiz is on if there is one.
+Grading happens in the `grader` subagent, because only it may read `keys/`; this conversation never opens a key.
 
-1. Grade every item: a verdict, the misconception if the response shows one, and feedback written for this learner.
-2. Write `grades/NNNN-sN.json` exactly as `FORMATS.md` shows.
+1. Start the `grader` with the Agent tool; its task message names the quiz, its key in `keys/`, the submission, and `grades/NNNN-sN.json` as the path to write. Wait for its report.
+2. Read the grade it wrote, not the key.
 3. Write a learning record for what the grades show, an understanding or a misconception to work on, in the format in `references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
 4. Finish with the summary and the one next step.
 

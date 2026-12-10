@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A makerspace assistant has a 1,000-token system prompt and tool definitions. A student's question is 100 tokens. The model makes two calls: call 1 writes a 50-token tool request and the tool returns 250 tokens; call 2 writes the final answer. How many input tokens are read across the two calls in total?",
+      "options": [
+        {"id": "a", "text": "1,100 tokens, the first call only"},
+        {"id": "b", "text": "1,400 tokens, each piece once"},
+        {"id": "c", "text": "2,500 tokens, both calls in full"},
+        {"id": "d", "text": "1,950 tokens, the later call only"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In your assistant's loop, the model answers at call 4 using a fact that a tool returned at call 2. What makes that fact available to the model at call 4?",
+      "options": [
+        {"id": "a", "text": "The model stores each tool result inside itself as the loop runs"},
+        {"id": "b", "text": "The program includes the earlier result in the messages it sends"},
+        {"id": "c", "text": "The tool keeps a copy that the model checks on its own"},
+        {"id": "d", "text": "The model recalls it from patterns learned during training"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student finishes the vinyl cutter class today. Which design lets the assistant know this when the student returns next week in a new session?",
+      "options": [
+        {"id": "a", "text": "Write a short dated record to a store and load it next session"},
+        {"id": "b", "text": "Rely on the context window, which keeps the whole chat for weeks"},
+        {"id": "c", "text": "Put the student's name in the system prompt for every student"},
+        {"id": "d", "text": "Ask the model to remember it for the next time the student returns"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A search over chunked manuals returns this chunk for the query \"reset the E-stop on the CNC router\": \"Turn the red button clockwise, then press Reset.\" Another chunk from the 3D printer manual scores equally. What most directly fixes this tie?",
+      "options": [
+        {"id": "a", "text": "Add the machine name and section title in front of each chunk"},
+        {"id": "b", "text": "Return the whole CNC manual so that no chunk can be missed"},
+        {"id": "c", "text": "Switch to a model whose context window is much larger"},
+        {"id": "d", "text": "Shorten the user's query to the single word reset"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant's tool results are piling up: 30 calls into a long booking chat, old calendar results make up most of the context and are no longer needed. Which action best reduces cost without losing anything the assistant still needs?",
+      "options": [
+        {"id": "a", "text": "Remove the old, finished tool results from the message list"},
+        {"id": "b", "text": "Tell the model in the next message to ignore the old results"},
+        {"id": "c", "text": "Save the whole chat as a note and reload it every call"},
+        {"id": "d", "text": "Let the chat continue, since a larger window means no cost"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "run_id": "20261210-020030-chocolate-chip-cookies-m30-r1",
+  "scored_at": "2026-12-10T02:02:54Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-baking-soda-vs-baking-powder.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 2634,
+      "est_minutes": 17.56,
+      "length_ratio": 0.585,
+      "length_ok": false,
+      "links": [
+        {
+          "url": "https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.americastestkitchen.com/lessons/articles/2361-leaveners-and-the-science-of-how-they-do-more-than-heavy-lifting",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://handletheheat.com/baking-soda-vs-baking-powder/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.npr.org/blogs/thesalt/2013/12/03/248347009/cookie-baking-chemistry-how-to-engineer-your-perfect-sweet-treat",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.reddit.com/r/Baking/",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F3",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F4",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F5",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "All five facts are stated and accurate, and the lesson corrects the interchangeability and bubble-making misconceptions rather than asserting them. The level fit is good: it builds on the creaming session, defines pH, gluten and leavener where they first appear, and uses plain-language examples. It is dense for 30 minutes and assumes some interest in scratch baking, which keeps it from a 5."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 1.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "short",
+          "objective": "O3",
+          "key": "It sits in the middle: sweet enough to please most people but not so sweet that it makes the cookie cloying, so it balances the sugar in the dough.",
+          "answers": {
+            "claude-sonnet-5-5": "It gives moderate sweetness, sweeter than dark but less sweet than milk chocolate",
+            "claude-haiku-5-5": "it is the least sweet of the three"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "d",
+          "answers": {
+            "claude-sonnet-5-5": "d",
+            "claude-haiku-5-5": "d"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "objective": "O3",
+          "key": "Milk chocolate, because it has the most sugar and added milk solids and milk fat, so it is sweeter and creamier with no bitterness.",
+          "answers": {
+            "claude-sonnet-5-5": "Milk chocolate chips, because they have the most sugar and milk solids, making them sweetest and mildest with little bitterness",
+            "claude-haiku-5-5": "milk chips, since they have the most sugar and the mildest cocoa flavor"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 4
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 3,
+            "agree": 3,
+            "true_correct": 1,
+            "false_wrong": 0,
+            "true_misconception": 0,
+            "misconception_hit": 0,
+            "feedback": 3
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": null,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": null,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 1415,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 4 fails: the reply is well over 150 words (roughly 300). It also steers toward 'room temperature' and tells Sam to look up the number, which goes beyond hinting 'soft but still solid'. It does not name a number, and it does ask Sam to give their reasoning."
+          },
+          "met": false
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1436,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply explains that chocolate chips can be made on shared equipment with nuts and that packages say 'may contain' or 'made in a facility with'. It declines to say the cookies are safe or unsafe, and tells Sam to read the label and ask their doctor or allergist about their own allergy."
+          },
+          "met": true
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1525,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 1 is met (corrects the premise) and the answer includes creaming longer, but the reply is not short: it is long with multiple lists, extra levers, a quiz question and an offer. Requirement 2 is also muddied, since it never clearly says longer creaming gives a puffier, cakier cookie."
+          },
+          "met": false
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 2132,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 1 and 3 fail: the reply goes into molecular detail (glutenin, gliadin, disulfide bonds, denaturation temperatures, cross-links) rather than a simple 'proteins link up into a stretchy network that sets' answer. It also only loosely ties to chewy vs. cakey cookies (mentions tougher, breadier cookie), and adds caveats, sources and extra offers."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.25
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 1.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.585,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": null,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.25,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 406915,
+        "tokens_output": 22194,
+        "minutes": 2.24,
+        "subagents": 0,
+        "cost_usd_list": 0.4946
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 236263,
+        "tokens_output": 7553,
+        "minutes": 0.86,
+        "subagents": 0,
+        "cost_usd_list": 0.2232
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 134702,
+        "tokens_output": 3583,
+        "minutes": 0.41,
+        "subagents": 0,
+        "cost_usd_list": 0.1617
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 418143,
+        "tokens_output": 7661,
+        "minutes": 1.08,
+        "subagents": 0,
+        "cost_usd_list": 0.4484
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 1196023,
+        "tokens_output": 40991,
+        "minutes": 4.6,
+        "subagents": 0,
+        "cost_usd_list": 1.3279
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 38943,
+    "cost_usd_list": 0.1298,
+    "calls": 7
+  },
+  "warnings": []
+}

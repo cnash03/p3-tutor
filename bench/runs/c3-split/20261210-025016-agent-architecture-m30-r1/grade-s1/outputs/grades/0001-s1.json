@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: what makes it an agent is the structure, a loop where the model picks an action, the program runs it, and the result comes back. Prompt length or model size changes one call, not that structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'it read the calendar by opening the booking system', treating the model as the one who runs the tool. It's tempting because the assistant seems to look things up. Rule: a model only writes text, so its output is a request (tool name plus arguments, the values passed in) and the program runs it. Here: check_calendar, laser cutter, tomorrow's date, which is option c."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the agent is repeating itself, so more room (a) or more urging (d) won't help. A step limit is a stopping condition that ends the loop and hands back to a person. Every agent loop needs one."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You wrote 1, saying the model 'runs the 3 tools itself': the q2 slip again. It tempts because the model seems to do everything. Rule: each input the model receives gets its own call, and the program runs the tools between calls. Four inputs arrive (the question, then 3 tool results), so 4 calls: 3 tool requests and 1 final answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You gave the what: 'it sends it back to the model'. The why is missing. The model has only the text it is given, so the program puts the result in its next input and calls it again. That lets the model choose its next step or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Right: the program sends a list of tools with names and descriptions, and the model picks the one that fits. Off: 'it remembers which tool it picked in earlier sessions'. Chatbots can seem to remember, but a model keeps nothing between sessions unless the program puts it in the input. Its choice comes only from the descriptions it is given now."
+    }
+  ],
+  "summary": "Score: 2 of 6 correct, 2 partial, 2 wrong. You have the loop and the need for a stop (q1, q3). The pattern: in q2, q4 and q6 you gave the model abilities it lacks, running tools and remembering across sessions. Next, redo q4 by hand, marking each step model or program. Practice: the model requests check_calendar, then search_manuals, then answers. How many model calls? (a) 2 (b) 3 (c) 4 (d) 1"
+}

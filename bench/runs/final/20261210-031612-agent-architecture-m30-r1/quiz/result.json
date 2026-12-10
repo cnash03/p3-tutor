@@ -1,0 +1,109 @@
+{
+  "duration_api_ms": 201627,
+  "stop_reason": "end_turn",
+  "session_id": "630fdbf6-1053-41a7-b3a2-ccf48e958f53",
+  "total_cost_usd": 0.5930140999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 7976,
+    "cache_read_input_tokens": 108295,
+    "output_tokens": 4946,
+    "output_tokens_details": {
+      "thinking_tokens": 418
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7976,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 264,
+        "cache_read_input_tokens": 55628,
+        "cache_creation_input_tokens": 5015,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5015
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 28325,
+      "cacheReadInputTokens": 375521,
+      "cacheCreationInputTokens": 78855,
+      "webSearchRequests": 0,
+      "costUSD": 0.5930140999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9121,
+      "cacheCreationEphemeral5mInputTokens": 28848,
+      "cacheCreationEphemeral1hInputTokens": 50007,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxgzm74s-86c43a5c"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote quiz 0002 at `quizzes/0002.json`. Its title is \"Workflows, agents, and who owns the control flow\". It has six multiple-choice items on O4.\n\n- **Control flow:** Three items ask who decides the next step. They cover a fixed code script, a model-driven loop, and a model that only picks a label from paths the code defined.\n- **When a fixed workflow wins:** Two items cover steps that are known and repeated on a small budget. One of them is a makerspace case that mixes fixed booking steps with open-ended manual questions.\n- **When an agent earns its cost:** One item covers steps that depend on what the last result showed.\n\nThere is no lesson on O4 yet, so this quiz is ahead of the lessons. You can take it here in the chat or hand it in when you're ready.",
+  "ttft_ms": 4330,
+  "type": "result",
+  "duration_ms": 29453,
+  "uuid": "0b3e40b5-a703-46dc-8d5a-dc563ad3e4ed",
+  "ttft_stream_ms": 1138,
+  "time_to_request_ms": 45,
+  "first_content_frame_ms": 1138,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {}
+}

@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents, and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A support system handles every email the same way: code asks the model to label it, code looks up the order, code asks the model to draft a reply, code sends it. Control flow means who decides the next step; which description is right?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model is called more than once in each run"},
+        {"id": "b", "text": "A workflow, because the code fixes the order and the model fills in steps"},
+        {"id": "c", "text": "An agent, because the model's own text decides what the reply says"},
+        {"id": "d", "text": "A workflow, because it has only four steps and agents need many more"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A travel assistant is built as a loop: the model looks at the results so far and asks for a tool or gives its answer, and the program runs what was asked and stops after 15 turns. Who owns the control flow, meaning the choice of the next step?",
+      "options": [
+        {"id": "a", "text": "The program, because its code decides which tool runs next"},
+        {"id": "b", "text": "The tool list, because it fixes the order the tools are called in"},
+        {"id": "c", "text": "The user, because their first message sets every step after it"},
+        {"id": "d", "text": "The model, because after each result it picks the next tool or stops"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A company processes thousands of invoices a day on a small model budget. Each one needs the same steps in the same order: read the fields from the text, match them to the purchase order, flag mismatches. Which design is cheapest while doing the job?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because the steps are known and the model only does the reading"},
+        {"id": "b", "text": "An agent, because it can cope with any invoice without being given steps"},
+        {"id": "c", "text": "An agent, because the task involves tools and more than one model call"},
+        {"id": "d", "text": "An agent, because reading text needs a model and only agents can call one"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A helper investigates failed software deployments using tools for logs, configuration, commits and service status. Which tool to use next depends on what the last result showed, and failures need very different numbers of steps. Which design is best for handling steps that depend on earlier results?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because it costs less per request than an agent does"},
+        {"id": "b", "text": "An agent, because agents are more accurate than fixed workflows are"},
+        {"id": "c", "text": "An agent, because the steps cannot be listed before the results come back"},
+        {"id": "d", "text": "An agent, because it needs tools and workflows cannot call any tools"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A help desk's code defines three branches ahead of time: manual question, booking, other. The model reads each message and outputs only one label, then code runs that branch's fixed steps once. How should this be described?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model made a choice that changes what happens next"},
+        {"id": "b", "text": "An agent, because there are three possible paths instead of just one path"},
+        {"id": "c", "text": "Neither, because a workflow cannot hold a model call that makes a choice"},
+        {"id": "d", "text": "A workflow, because the model only picks among paths that code defined"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace assistant answers open-ended manual questions and confirms bookings. Every booking runs the same steps: check training, check the slot, write the booking, send the email, and a double booking is costly. A teammate proposes one agent for everything. What is the best reply for reliable bookings on a small model budget?",
+      "options": [
+        {"id": "a", "text": "Agree, since one agent can run the booking steps too, so splitting the work is unnecessary"},
+        {"id": "b", "text": "Make the booking steps a fixed workflow and let a model choose steps only for manual questions"},
+        {"id": "c", "text": "Make everything a fixed workflow, since it is cheaper and manual questions can be forced into steps"},
+        {"id": "d", "text": "Make bookings an agent for its judgement and manual questions a fixed workflow"}
+      ]
+    }
+  ]
+}

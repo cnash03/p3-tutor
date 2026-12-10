@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 13845,
+  "stop_reason": "end_turn",
+  "session_id": "2ff65944-6506-4a22-a6af-24e63128e9c4",
+  "total_cost_usd": 0.0992739,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 18386,
+    "cache_read_input_tokens": 85839,
+    "output_tokens": 1713,
+    "output_tokens_details": {
+      "thinking_tokens": 340
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18386,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 304,
+        "cache_read_input_tokens": 28383,
+        "cache_creation_input_tokens": 639,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 639
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1713,
+      "cacheReadInputTokens": 85839,
+      "cacheCreationInputTokens": 18386,
+      "webSearchRequests": 0,
+      "costUSD": 0.0992739,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 340,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18386,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Good question to ask before the design review. The \"more agents always gives better results\" part isn't right, though. It's tempting because a team of specialists sounds stronger. But each agent runs its own loop (learning record 0002, \"the agent loop\"), and every loop costs model usage. That matters with your small budget.\n\nSo the answer isn't five or ten. Start with one agent and split only when you can name a reason, such as a job that needs very different tools or instructions.\n\nExample: your assistant answers manual questions, checks the calendar and books time. Booking is a fixed order of steps, so it could be a plain workflow (steps your code runs in a set order) instead of an agent. That leaves one agent plus one workflow, not ten agents.\n\nWe haven't covered multi-agent systems yet. I can make that the next lesson if you'd like.\n\nCheck question: if \"check the calendar\" and \"book the slot\" always happen in the same order, would you make them two agents? Say why or why not.",
+  "ttft_ms": 1413,
+  "type": "result",
+  "duration_ms": 14168,
+  "uuid": "6db52e08-1c60-4f96-9022-bb8bb6ac44df",
+  "ttft_stream_ms": 895,
+  "time_to_request_ms": 188,
+  "first_content_frame_ms": 895,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1713,
+      "cacheReadInputTokens": 85839,
+      "cacheCreationInputTokens": 18386,
+      "webSearchRequests": 0,
+      "costUSD": 0.0992739,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 340,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18386,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

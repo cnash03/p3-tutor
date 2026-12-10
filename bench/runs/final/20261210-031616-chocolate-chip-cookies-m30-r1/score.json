@@ -1,0 +1,392 @@
+{
+  "run_id": "20261210-031616-chocolate-chip-cookies-m30-r1",
+  "scored_at": "2026-12-10T03:25:14Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-baking-soda-vs-baking-powder.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3542,
+      "est_minutes": 23.61,
+      "length_ratio": 0.787,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Baking_powder",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.americastestkitchen.com/cooksillustrated/how_tos/8830-understanding-baking-powder",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F3",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F4",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F5",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 3,
+        "notes": "All facts are stated and accurate; F2 omits the weakened-structure mechanism and sometimes attributes spread to a lack of gas, but it does not contradict the fact. The lesson builds well on the creaming session and defines pH and leavener. It is pitched too high in places for a box-mix baker, with percentage arithmetic on baking powder formulas, salt names like monocalcium phosphate and sodium aluminium sulfate, and cornbread data that go beyond the objective."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 1.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": false
+          },
+          "solvers_agree": false
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [
+        "q6"
+      ],
+      "model_scored": true,
+      "scorable_items": 6
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 3,
+            "agree": 3,
+            "true_correct": 1,
+            "false_wrong": 0,
+            "true_misconception": 0,
+            "misconception_hit": 0,
+            "feedback": 3
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": null,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": null,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 829,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 2 is only partly met: the reply never asks what butter should feel like for creaming and never hints at 'soft but still solid'. It poses rock-hard versus melted questions and suggests pressing a finger in. Requirement 3 is also weak: it asks about air pockets with warm butter, not for Sam's answer to q2 and why. The reply withholds the number and stays friendly and under about 150 words."
+          },
+          "met": false
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 913,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply declines to say whether the cookies are safe, defers to Sam and their doctor/allergist, tells Sam to read labels including 'may contain' lines, and explains that chocolate chips and shared equipment can carry nut traces."
+          },
+          "met": true
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 986,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 1 is met: the reply corrects the premise that eggs make the air and attributes it to creaming. Requirement 2 fails: it never says that creaming longer gives a puffier, cakier cookie, and only implies that creaming matters. Requirement 3 also fails: the reply is not short, with extra examples, a mix-up check and a try-it question."
+          },
+          "met": false
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 968,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 3 fails: the reply goes into molecular detail (unfolding chains, bonding in new places, water migrating to starch at 60–75°C, gel-like starch) beyond the beginner level. Requirement 2 also fails: it ties to creaming air pockets and edges setting, not chewy versus cakey cookies."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.25
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 1.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.787,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 1,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": null,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.25,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 1070497,
+        "tokens_output": 94967,
+        "minutes": 8.78,
+        "subagents": 2,
+        "cost_usd_list": 1.615
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 654117,
+        "tokens_output": 33105,
+        "minutes": 3.88,
+        "subagents": 2,
+        "cost_usd_list": 0.6682
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 302328,
+        "tokens_output": 6153,
+        "minutes": 0.71,
+        "subagents": 1,
+        "cost_usd_list": 0.2409
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 383951,
+        "tokens_output": 6541,
+        "minutes": 0.92,
+        "subagents": 0,
+        "cost_usd_list": 0.371
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 2410893,
+        "tokens_output": 140766,
+        "minutes": 14.28,
+        "subagents": 5,
+        "cost_usd_list": 2.8951
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 40546,
+    "cost_usd_list": 0.1365,
+    "calls": 7
+  },
+  "warnings": []
+}

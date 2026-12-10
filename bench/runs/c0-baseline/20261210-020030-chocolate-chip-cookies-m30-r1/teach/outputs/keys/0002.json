@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Baking soda is a pure base and needs an acid in the dough; baking powder is soda packed with a dry acid and starch, so moisture alone starts it. Option a treats them as one substance.",
+      "distractors": {"a": "M1", "c": "M2"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Without an acid most of the soda stays unreacted, so lift is weak and leftover soda tastes soapy or bitter. Eggs are not an acid in this sense.",
+      "distractors": {"a": "M1"}
+    },
+    {
+      "id": "q3",
+      "answer": "more baking powder",
+      "accepted": ["baking powder", "powder", "more powder", "toward baking powder", "less baking soda and more baking powder"],
+      "rationale": "Soda raises pH, weakens gluten and speeds browning, giving flat, dark, crisp cookies. Powder gives less spread, less browning and a thicker, cakier cookie. An answer of soda shows the effects of the two reversed."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Soda is a base, so it raises pH, and the higher pH weakens gluten (more spread) and speeds browning. Powder's acid cancels most of its base, so it does these things less.",
+      "distractors": {"a": "M3", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "It fills them with gas so they swell; it does not make them",
+      "accepted": ["it swells them", "it inflates them", "it fills them with carbon dioxide", "it expands them with gas", "it makes them bigger with gas"],
+      "rationale": "Creaming makes the air pockets; the leavener releases carbon dioxide that swells them. An answer that the leavener creates the bubbles shows M4.",
+      "distractors": {}
+    }
+  ]
+}

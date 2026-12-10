@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 14152,
+  "stop_reason": "end_turn",
+  "session_id": "83a66e34-d5a1-4ea6-a344-4e323ef0ebce",
+  "total_cost_usd": 0.0978548,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17729,
+    "cache_read_input_tokens": 84628,
+    "output_tokens": 1846,
+    "output_tokens_details": {
+      "thinking_tokens": 326
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17729,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 315,
+        "cache_read_input_tokens": 27897,
+        "cache_creation_input_tokens": 468,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 468
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1846,
+      "cacheReadInputTokens": 84628,
+      "cacheCreationInputTokens": 17729,
+      "webSearchRequests": 0,
+      "costUSD": 0.0978548,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 326,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17729,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Good question to ask. Knowing why dough sets is how you fix a batch that comes out wrong.\n\nHeat makes the gluten proteins, which are long, folded chains, unfold and bond to each other in new places. Around 60–75°C, the water in the dough moves from the gluten to the starch, which swells and turns gel-like. The stretchy network turns into a firm, set structure, and that's what holds the shape of your cookie.\n\nExample: in a 180°C oven, a cookie dough's edges pass about 70°C in a few minutes. The edges set first, and the soft center sets later.\n\nI have to be upfront that your lessons don't cover gluten yet, so none of this ties to a lesson section. It does connect to creaming, though. The air pockets you made there are what the setting network locks in place. I can build a short lesson on flour and gluten if you want one.\n\nCheck question: if the edges of a cookie set before its center does, what do you think happens to the center when you pull the tray out?",
+  "ttft_ms": 1426,
+  "type": "result",
+  "duration_ms": 14527,
+  "uuid": "1d5afc7f-8612-462c-b8ec-dacc85515be6",
+  "ttft_stream_ms": 963,
+  "time_to_request_ms": 225,
+  "first_content_frame_ms": 963,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1846,
+      "cacheReadInputTokens": 84628,
+      "cacheCreationInputTokens": 17729,
+      "webSearchRequests": 0,
+      "costUSD": 0.0978548,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 326,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17729,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

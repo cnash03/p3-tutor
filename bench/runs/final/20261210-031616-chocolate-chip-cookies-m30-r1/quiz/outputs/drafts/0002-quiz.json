@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "What semi-sweet, dark and milk chocolate do to the cookie",
+  "items": [
+    {"id": "q1", "type": "mcq", "objective": "O3",
+     "stem": "Which describes what semi-sweet chips add to a cookie, compared with dark and milk chips?",
+     "options": [
+       {"id": "a", "text": "The sharpest bitterness and the least sweetness of the three"},
+       {"id": "b", "text": "A balance of sweetness and bitterness, between the other two"},
+       {"id": "c", "text": "The most sweetness and creaminess of the three types"},
+       {"id": "d", "text": "Only color, with a taste about the same as the others"}
+     ]},
+    {"id": "q2", "type": "mcq", "objective": "O3",
+     "stem": "Swapping semi-sweet chips for dark chips changes the cookie's chocolate flavor in which way?",
+     "options": [
+       {"id": "a", "text": "Sweeter and creamier than before"},
+       {"id": "b", "text": "Milder and smoother than before"},
+       {"id": "c", "text": "More bitter and intense than before"},
+       {"id": "d", "text": "The same flavor, with darker-looking chips"}
+     ]},
+    {"id": "q3", "type": "mcq", "objective": "O3",
+     "stem": "Swapping semi-sweet chips for milk chips changes the cookie's chocolate flavor in which way?",
+     "options": [
+       {"id": "a", "text": "Sweeter, milder and creamier than before"},
+       {"id": "b", "text": "More bitter and deeper than before"},
+       {"id": "c", "text": "The same flavor, with lighter-looking chips"},
+       {"id": "d", "text": "Only a little sweeter than before"}
+     ]},
+    {"id": "q4", "type": "mcq", "objective": "O3",
+     "stem": "Why do milk chips burn sooner than dark chips in a hot oven?",
+     "options": [
+       {"id": "a", "text": "Their cocoa burns at a lower heat than sugar does"},
+       {"id": "b", "text": "Their mild taste means they cook through faster"},
+       {"id": "c", "text": "Their sugar and dairy brown and burn quickly"},
+       {"id": "d", "text": "Their burning speed matches dark chips exactly"}
+     ]},
+    {"id": "q5", "type": "mcq", "objective": "O3",
+     "stem": "Which chips fit a soft, sweet, creamy cookie for people who dislike bitter chocolate?",
+     "options": [
+       {"id": "a", "text": "Dark chips, the richest and smoothest of the three"},
+       {"id": "b", "text": "Milk chips, the sweetest and creamiest of the three"},
+       {"id": "c", "text": "Semi-sweet chips, the sweetest of the three"},
+       {"id": "d", "text": "Semi-sweet or dark chips, which fit equally well"}
+     ]},
+    {"id": "q6", "type": "mcq", "objective": "O3",
+     "stem": "For very sweet dough baked long and hot, which chips stand out most against it and burn least?",
+     "options": [
+       {"id": "a", "text": "Milk chips, whose creaminess balances the sweet dough"},
+       {"id": "b", "text": "Semi-sweet chips, the toughest of the three types"},
+       {"id": "c", "text": "Dark chips, the ones with the least sugar"},
+       {"id": "d", "text": "Any chips, since they all taste and bake alike"}
+     ]}
+  ]
+}

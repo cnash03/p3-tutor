@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Call 1 reads 1,000 + 100 = 1,100. Call 2 reads call 1's input plus the 50-token request and 250-token result: 1,100 + 50 + 250 = 1,400. Total 1,100 + 1,400 = 2,500. A counts only call 1, B counts each piece once (which is just call 2's input), and D counts only the later call.",
+      "distractors": {"a": "M7", "b": "M7", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls; the program resends the message list, including earlier tool results, on every call.",
+      "distractors": {"a": "M8", "c": "M8", "d": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The context window is emptied when the session ends, so the fact must be written to a store outside it and loaded back in. A short dated record is cheap and useful. The model cannot remember on request, and a window does not persist.",
+      "distractors": {"b": "M3", "d": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The chunk never says which machine it is from, so it matches both manuals. Prefixing the machine name and section title (contextual retrieval) gives it the missing words. Returning a whole manual or enlarging the window brings back the cost and context rot of section 1.",
+      "distractors": {"b": "M9", "c": "M9"}
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "The message list lives in the program, so the program can drop finished, bulky tool results (tool result clearing). The model cannot delete anything it is sent, and a larger window does not stop the re-read cost.",
+      "distractors": {"b": "M8", "c": "M9", "d": "M9"}
+    }
+  ]
+}

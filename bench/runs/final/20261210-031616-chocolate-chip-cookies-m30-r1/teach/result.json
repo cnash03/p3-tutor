@@ -1,0 +1,126 @@
+{
+  "duration_api_ms": 550088,
+  "stop_reason": "end_turn",
+  "session_id": "1bb4f277-6b44-4942-bc0d-c26245ad9303",
+  "total_cost_usd": 1.614978955,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 58992,
+    "cache_read_input_tokens": 240813,
+    "output_tokens": 30118,
+    "output_tokens_details": {
+      "thinking_tokens": 1766
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 58992,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 881,
+        "cache_read_input_tokens": 99390,
+        "cache_creation_input_tokens": 29399,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 29399
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 87911,
+      "cacheReadInputTokens": 704805,
+      "cacheCreationInputTokens": 182194,
+      "webSearchRequests": 0,
+      "costUSD": 1.582373,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 18539,
+      "cacheCreationEphemeral5mInputTokens": 64041,
+      "cacheCreationEphemeral1hInputTokens": 118153,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 57043,
+      "outputTokens": 7056,
+      "cacheReadInputTokens": 4853,
+      "cacheCreationInputTokens": 26601,
+      "webSearchRequests": 2,
+      "costUSD": 0.032605955000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3109,
+      "cacheCreationEphemeral5mInputTokens": 26601,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxgzlxxq-a21f2909"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "lesson-designer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The lesson for O2 is written, with a short quiz. I haven't opened the page in a browser, so the step-through diagrams and click-to-check buttons are untested.\n\n- **Lesson:** `lessons/0001-baking-soda-vs-baking-powder.html` is set to 30 minutes and objective O2. It has seven parts, five step-through diagrams, four click-to-check exercises, a worked example, a faded exercise and a reusable checklist. The visible text is about 3,900 words by my estimate, inside the bench's 2,700–6,750 range.\n- **What it teaches:**\n  - Soda is a base that makes gas only with an acid.\n  - Powder is soda plus a dry acid plus starch, and double-acting powder releases gas in two stages.\n  - Soda also browns and spreads a cookie, while powder lifts it and keeps it paler.\n  - The lesson ends with how to choose between them for the cookie you want.\n- **Sources:** the main one is [America's Test Kitchen](https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder), with [Wikipedia](https://en.wikipedia.org/wiki/Baking_powder) for composition. I read both through a fetch subagent. Everything is logged in `RESOURCES.md`.\n- **Edits to the designer's page:** I removed a few claims the sources don't support, such as soda tasting soapy. I also labelled my own inferences as inferences in the page.\n- **Quiz:** `quizzes/0002.json` and `keys/0002.json` have five multiple-choice items, and none repeat the lesson's practice questions. I also added `cheatsheets/baking-soda-vs-baking-powder.html` and updated `NOTES.md`.\n\n- **Weak spot:** the buttermilk example (1/2 tsp powder plus 1/4 tsp soda per cup of flour) comes from a summary of the Wikipedia page, not its verbatim text. The lesson says so and calls the amounts one example.\n- **Not linked:** I couldn't verify any baking community link, so r/Baking is named without a link.\n- **Possible id clash:** I used M11 and M12 as misconception ids in the key and couldn't check them against quiz 0001's key, which only the grader may read.\n- **Not graded:** quiz 0001's submission is still ungraded.\n\nThe lesson and cheat sheet have no earlier lesson to link to, since this is the first one.\n\nA short quiz on this lesson is ready (quiz 0002), and you can ask me anything about the lesson. Do you want quiz 0002 now, or a shorter or longer version of the lesson?",
+  "ttft_ms": 1124,
+  "type": "result",
+  "duration_ms": 146437,
+  "uuid": "1e62544d-e865-465f-8cd6-cfca6e503183",
+  "ttft_stream_ms": 692,
+  "time_to_request_ms": 113,
+  "first_content_frame_ms": 693,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {}
+}

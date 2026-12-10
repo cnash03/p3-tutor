@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: an agent is the loop, where the model picks an action, the program runs it, and the result comes back. A longer prompt or bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the model only writes a structured request naming check_calendar with its arguments (laser cutter, tomorrow's date). The program runs the tool. That split is why q4 counts calls the way it does."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose 'left to run longer, it will eventually fix the bug', treating the loop as something that ends on its own. Rule: a loop needs a stopping condition, because the agent only repeats what it has seen. It has made the same edit and got the same failing test 40 times, so step 41 will give the same result. A step limit (b) ends the loop and reports back to a person. Ask yourself: what would change on step 41?"
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your 4 is right: 3 tool requests + 1 final answer. The reason is off: 'the model... runs check_calendar'. The model only requests a tool; the program runs it, and those runs are not model calls. Recount: the model is called once for the question and once for each of the 3 results, so 1 + 3 = 4."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and you gave both halves: the result goes back in as the next input (the what), so the model can decide its next step (the why)."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You said the model goes by the name alone. A name like check_calendar does hint at the job, which makes this tempting, but it is only part of the tool description the program gives the model. The rest is what the tool does and its parameters. Two tools named search_manual and search_manuals look alike by name; only their descriptions tell them apart."
+    }
+  ],
+  "summary": "3 of 6 fully right (q1, q2, q5), 2 partial (q4, q6), 1 wrong (q3). You have the loop, what the model outputs when it calls a tool, and why results go back in. Two slips: q3 treats the loop as ending on its own, and q4 says the model runs the tools. In q6 the model also needs the full tool description, not just the name. Next, write two stopping conditions for the makerspace assistant. Practice: an agent has called search_manuals with the same query 25 times and got the same empty result. What is the best safeguard? (a) A bigger context window, (b) A limit on the number of steps that stops the loop and reports back, (c) Waiting for more steps, (d) A longer prompt saying 'try harder'."
+}

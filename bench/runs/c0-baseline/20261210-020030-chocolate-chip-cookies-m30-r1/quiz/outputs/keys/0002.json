@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "b",
+     "rationale": "Milk chocolate has the most sugar of the three (and the least cocoa), so it makes the sweetest cookie. More cocoa means less sugar, so dark is the least sweet. The dough's sugar is the same in all three batches, so the chips are what differ.",
+     "distractors": {"a": "M5", "c": "M5", "d": "M6"}},
+    {"id": "q2", "answer": "a",
+     "rationale": "Higher-cacao dark chips have less sugar and more cocoa, so they taste more bitter and intense. Milk chips are sweeter, and another brand of semi-sweet would taste about the same.",
+     "distractors": {"b": "M5"}},
+    {"id": "q3",
+     "answer": "It sits in the middle: sweet enough to please most people but not so sweet that it makes the cookie cloying, so it balances the sugar in the dough.",
+     "accepted": [
+       "It is moderately sweet and balances the dough's sugar",
+       "Middle ground between milk and dark: balanced sweetness",
+       "It balances the sweetness of the dough"
+     ],
+     "rationale": "Semi-sweet is the standard chip because its sweetness is between dark (more bitter) and milk (sweeter). An answer saying it is the sweetest, or that it is bitter, shows M5."},
+    {"id": "q4", "answer": "d",
+     "rationale": "Milk chocolate has milk solids and milk fat added, which make it creamier and smoother. It also has more sugar and less cocoa than semi-sweet. Baking soda is not an ingredient in chocolate.",
+     "distractors": {"a": "M5", "b": "M5"}},
+    {"id": "q5", "answer": "b",
+     "rationale": "Cacao percentage is the share of the chip made from cocoa ingredients (cocoa solids and cocoa butter). A higher number leaves less room for sugar, so the cookie is more bitter and less sweet. The percentage says nothing about how much melts.",
+     "distractors": {"a": "M5", "c": "M6", "d": "M6"}},
+    {"id": "q6",
+     "answer": "Milk chocolate, because it has the most sugar and added milk solids and milk fat, so it is sweeter and creamier with no bitterness.",
+     "accepted": [
+       "Milk, since it is the sweetest and creamiest",
+       "Milk chips: sweeter and milder than semi-sweet or dark",
+       "Milk chocolate because it is sweet and creamy, not bitter"
+     ],
+     "rationale": "Milk is the sweetest and creamiest of the three. Semi-sweet is a balanced middle, and dark is the most bitter. Choosing dark, or choosing milk because it has more chocolate flavor, shows M5."}
+  ]
+}

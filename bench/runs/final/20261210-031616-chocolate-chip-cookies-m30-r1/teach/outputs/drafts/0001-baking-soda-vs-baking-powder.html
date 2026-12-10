@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Baking soda vs. baking powder: what each does to a cookie</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --idea: #1f5f9a;
+      --idea-soft: #e8f1fa;
+      --ex: #6a3fa0;
+      --ex-soft: #f1eafa;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --dough: #ecd3a0;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --idea: #8fc0ee;
+        --idea-soft: #1b2733;
+        --ex: #c8aaee;
+        --ex-soft: #251e30;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --dough: #8a6d3d;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.2rem; margin: 0.25rem 0 0.75rem; }
+    h2 { font-size: 1.55rem; margin: 0.5rem 0 1rem; }
+    h3 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+    h1:focus, h2:focus { outline: none; }
+    h1:focus-visible, h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, .stepper, .pager, .stepbar, .stepcap, .key, footer.closing, button {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.2rem; max-width: 42rem; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    .sub { font-size: 0.7em; }
+
+    /* section stepper */
+    .stepper { border-bottom: 1px solid var(--rule); padding-bottom: 0.9rem; margin-bottom: 1.75rem; scroll-margin-top: 0.5rem; }
+    .js .stepper { display: block; }
+    .stepper { display: none; }
+    .stepper .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+    .where { margin: 0; font-size: 0.95rem; font-weight: 600; }
+    .progress { height: 8px; background: var(--rule); border-radius: 4px; margin: 0.6rem 0 0.8rem; overflow: hidden; }
+    .progress span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 4px; transition: width 0.25s; }
+    .tabs { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0; }
+    .tabs button { font-size: 0.82rem; padding: 0.3rem 0.7rem; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+    .tabs button:hover { border-color: var(--accent); }
+    .tabs button[aria-current="step"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+    button { font-size: 0.9rem; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .navbtn, .stepbar button { padding: 0.4rem 0.9rem; border: 1px solid var(--accent); border-radius: 6px; background: transparent; color: var(--accent); cursor: pointer; font-weight: 600; }
+    .navbtn.primary, .stepbar button.primary { background: var(--accent); color: var(--bg); }
+    .navbtn:disabled, .stepbar button:disabled { opacity: 0.35; cursor: default; }
+    .navgroup { display: flex; gap: 0.5rem; }
+    .pager { display: none; justify-content: space-between; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+    .js .pager { display: flex; }
+    .page[hidden] { display: none; }
+
+    /* roles: idea blue, example violet, mix-up red, exercise orange */
+    .box { border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .scenario { background: var(--accent-soft); border: 1px solid var(--accent); padding: 1.5rem 1.75rem; }
+    .scenario .label { color: var(--accent); }
+    .scenario p { font-size: 1.1rem; }
+    .idea { background: var(--idea-soft); border-left: 5px solid var(--idea); }
+    .idea .label, .idea h3 { color: var(--idea); }
+    .example { background: var(--ex-soft); border-top: 5px solid var(--ex); margin: 0; }
+    .example.second { border-top-style: dashed; }
+    .example .label, .example h3 { color: var(--ex); }
+    .misconception { background: var(--warn-soft); border-left: 5px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { background: var(--ex-soft); border-top: 5px solid var(--ex); }
+    .worked .label { color: var(--ex); }
+    .summary { border: 1px solid var(--rule); }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    @media (max-width: 46rem) { .pair { grid-template-columns: minmax(0, 1fr); } }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .key { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.82rem; margin: 1rem 0; padding: 0; list-style: none; }
+    .key li { display: flex; align-items: center; gap: 0.4rem; }
+    .key i { width: 0.9rem; height: 0.9rem; border-radius: 3px; display: inline-block; }
+
+    figure { margin: 1.5rem 0; }
+    figure svg { display: block; width: 100%; height: auto; max-height: 24rem; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    .stepfig { border: 1px solid var(--rule); border-radius: 8px; padding: 0.75rem; }
+    .stepbar { display: none; align-items: center; gap: 0.6rem; margin-top: 0.5rem; }
+    .js .stepbar { display: flex; }
+    .stepcount { font-size: 0.82rem; color: var(--muted); }
+    .stepcap { display: none; margin: 0.5rem 0 0; font-size: 0.98rem; font-weight: 600; min-height: 1.6em; }
+    .js .stepcap { display: block; }
+    .steptext summary { margin-top: 0.4rem; }
+    .off { display: none; }
+    .dim { opacity: 0.22; }
+    svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: currentColor; }
+    svg .t-accent { fill: var(--accent); font-weight: 600; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 1rem 0; font-family: var(--sans); }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+
+    .check { border: 1px solid var(--accent); border-radius: 8px; padding: 1rem 1.25rem; margin: 1.75rem 0; background: var(--accent-soft); }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font-size: 0.95rem; color: inherit; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 0.6rem 0.85rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --idea: #000; --idea-soft: #f2f2f2; --ex: #000; --ex-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      .stepper, .pager, .stepbar, .stepcap { display: none !important; }
+      .page[hidden] { display: block; }
+      .off, .dim { display: initial; opacity: 1; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <nav class="stepper" id="lesson-nav" aria-label="Lesson sections">
+    <div class="top">
+      <p class="where" id="where">Part 1 of 7</p>
+      <div class="navgroup">
+        <button type="button" class="navbtn" data-nav="prev">Previous section</button>
+        <button type="button" class="navbtn primary" data-nav="next">Next section</button>
+      </div>
+    </div>
+    <div class="progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><span id="bar"></span></div>
+    <ul class="tabs" id="tabs">
+      <li><button type="button" data-go="0">Start</button></li>
+      <li><button type="button" data-go="1">1 Soda</button></li>
+      <li><button type="button" data-go="2">2 Powder</button></li>
+      <li><button type="button" data-go="3">3 Browning</button></li>
+      <li><button type="button" data-go="4">4 Your cookie</button></li>
+      <li><button type="button" data-go="5">Put it together</button></li>
+      <li><button type="button" data-go="6">Wrap-up</button></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE 0: opening scenario card and warm-up -->
+  <section class="page" id="start" data-title="Start" aria-labelledby="start-h">
+    <header>
+      <div class="kicker">Lesson 1 &middot; 30 minutes &middot; Objective O2</div>
+      <h1 id="start-h" class="page-h" tabindex="-1">Baking soda vs. baking powder: what each does to a cookie</h1>
+      <div class="box scenario">
+        <span class="label">Where you start</span>
+        <p>You have used a box mix and it never asked you to choose between baking soda and baking powder. The maker already did. Today you make that choice yourself.</p>
+        <p>Your mission says you want to explain how soda and powder differ and pick one for the cookie you want. This lesson is that skill.</p>
+      </div>
+      <p class="lead">By the end you can look at a cookie recipe, say what each leavener is doing, and choose soda, powder or both for the cookie you want.</p>
+      <p class="meta" style="font-family: var(--sans); font-size: 0.85rem; color: var(--muted);">Objective O2: explain how baking soda and baking powder differ and pick one for the cookie you want. About 30 minutes: warm-up 2, four sections of 5, 5, 5 and 4, the combined exercise 5, summary 2, go further 2.</p>
+      <ul class="key" aria-label="Colour key">
+        <li><i style="background: var(--idea)"></i> The idea</li>
+        <li><i style="background: var(--ex)"></i> An example</li>
+        <li><i style="background: var(--warn)"></i> A common mix-up</li>
+        <li><i style="background: var(--accent)"></i> An exercise</li>
+      </ul>
+    </header>
+
+    <section id="warm-up">
+      <h2>Warm-up <span class="section-time">2 min</span></h2>
+      <div class="check">
+        <span class="label">Recall</span>
+        <p>Last time you learned about creaming. Recall, without looking: what makes the tiny air pockets when you cream softened butter and sugar, and what happens to the cookie if you cream longer?</p>
+        <details>
+          <summary>Check your answer</summary>
+          <p>The sugar crystals cut tiny pockets of air into the soft fat as you beat. Longer creaming puts in more air, so the cookie rises more and turns cakey. Today's idea is the partner to that one: those air pockets are where a leavener's gas goes. (New term: a <dfn>leavener</dfn> is anything that makes a dough give off gas so it rises.)</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="pager"><span></span><button type="button" class="navbtn primary" data-nav="next">Next section</button></div>
+  </section>
+
+  <!-- PAGE 1 -->
+  <section class="page" id="s1" data-title="1. Baking soda needs an acid" aria-labelledby="s1-h">
+    <h2 id="s1-h" class="page-h" tabindex="-1">1. Baking soda needs an acid to make gas <span class="section-time">5 min</span></h2>
+
+    <figure class="stepfig" data-stepfig>
+      <svg viewBox="0 0 700 280" role="img" aria-labelledby="f1-t f1-d">
+        <title id="f1-t">A bowl of dough, shown in four steps: soda alone, acid added, gas in the air pockets, oven heat</title>
+        <desc id="f1-d">Step 1: baking soda sits on the dough with no acid, so no gas, flat and bitter. Step 2: a drop of sour cream is added and CO2 bubbles form. Step 3: the bubbles swell the air pockets made by creaming. Step 4: oven heat sets the dough around the bubbles and the dough rises.</desc>
+        <defs>
+          <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+        <path data-only="4" class="off" d="M190,120 Q350,10 510,120 Z" style="fill: var(--dough); stroke: currentColor" stroke-width="2.5"/>
+        <path d="M190,120 H510 Q510,240 350,240 Q190,240 190,120 Z" style="fill: var(--dough); stroke: currentColor" stroke-width="2.5"/>
+        <line x1="180" y1="120" x2="520" y2="120" stroke="currentColor" stroke-width="4"/>
+        <g data-only="1,2">
+          <ellipse cx="350" cy="111" rx="30" ry="9" fill="#fff" stroke="currentColor" stroke-width="1.5"/>
+          <text x="350" y="90" font-size="14" text-anchor="middle">baking soda</text>
+        </g>
+        <g data-only="2" class="off">
+          <path d="M200,22 Q218,50 200,60 Q182,50 200,22 Z" fill="#fff" stroke="currentColor" stroke-width="1.5"/>
+          <text x="200" y="82" font-size="14" text-anchor="middle">sour cream (acid)</text>
+          <line x1="218" y1="62" x2="318" y2="104" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+          <g fill="#fff" stroke="currentColor" stroke-width="1.2">
+            <circle cx="260" cy="160" r="4"/><circle cx="330" cy="185" r="5"/><circle cx="400" cy="160" r="4"/><circle cx="450" cy="190" r="5"/><circle cx="300" cy="140" r="3"/><circle cx="380" cy="200" r="3"/>
+          </g>
+        </g>
+        <g data-from="3" class="off" fill="#fff" fill-opacity="0.8" stroke="currentColor" stroke-width="1.5">
+          <circle cx="260" cy="160" r="11"/><circle cx="330" cy="185" r="13"/><circle cx="400" cy="160" r="12"/><circle cx="450" cy="190" r="11"/>
+        </g>
+        <g data-only="4" class="off" fill="#fff" fill-opacity="0.8" stroke="currentColor" stroke-width="1.5">
+          <circle cx="300" cy="95" r="10"/><circle cx="350" cy="75" r="12"/><circle cx="405" cy="95" r="10"/>
+        </g>
+        <g data-from="3" class="off">
+          <line x1="522" y1="188" x2="466" y2="190" stroke="currentColor" stroke-width="1.2"/>
+          <text x="528" y="192" font-size="13">air pockets</text>
+        </g>
+        <g data-only="2" class="off"><text x="528" y="192" font-size="13">CO2 bubbles</text></g>
+        <g data-only="4" class="off" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round">
+          <path d="M120,235 q12,-15 0,-30 t0,-30 t0,-30"/><path d="M580,235 q12,-15 0,-30 t0,-30 t0,-30"/>
+          <text x="120" y="262" font-size="14" text-anchor="middle" class="t-accent" stroke="none">oven heat</text>
+          <text x="580" y="262" font-size="14" text-anchor="middle" class="t-accent" stroke="none">oven heat</text>
+        </g>
+        <text data-only="1" x="350" y="262" font-size="16" text-anchor="middle" class="t-accent">no acid: no gas, flat, bitter</text>
+        <text data-only="2" class="off t-accent" x="350" y="262" font-size="16" text-anchor="middle">acid + soda: CO2 gas</text>
+        <text data-only="3" class="off t-accent" x="350" y="262" font-size="16" text-anchor="middle">gas swells the air pockets from creaming</text>
+        <text data-only="4" class="off t-accent" x="350" y="276" font-size="16" text-anchor="middle">heat sets the dough around the bubbles</text>
+      </svg>
+      <div class="stepbar"><button type="button" data-step-prev>Back</button><button type="button" class="primary" data-step-next>Next step</button><span class="stepcount" data-count></span></div>
+      <p class="stepcap" data-cap aria-live="polite"></p>
+      <details class="steptext"><summary>The steps as text</summary>
+        <ol class="steps">
+          <li>Baking soda alone sits in the dough with no acid: no gas, flat, bitter.</li>
+          <li>Add acid, a drop of sour cream: the soda and acid react and give off CO<span class="sub">2</span> bubbles.</li>
+          <li>The bubbles collect in the air pockets from creaming and swell them.</li>
+          <li>Oven heat sets the dough around the swollen pockets. That is the rise.</li>
+        </ol>
+      </details>
+      <figcaption>Figure 1. Step through what happens to a bowl of dough when soda meets, or does not meet, an acid.</figcaption>
+    </figure>
+
+    <div class="pair">
+      <div class="box example">
+        <span class="label">Example 1</span>
+        <h3>A dough with soda and a dough with soda plus sour cream</h3>
+        <p>Picture two small batches of the same sugar-cookie dough, A and B. Both get the same pinch of baking soda. Batch B also gets a spoonful of sour cream.</p>
+        <ol>
+          <li><strong>Batch A (soda, nothing acidic):</strong> the soda sits in the wet dough with nothing to react with. Little gas forms. The cookie stays dense, and America's Test Kitchen reports that sugar cookies made with soda alone "spread instead of rising" (<a href="https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder">ATK</a>).</li>
+          <li><strong>Batch B (soda plus sour cream):</strong> sour cream is moist and acidic, which is exactly what soda needs: "Baking soda is activated when mixed with a moist, acidic ingredient, such as sour cream" (<a href="https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder">ATK</a>). The soda and the acid react and give off carbon dioxide (CO<span class="sub">2</span>) gas.</li>
+          <li>The CO<span class="sub">2</span> collects in the air pockets you made by creaming and swells them. In the oven, heat sets the dough around the swollen pockets. That is the rise.</li>
+        </ol>
+      </div>
+      <div class="box example second">
+        <span class="label">Example 2</span>
+        <h3>A different setting: soda in a buttermilk recipe</h3>
+        <p>ATK baked cornbread with buttermilk (acidic) three ways. With soda alone the cornbread was "dark and squat," dense and heavy. The acid was there, but the soda made the batter so alkaline and so dark that the result was heavy rather than tall (<a href="https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder">ATK</a>).</p>
+        <p>Same idea, different result: acid lets soda make gas, but soda also does a second job (browning) that we meet in section 3.</p>
+      </div>
+    </div>
+
+    <div class="box idea">
+      <span class="label">The idea</span>
+      <p><dfn>Baking soda</dfn> is sodium bicarbonate, a base (the opposite of an acid). By itself it does little to a dough. It makes gas only when it meets an acid and moisture. Why it holds: gas comes from the chemical reaction between the base and the acid, so with no acid there is nothing to react. ATK's summary: "Baking soda promotes browning but leavens only in combination with acidic ingredients" (<a href="https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder">ATK</a>).</p>
+      <p>Where you see this in practice: recipes that use soda usually also contain something acidic, such as buttermilk or sour cream (both named by the sources) or cream of tartar (an acid powder, named by <a href="https://en.wikipedia.org/wiki/Baking_powder">Wikipedia</a>).</p>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">Common mix-up</span>
+      <p>"Baking soda makes things rise, always." It makes gas only with an acid and moisture. Without an acid it does not lift the dough, and a soda that never got used up can leave a bitter, soapy or metallic taste (reported in the search summaries of several baking sites; ATK confirms that metallic taste appears in an overload case, not soda alone, so treat it as a rule of thumb).</p>
+    </div>
+
+    <div class="check" data-check id="ex1">
+      <span class="label">Check yourself</span>
+      <p>A cookie dough has flour, butter, white sugar, an egg and baking soda. Nothing in it is acidic. What do you expect?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Tempting because soda is called a leavener. But it needs an acid and moisture to make gas, and nothing here supplies the acid.">It rises tall and cakey, because soda always makes gas.</button></li>
+        <li><button type="button" data-correct="true" data-why="Right. Without acid, little CO2 forms, so the cookie spreads instead of rising (ATK's sugar cookies with soda alone).">It spreads and stays dense, because there is little acid to react with.</button></li>
+        <li><button type="button" data-correct="false" data-why="Tempting because soda and powder sound alike. But soda contains no acid of its own; that is what powder adds.">It rises well, because soda carries its own acid inside.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>Right answer:</strong> It spreads and stays dense, because there is little acid to react with. Without acid, little CO2 forms, so the cookie spreads instead of rising (ATK's sugar cookies with soda alone).</p>
+        <p>The tempting wrong answers: "It rises tall and cakey" is tempting because soda is called a leavener, but it needs an acid and moisture to make gas, and nothing here supplies the acid. "It rises well, because soda carries its own acid inside" is tempting because soda and powder sound alike, but soda contains no acid of its own; that is what powder adds.</p>
+      </details>
+    </div>
+
+    <div class="pager"><button type="button" class="navbtn" data-nav="prev">Previous section</button><button type="button" class="navbtn primary" data-nav="next">Next section</button></div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page" id="s2" data-title="2. Baking powder" aria-labelledby="s2-h">
+    <h2 id="s2-h" class="page-h" tabindex="-1">2. Baking powder carries its own acid <span class="section-time">5 min</span></h2>
+
+    <div class="pair">
+      <div class="box example">
+        <span class="label">Example 1</span>
+        <h3>What is inside a tin</h3>
+        <p>Wikipedia gives a typical commercial formula by weight: "30% sodium bicarbonate, 5-12% monocalcium phosphate, and 21-26% sodium aluminium sulfate" (<a href="https://en.wikipedia.org/wiki/Baking_powder">Wikipedia</a>). Walk through it for a 100 g tin:</p>
+        <ol>
+          <li>30% of 100 g = <strong>30 g baking soda</strong> (the base).</li>
+          <li>5-12% of 100 g = <strong>5 to 12 g monocalcium phosphate</strong>, an acid salt that reacts fast.</li>
+          <li>21-26% of 100 g = <strong>21 to 26 g sodium aluminium sulfate</strong>, an acid salt that waits for heat.</li>
+          <li>Add those up at the middle of each range: 30 + 8.5 + 23.5 = 62 g. The remaining roughly 38 g is filler. Wikipedia names cornstarch as a typical one: a desiccant (it soaks up moisture) so the soda and acids do not react in the tin (<a href="https://en.wikipedia.org/wiki/Baking_powder">Wikipedia</a>).</li>
+        </ol>
+        <p>Arithmetic note: the 62 g and 38 g are my sums from Wikipedia's ranges, not numbers from the source; brands differ, and Wikipedia says other acid salts, such as sodium acid pyrophosphate or cream of tartar, can replace these.</p>
+      </div>
+      <div class="box example second">
+        <span class="label">Example 2</span>
+        <h3>A single acid, with numbers</h3>
+        <p>Wikipedia's example is a powder with one acid, monocalcium phosphate. It releases "about two-thirds of the available gas within about two minutes" in the wet mix. The rest needs the batter heated above 140 F (60 C) (<a href="https://en.wikipedia.org/wiki/Baking_powder">Wikipedia</a>).</p>
+        <p>So if a wet dough sits on the counter, much of that gas is already used. Cookie dough that is chilled overnight may be better served by a double-acting powder, since part of its gas waits for the oven. (This last step is my reasoning from the two-stage mechanism, not a quoted claim.)</p>
+      </div>
+    </div>
+
+    <figure class="stepfig" data-stepfig>
+      <svg viewBox="0 0 700 290" role="img" aria-labelledby="f2-t f2-d">
+        <title id="f2-t">A tin of baking powder drawn as a pie, shown in four steps from dry to a set cookie</title>
+        <desc id="f2-d">The pie shows about 30 percent sodium bicarbonate, 5 to 12 percent monocalcium phosphate (the fast acid), 21 to 26 percent sodium aluminium sulfate (the slow acid) and the rest starch and filler, drawn at the middle of each range. Step 1: dry in the tin, nothing happens. Step 2: with water the fast acid reacts and the first bubbles form. Step 3: above 140 F the slow acid reacts for a second wave. Step 4: the cookie sets.</desc>
+        <g stroke="var(--bg)" stroke-width="2">
+          <path d="M180,130 L180,30 A100,100 0 0 1 275.1,160.9 Z" fill="#2f6fb0"/>
+          <path data-dim="3" d="M180,130 L275.1,160.9 A100,100 0 0 1 246.1,205 Z" fill="#e0862b"/>
+          <path data-dim="2" d="M180,130 L246.1,205 A100,100 0 0 1 111.5,202.9 Z" fill="#8a4fc0"/>
+          <path data-dim="2,3" d="M180,130 L111.5,202.9 A100,100 0 0 1 180,30 Z" fill="#9b968c"/>
+        </g>
+        <g font-size="14">
+          <rect x="320" y="40" width="16" height="16" fill="#2f6fb0"/><text x="346" y="53">Sodium bicarbonate, about 30% (the base)</text>
+          <rect data-dim="3" x="320" y="75" width="16" height="16" fill="#e0862b"/><text data-dim="3" x="346" y="88">Monocalcium phosphate, 5-12% (fast acid)</text>
+          <rect data-dim="2" x="320" y="110" width="16" height="16" fill="#8a4fc0"/><text data-dim="2" x="346" y="123">Sodium aluminium sulfate, 21-26% (slow acid)</text>
+          <rect data-dim="2,3" x="320" y="145" width="16" height="16" fill="#9b968c"/><text data-dim="2,3" x="346" y="158">Starch and filler, the rest (about 38%)</text>
+        </g>
+        <text x="320" y="184" font-size="12" style="fill: var(--muted)">Slices drawn at the middle of each range.</text>
+        <g fill="#fff" stroke="currentColor" stroke-width="1.2" data-from="2" class="off">
+          <circle cx="292" cy="178" r="5"/><circle cx="302" cy="198" r="4"/><circle cx="286" cy="210" r="6"/>
+        </g>
+        <g fill="#fff" stroke="currentColor" stroke-width="1.2" data-from="3" class="off">
+          <circle cx="150" cy="244" r="6"/><circle cx="185" cy="252" r="5"/><circle cx="222" cy="242" r="7"/><circle cx="168" cy="268" r="5"/>
+        </g>
+        <g data-from="4" class="off">
+          <ellipse cx="520" cy="262" rx="60" ry="20" style="fill: var(--dough); stroke: currentColor" stroke-width="2"/>
+          <circle cx="500" cy="258" r="3.5" fill="#5a3a22"/><circle cx="530" cy="266" r="3.5" fill="#5a3a22"/><circle cx="545" cy="255" r="3.5" fill="#5a3a22"/>
+        </g>
+        <text data-only="1" x="320" y="215" font-size="15" class="t-accent">dry in the tin: nothing happens</text>
+        <text data-only="2" class="off t-accent" x="320" y="215" font-size="15">add water: fast acid + soda, first bubbles</text>
+        <text data-only="3" class="off t-accent" x="320" y="215" font-size="15">above 140 F (60 C): slow acid, second wave</text>
+        <text data-only="4" class="off t-accent" x="320" y="215" font-size="15">the cookie sets</text>
+      </svg>
+      <div class="stepbar"><button type="button" data-step-prev>Back</button><button type="button" class="primary" data-step-next>Next step</button><span class="stepcount" data-count></span></div>
+      <p class="stepcap" data-cap aria-live="polite"></p>
+      <details class="steptext"><summary>The steps as text</summary>
+        <ol class="steps">
+          <li>Dry in the tin, nothing happens: the starch keeps the soda and acids from reacting.</li>
+          <li>Add water: the fast acid (monocalcium phosphate) meets the soda and the first bubbles form.</li>
+          <li>Into the oven, above 140 F (60 C): the slow acid (sodium aluminium sulfate) reacts and a second wave of gas comes.</li>
+          <li>The cookie sets.</li>
+        </ol>
+      </details>
+      <figcaption>Figure 2. The tin as a pie, at the middle of each range. Faded slices are the ones not acting in that step.</figcaption>
+    </figure>
+
+    <div class="box idea">
+      <span class="label">The idea</span>
+      <p><dfn>Baking powder</dfn> is baking soda plus a dry acid plus a starch. Because the acid is already in the tin, it needs only moisture to start: "already contains acid (as well as baking soda) so is activated by moisture alone" (<a href="https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder">ATK</a>).</p>
+      <p><dfn>Double-acting</dfn> powder has two acids: a fast one that "reacts in a wet mixture with baking soda at room temperature," and a slow one that "does not react until heated" (<a href="https://en.wikipedia.org/wiki/Baking_powder">Wikipedia</a>). ATK says it is activated "first by moisture and then by heat." One acid only is <dfn>single-acting</dfn>. Why two: the first wave of gas builds with the mixing, the second wave pushes up when the cookie is in the oven, so the dough does not have to be baked the second it is mixed.</p>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">Common mix-up</span>
+      <p>"Baking powder is just a stronger or weaker baking soda." It is a different product: soda is one ingredient inside it. Swapping them one for one changes the gas, the browning and the taste. One consequence: soda needs an acid in the recipe; powder does not.</p>
+    </div>
+
+    <div class="check" data-check id="ex2">
+      <span class="label">Check yourself</span>
+      <p>A recipe has no buttermilk, sour cream or other acid, and you want lift. Which leavener fits?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Soda needs an acid partner and the recipe has none, so it would give little gas and might taste bitter.">Baking soda, because it is the strongest leavener.</button></li>
+        <li><button type="button" data-correct="false" data-why="Powder is not a strength upgrade of soda, and the fault is not the amount; the point is where the acid comes from.">Twice the baking soda, so extra gas forms.</button></li>
+        <li><button type="button" data-correct="true" data-why="Powder brings its own acid, so moisture alone starts it. That is why it suits recipes with no acidic ingredient.">Baking powder, because the acid is already in the tin.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>Right answer:</strong> Baking powder, because the acid is already in the tin. Powder brings its own acid, so moisture alone starts it. That is why it suits recipes with no acidic ingredient.</p>
+        <p>The tempting wrong answers: baking soda needs an acid partner and the recipe has none, so it would give little gas and might taste bitter. Twice the baking soda misses the point, because powder is not a strength upgrade of soda and the fault is not the amount; the point is where the acid comes from.</p>
+      </details>
+    </div>
+
+    <div class="pager"><button type="button" class="navbtn" data-nav="prev">Previous section</button><button type="button" class="navbtn primary" data-nav="next">Next section</button></div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="page" id="s3" data-title="3. Browning and spread" aria-labelledby="s3-h">
+    <h2 id="s3-h" class="page-h" tabindex="-1">3. Baking soda's second job: browning and spread <span class="section-time">5 min</span></h2>
+
+    <figure class="stepfig" data-stepfig>
+      <svg viewBox="0 0 700 290" role="img" aria-labelledby="f3-t f3-d">
+        <title id="f3-t">Two panels, acidic dough and alkaline dough, with a colour bar and cookie colours</title>
+        <desc id="f3-d">The left panel shows an acidic dough and a pale cookie. The right panel shows a dough with soda added. A bar runs from acidic to alkaline. Step 1: soda is added. Step 2: the dough turns more alkaline and the marker moves toward the alkaline end. Step 3: the more alkaline dough browns more and the cookie turns golden-brown.</desc>
+        <defs>
+          <linearGradient id="g3" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#e6c84a"/><stop offset="1" stop-color="#4f86c6"/></linearGradient>
+        </defs>
+        <rect x="20" y="15" width="320" height="160" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="360" y="15" width="320" height="160" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="180" y="42" font-size="16" text-anchor="middle" font-weight="600">Acidic dough</text>
+        <text x="520" y="42" font-size="16" text-anchor="middle" font-weight="600">Alkaline dough</text>
+        <ellipse cx="180" cy="115" rx="75" ry="40" fill="#f1e0b4" stroke="currentColor" stroke-width="1.5"/>
+        <text x="180" y="168" font-size="13" text-anchor="middle" style="fill: var(--muted)">pale</text>
+        <g>
+          <ellipse cx="400" cy="68" rx="20" ry="6" fill="#fff" stroke="currentColor" stroke-width="1.2"/>
+          <text x="428" y="72" font-size="13">soda added</text>
+        </g>
+        <ellipse data-only="1,2" cx="520" cy="115" rx="75" ry="40" fill="#f1e0b4" stroke="currentColor" stroke-width="1.5"/>
+        <ellipse data-only="3" class="off" cx="520" cy="115" rx="75" ry="40" fill="#c98a35" stroke="currentColor" stroke-width="1.5"/>
+        <text data-only="3" class="off" x="520" y="168" font-size="13" text-anchor="middle" style="fill: var(--muted)">golden-brown</text>
+        <rect x="60" y="225" width="580" height="20" rx="4" fill="url(#g3)" stroke="currentColor" stroke-width="1"/>
+        <text x="60" y="270" font-size="14">acidic</text>
+        <text x="640" y="270" font-size="14" text-anchor="end">alkaline</text>
+        <g data-only="1">
+          <polygon points="210,222 202,206 218,206" style="fill: var(--accent)"/>
+          <text x="210" y="198" font-size="13" text-anchor="middle" class="t-accent">soda dough</text>
+        </g>
+        <g data-from="2" class="off">
+          <polygon points="500,222 492,206 508,206" style="fill: var(--accent)"/>
+          <text x="500" y="198" font-size="13" text-anchor="middle" class="t-accent">soda dough</text>
+        </g>
+      </svg>
+      <div class="stepbar"><button type="button" data-step-prev>Back</button><button type="button" class="primary" data-step-next>Next step</button><span class="stepcount" data-count></span></div>
+      <p class="stepcap" data-cap aria-live="polite"></p>
+      <details class="steptext"><summary>The steps as text</summary>
+        <ol class="steps">
+          <li>Soda is added to the dough on the right.</li>
+          <li>The dough turns more alkaline: the marker slides toward the alkaline end of the bar.</li>
+          <li>The more alkaline dough browns more: golden-brown on the right, pale on the left.</li>
+        </ol>
+      </details>
+      <figcaption>Figure 3. Soda raises alkalinity, which speeds browning.</figcaption>
+    </figure>
+
+    <div class="pair">
+      <div class="box example">
+        <span class="label">Example 1</span>
+        <h3>Three cornbreads and three cookies</h3>
+        <p>ATK's tests, same buttermilk cornbread each time (<a href="https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder">ATK</a>):</p>
+        <table>
+          <thead><tr><th>Leavener</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Baking soda only</td><td>"dark and squat": dense, heavy, dark</td></tr>
+            <tr><td>Baking powder only</td><td>bright yellow, tall, open crumb, but "slightly sour and metallic-tasting"</td></tr>
+            <tr><td>Half soda, half powder (50/50)</td><td>best cornbread: "the lift of baking powder and the browning action of baking soda"</td></tr>
+          </tbody>
+        </table>
+        <p>And for cookies, ATK says sugar cookies made with powder alone were "crisp and spread very little." The 50/50 mix made cookies "pasty."</p>
+        <p>Read these as a trade: soda gives colour and spread; powder gives lift and keeps colour pale. Notice that the best cornbread used both, while for cookies the 50/50 mix was not the winner. So "use both" is a design choice for each cookie, not a rule.</p>
+      </div>
+      <div class="box example second">
+        <span class="label">Example 2</span>
+        <h3>An edge case where soda does nothing but harm</h3>
+        <p>Take the soda-only, no-acid sugar cookie from section 1. It browns, because the dough is alkaline, but it does not rise, so it spreads thin. Browning is real, lift is missing. Browning does not need the gas; it comes from the alkalinity, the leftover base.</p>
+      </div>
+    </div>
+
+    <div class="box idea">
+      <span class="label">The idea</span>
+      <p>"Baking soda increases browning because it makes doughs and batters more alkaline" (<a href="https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder">ATK</a>). <dfn>Alkaline</dfn> means the opposite of acidic, higher on the pH scale (pH is the scale that measures acidity). More alkaline dough browns faster, so a little soda gives a golden, flavourful cookie. Where this is used: that is why many chocolate chip cookie recipes include soda even when they need little lift. (That last claim is a general baking observation; check your own recipe.)</p>
+    </div>
+
+    <aside class="note">Why leftover soda matters: soda that finds no acid stays as base in the dough. That raises browning but can also taste soapy or metallic. Matching the soda to the acid keeps both in balance.</aside>
+
+    <div class="check" data-check id="ex3">
+      <span class="label">Check yourself</span>
+      <p>Batch X, soda-only cookies, comes out darker and flatter than batch Y, powder-only cookies. Which reason fits best?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Right: soda makes dough more alkaline, which browns it, and with little acid it spreads; ATK's powder-only cookies were crisp and spread very little.">Soda makes the dough more alkaline, so it browns and spreads.</button></li>
+        <li><button type="button" data-correct="false" data-why="Powder is not where browning comes from; ATK's powder-only cookies spread very little and the powder-only cornbread was bright yellow.">Powder makes the dough more alkaline, so it browns and spreads.</button></li>
+        <li><button type="button" data-correct="false" data-why="Tempting, but gas lifts a cookie; it does not darken it. Browning comes from alkalinity, not from the amount of gas.">Soda makes extra gas, which toasts the dough and flattens it.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>Right answer:</strong> Soda makes the dough more alkaline, so it browns and spreads. Soda makes dough more alkaline, which browns it, and with little acid it spreads; ATK's powder-only cookies were crisp and spread very little.</p>
+        <p>The tempting wrong answers: powder is not where browning comes from; ATK's powder-only cookies spread very little and the powder-only cornbread was bright yellow. And gas lifts a cookie; it does not darken it. Browning comes from alkalinity, not from the amount of gas.</p>
+      </details>
+    </div>
+
+    <div class="pager"><button type="button" class="navbtn" data-nav="prev">Previous section</button><button type="button" class="navbtn primary" data-nav="next">Next section</button></div>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="page" id="s4" data-title="4. Your cookie" aria-labelledby="s4-h">
+    <h2 id="s4-h" class="page-h" tabindex="-1">4. What each does to the cookie you want <span class="section-time">4 min</span></h2>
+
+    <div class="pair">
+      <div class="box example">
+        <span class="label">Example 1</span>
+        <h3>Reading the cookie from the leaveners</h3>
+        <p>Take the three cookies below, each with a different leavener setup, and read the result off the ATK data (<a href="https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder">ATK</a>):</p>
+        <ol>
+          <li>Soda alone, with no acid: spreads instead of rising, so flat; browns more.</li>
+          <li>Powder alone: crisp, spreads very little, pale; has lift from its built-in acid.</li>
+          <li>Both: some browning from the soda, some lift from the powder. Cornbread was the best of the three this way; for cookies the 50/50 mix gave "pasty" ones, so the split matters.</li>
+        </ol>
+        <p>Link to creaming (lesson recall): creaming sets up the air pockets; a leaveners' gas inflates them. The gas has to go somewhere. My reasoning, not quoted: a dough with fewer pockets has less to inflate, so the leavener matters more or less depending on how long you creamed.</p>
+      </div>
+      <div class="box example second">
+        <span class="label">Example 2</span>
+        <h3>A different setting: a recipe with buttermilk and one cup flour</h3>
+        <p>Wikipedia lists the shape of a buttermilk recipe: 1/2 teaspoon baking powder plus 1/4 teaspoon baking soda for one cup of flour, one egg and one cup of buttermilk (<a href="https://en.wikipedia.org/wiki/Baking_powder">Wikipedia</a>; I read this from a summary of the page, so treat the exact amounts as an example, not a rule). The soda takes care of the acid in the buttermilk and the powder adds the rest of the lift.</p>
+      </div>
+    </div>
+
+    <div class="box idea">
+      <span class="label">The idea</span>
+      <table>
+        <thead><tr><th></th><th>Baking soda</th><th>Baking powder</th></tr></thead>
+        <tbody>
+          <tr><td>What it is</td><td>Sodium bicarbonate, a base</td><td>Soda + dry acid(s) + starch</td></tr>
+          <tr><td>Needs an acid in the recipe?</td><td>Yes (moist, acidic ingredient)</td><td>No, moisture is enough</td></tr>
+          <tr><td>Main effect on a cookie</td><td>Browning, spread</td><td>Lift, paler colour</td></tr>
+          <tr><td>Risk if misused</td><td>Dark, squat, soapy/metallic</td><td>Pale, crisp, tall; "slightly sour and metallic" (in ATK cornbread)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="stepfig" data-stepfig>
+      <svg viewBox="0 0 700 290" role="img" aria-labelledby="f4-t f4-d">
+        <title id="f4-t">Three cookie side views from flat to tall, with soda, powder and both highlighted in turn</title>
+        <desc id="f4-d">A flat, golden, chewy cookie on the left, a medium cookie in the middle and a tall, pale, cakey cookie on the right. An arrow below runs from more soda with acid (browning and spread) to more powder (lift). Step 1 highlights the flat cookie for soda, step 2 the tall cookie for powder, step 3 the medium cookie for both.</desc>
+        <defs>
+          <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+        <line x1="20" y1="200" x2="680" y2="200" stroke="currentColor" stroke-width="2"/>
+        <g data-dim="2,3">
+          <path d="M40,200 Q40,174 120,174 Q200,174 200,200 Z" fill="#c4802f" stroke="currentColor" stroke-width="1.5"/>
+          <text x="120" y="224" font-size="15" text-anchor="middle" font-weight="600">flat, chewy</text>
+          <text x="120" y="244" font-size="13" text-anchor="middle" style="fill: var(--muted)">golden, spread wide</text>
+        </g>
+        <g data-dim="1,2">
+          <path d="M250,200 Q250,140 320,140 Q390,140 390,200 Z" fill="#d9a85c" stroke="currentColor" stroke-width="1.5"/>
+          <text x="320" y="224" font-size="15" text-anchor="middle" font-weight="600">medium</text>
+          <text x="320" y="244" font-size="13" text-anchor="middle" style="fill: var(--muted)">some of each</text>
+        </g>
+        <g data-dim="1,3">
+          <path d="M470,200 Q470,95 520,95 Q570,95 570,200 Z" fill="#f1e0b4" stroke="currentColor" stroke-width="1.5"/>
+          <text x="520" y="224" font-size="15" text-anchor="middle" font-weight="600">tall, cakey</text>
+          <text x="520" y="244" font-size="13" text-anchor="middle" style="fill: var(--muted)">pale, lifted</text>
+        </g>
+        <line x1="180" y1="270" x2="40" y2="270" stroke="currentColor" stroke-width="1.5" marker-end="url(#a4)"/>
+        <text x="190" y="274" font-size="12">more soda (with acid): browning and spread</text>
+        <text x="505" y="150" font-size="12" text-anchor="start" data-only="2" class="off t-accent">powder: lift</text>
+        <text x="130" y="150" font-size="12" text-anchor="start" data-only="1" class="off t-accent">soda: browning, spread</text>
+        <text x="320" y="130" font-size="12" text-anchor="middle" data-only="3" class="off t-accent">both: the split matters</text>
+        <line x1="640" y1="270" x2="680" y2="270" stroke="currentColor" stroke-width="1.5" marker-end="url(#a4)"/>
+        <text x="632" y="274" font-size="12" text-anchor="end">more powder: lift</text>
+      </svg>
+      <div class="stepbar"><button type="button" data-step-prev>Back</button><button type="button" class="primary" data-step-next>Next step</button><span class="stepcount" data-count></span></div>
+      <p class="stepcap" data-cap aria-live="polite"></p>
+      <details class="steptext"><summary>The steps as text</summary>
+        <ol class="steps">
+          <li>Soda: browning and spread, so a flat, golden cookie.</li>
+          <li>Powder: lift and a paler colour, so a taller cookie.</li>
+          <li>Both: some browning, some lift. The split matters: ATK's 50/50 sugar cookies were "pasty."</li>
+        </ol>
+      </details>
+      <figcaption>Figure 4. Three cookie side views, from more soda with acid to more powder.</figcaption>
+    </figure>
+
+    <div class="check" data-check id="ex4">
+      <span class="label">Check yourself</span>
+      <p>You want a thin, crisp, golden cookie with wide spread. Which setup points that way?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Lots of powder pushes toward tall, pale and lifted, the opposite of thin and golden.">A generous amount of baking powder and no baking soda.</button></li>
+        <li><button type="button" data-correct="false" data-why="No leavener at all gives neither browning from soda nor lift; golden colour is soda's job.">No leavener at all, so nothing changes the dough.</button></li>
+        <li><button type="button" data-correct="true" data-why="Soda gives browning and spread, which is what thin, golden and wide needs; the recipe still needs some acid for it to react with.">Baking soda as the main leavener, with an acid in the dough.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>Right answer:</strong> Baking soda as the main leavener, with an acid in the dough. Soda gives browning and spread, which is what thin, golden and wide needs; the recipe still needs some acid for it to react with.</p>
+        <p>The tempting wrong answers: lots of powder pushes toward tall, pale and lifted, the opposite of thin and golden. No leavener at all gives neither browning from soda nor lift; golden colour is soda's job.</p>
+      </details>
+    </div>
+
+    <div class="pager"><button type="button" class="navbtn" data-nav="prev">Previous section</button><button type="button" class="navbtn primary" data-nav="next">Next section</button></div>
+  </section>
+
+  <!-- PAGE 5: combined exercise and checklist -->
+  <section class="page" id="practice" data-title="Put it together" aria-labelledby="practice-h">
+    <h2 id="practice-h" class="page-h" tabindex="-1">Putting it together <span class="section-time">5 min</span></h2>
+
+    <figure class="stepfig" data-stepfig>
+      <svg viewBox="0 0 700 300" role="img" aria-labelledby="f5-t f5-d">
+        <title id="f5-t">A decision flowchart for choosing soda, powder or both</title>
+        <desc id="f5-d">First question: does the recipe have an acid? Yes: soda can work. No: powder. Then tune the mix: want browning and spread, use more soda; want lift and a paler cookie, use more powder.</desc>
+        <defs>
+          <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+        <g data-from="1">
+          <rect x="240" y="15" width="220" height="60" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="350" y="42" font-size="16" text-anchor="middle">Does the recipe</text>
+          <text x="350" y="62" font-size="16" text-anchor="middle">have an acid?</text>
+        </g>
+        <g data-from="2" class="off">
+          <line x1="300" y1="75" x2="200" y2="122" stroke="currentColor" stroke-width="1.5" marker-end="url(#a5)"/>
+          <line x1="400" y1="75" x2="500" y2="122" stroke="currentColor" stroke-width="1.5" marker-end="url(#a5)"/>
+          <text x="232" y="96" font-size="14" text-anchor="end">yes</text>
+          <text x="468" y="96" font-size="14">no</text>
+          <rect x="70" y="125" width="260" height="50" rx="8" fill="var(--idea-soft)" stroke="var(--idea)" stroke-width="2"/>
+          <text x="200" y="156" font-size="16" text-anchor="middle">Yes: soda can work</text>
+          <rect x="370" y="125" width="260" height="50" rx="8" fill="var(--idea-soft)" stroke="var(--idea)" stroke-width="2"/>
+          <text x="500" y="156" font-size="16" text-anchor="middle">No: powder</text>
+        </g>
+        <text data-from="3" class="off" x="350" y="203" font-size="14" text-anchor="middle" style="fill: var(--muted)">then tune the mix to the cookie you want</text>
+        <g data-from="3" class="off">
+          <rect x="40" y="220" width="300" height="60" rx="8" fill="var(--ex-soft)" stroke="var(--ex)" stroke-width="2"/>
+          <text x="190" y="246" font-size="16" text-anchor="middle">Want browning and spread?</text>
+          <text x="190" y="267" font-size="16" text-anchor="middle" font-weight="600">More soda</text>
+        </g>
+        <g data-from="4" class="off">
+          <rect x="360" y="220" width="300" height="60" rx="8" fill="var(--ex-soft)" stroke="var(--ex)" stroke-width="2"/>
+          <text x="510" y="246" font-size="16" text-anchor="middle">Want lift and pale?</text>
+          <text x="510" y="267" font-size="16" text-anchor="middle" font-weight="600">More powder</text>
+        </g>
+      </svg>
+      <div class="stepbar"><button type="button" data-step-prev>Back</button><button type="button" class="primary" data-step-next>Next step</button><span class="stepcount" data-count></span></div>
+      <p class="stepcap" data-cap aria-live="polite"></p>
+      <details class="steptext"><summary>The steps as text</summary>
+        <ol class="steps">
+          <li>Start with the recipe: does it have an acid?</li>
+          <li>Yes: soda can work. No: powder.</li>
+          <li>Want browning and spread? Use more soda.</li>
+          <li>Want lift and pale? Use more powder.</li>
+        </ol>
+      </details>
+      <figcaption>Figure 5. The decision in the checklist below, one question at a time.</figcaption>
+    </figure>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p><strong>Problem:</strong> a cookie recipe lists flour, butter, brown sugar, an egg, chocolate chips, 1/2 teaspoon baking soda and no acidic ingredient except what is already in the sugar (not covered by my sources, so treat as unknown). You want a golden, chewy, flat cookie. Is soda a sensible choice?</p>
+      <ol>
+        <li>Goal first: golden, flat. From section 3, that points to soda, because it browns and spreads.</li>
+        <li>Check the acid: section 1 says soda leavens only with an acid. Here it is unknown, so the rise will be small. That fits a flat cookie.</li>
+        <li>Check the risk: soda that finds no acid leaves base in the dough, so keep the amount small (the recipe's 1/2 tsp is the maker's choice, not something I can verify).</li>
+        <li>Decision: soda as the main leavener, accepted. If the cookie came out too flat and pale, you would add some powder for lift, since powder brings its own acid.</li>
+      </ol>
+    </div>
+
+    <div class="check" id="ex5">
+      <span class="label">Your turn</span>
+      <p>Steps faded. A recipe has buttermilk and you want a tall, cakey, pale cookie. Step 1 is given: goal = tall, pale. Decide steps 2 to 4 yourself: which leavener is main, what does the buttermilk do, and what would you watch for?</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Step 2: powder is the main leavener (lift, paler). Step 3: the buttermilk is acidic, so a little soda could pair with it, as in Wikipedia's example buttermilk recipe, but powder does not need it. Step 4: watch for sour or metallic taste if there is too much leavener, as in ATK's powder-only cornbread. Also from the creaming lesson: cream longer for more air and a cakier cookie.</p>
+      </details>
+    </div>
+
+    <div class="box idea">
+      <span class="label">Reusable checklist</span>
+      <ol>
+        <li>What do I want: golden and spread, or tall and pale?</li>
+        <li>Is there an acid in the recipe (buttermilk, sour cream, cream of tartar)?</li>
+        <li>No acid: powder. Acid present: soda can work.</li>
+        <li>Want colour: some soda. Want lift: some powder.</li>
+        <li>Taste check: bitter or soapy suggests too much soda; sour or metallic suggests too much powder.</li>
+      </ol>
+    </div>
+
+    <div class="pager"><button type="button" class="navbtn" data-nav="prev">Previous section</button><button type="button" class="navbtn primary" data-nav="next">Next section</button></div>
+  </section>
+
+  <!-- PAGE 6: summary and go further -->
+  <section class="page" id="wrap" data-title="Wrap-up" aria-labelledby="wrap-h">
+    <h2 id="wrap-h" class="page-h" tabindex="-1">Wrap-up</h2>
+
+    <section id="summary">
+      <h3>Summary <span class="section-time">2 min</span></h3>
+      <div class="box summary">
+        <ul>
+          <li>Soda is a base that makes gas only with an acid and moisture.</li>
+          <li>Powder is soda plus a dry acid plus starch, so moisture alone starts it; double-acting means two waves of gas.</li>
+          <li>Soda raises alkalinity, so it browns and spreads; powder lifts and stays paler.</li>
+          <li>Choose by the cookie you want and whether the recipe has an acid.</li>
+        </ul>
+        <p><strong>Say it in your own words:</strong> explain to a friend, in two sentences, why a box mix does not need you to choose between soda and powder, and what you would change in a recipe if your cookies came out too pale and too tall.</p>
+      </div>
+    </section>
+
+    <section id="further" class="go-further">
+      <h3>Go further <span class="section-time">2 min</span></h3>
+      <p>Primary source: <a href="https://www.americastestkitchen.com/how-tos/6163-baking-soda-vs-baking-powder">America's Test Kitchen: Baking Soda vs. Baking Powder</a>, with the cornbread and cookie tests used above.</p>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Baking_powder">Wikipedia: Baking powder</a>: composition, single vs. double acting, neutralizing values.</li>
+        <li><a href="https://www.americastestkitchen.com/cooksillustrated/how_tos/8830-understanding-baking-powder">ATK: Understanding baking powder</a>: a deeper read on powder (I only saw this in search results, not read in full).</li>
+      </ul>
+      <p>Test it with others: the r/Baking community on Reddit (search "r/Baking"), where you can post a batch and ask what went wrong. (No link given: I did not open it this session.)</p>
+    </section>
+
+    <div class="pager"><button type="button" class="navbtn" data-nav="prev">Previous section</button><span></span></div>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+(function () {
+  document.documentElement.classList.add("js");
+
+  // Click-to-check exercises.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); b.removeAttribute("aria-pressed"); });
+        var right = button.getAttribute("data-correct") === "true";
+        var why = button.getAttribute("data-why") || "";
+        button.classList.add(right ? "right" : "wrong");
+        button.setAttribute("aria-pressed", "true");
+        var lead = right ? (/^Right/.test(why) ? "" : "Yes. ") : "Not quite. ";
+        if (out) { out.textContent = lead + why; }
+      });
+    });
+  });
+
+  // Step-through diagrams.
+  function inList(attr, step) {
+    return attr.split(",").map(function (s) { return parseInt(s, 10); }).indexOf(step) !== -1;
+  }
+  document.querySelectorAll("[data-stepfig]").forEach(function (fig) {
+    var steps = [].map.call(fig.querySelectorAll("ol.steps li"), function (li) { return li.textContent.replace(/\s+/g, " ").trim(); });
+    var n = steps.length, step = 1;
+    var prev = fig.querySelector("[data-step-prev]"), next = fig.querySelector("[data-step-next]");
+    var count = fig.querySelector("[data-count]"), cap = fig.querySelector("[data-cap]");
+    function render() {
+      fig.querySelectorAll("[data-from]").forEach(function (el) {
+        el.classList.toggle("off", step < parseInt(el.getAttribute("data-from"), 10));
+      });
+      fig.querySelectorAll("[data-only]").forEach(function (el) {
+        el.classList.toggle("off", !inList(el.getAttribute("data-only"), step));
+      });
+      fig.querySelectorAll("[data-dim]").forEach(function (el) {
+        el.classList.toggle("dim", inList(el.getAttribute("data-dim"), step));
+      });
+      count.textContent = "Step " + step + " of " + n;
+      cap.textContent = steps[step - 1];
+      prev.disabled = step === 1;
+      next.disabled = step === n;
+    }
+    prev.addEventListener("click", function () { if (step > 1) { step--; render(); } });
+    next.addEventListener("click", function () { if (step < n) { step++; render(); } });
+    render();
+  });
+
+  // Section stepper.
+  var pages = [].slice.call(document.querySelectorAll("section.page"));
+  var tabs = [].slice.call(document.querySelectorAll("#tabs button"));
+  var nav = document.getElementById("lesson-nav");
+  var where = document.getElementById("where");
+  var bar = document.getElementById("bar");
+  var meter = nav.querySelector("[role=progressbar]");
+  var current = 0;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function show(i, move) {
+    if (i < 0 || i >= pages.length) { return; }
+    current = i;
+    pages.forEach(function (p, k) { p.hidden = k !== i; });
+    tabs.forEach(function (t, k) {
+      if (k === i) { t.setAttribute("aria-current", "step"); } else { t.removeAttribute("aria-current"); }
+    });
+    where.textContent = "Part " + (i + 1) + " of " + pages.length + ": " + pages[i].getAttribute("data-title");
+    bar.style.width = ((i + 1) / pages.length * 100) + "%";
+    meter.setAttribute("aria-valuenow", String(i + 1));
+    meter.setAttribute("aria-valuetext", "Part " + (i + 1) + " of " + pages.length);
+    document.querySelectorAll("[data-nav=prev]").forEach(function (b) { b.disabled = i === 0; });
+    document.querySelectorAll("[data-nav=next]").forEach(function (b) { b.disabled = i === pages.length - 1; });
+    try { history.replaceState(null, "", "#" + pages[i].id); } catch (e) {}
+    if (move) {
+      var h = pages[i].querySelector(".page-h");
+      if (h) { h.focus({ preventScroll: true }); }
+      nav.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  document.querySelectorAll("[data-nav]").forEach(function (b) {
+    b.addEventListener("click", function () { show(current + (b.getAttribute("data-nav") === "next" ? 1 : -1), true); });
+  });
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { show(parseInt(t.getAttribute("data-go"), 10), true); });
+  });
+
+  var start = 0, hash = location.hash.replace("#", "");
+  pages.forEach(function (p, k) { if (p.id === hash) { start = k; } });
+  show(start, false);
+})();
+</script>
+</body>
+</html>

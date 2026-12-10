@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In a workflow, the developer's code fixes the sequence of steps and the model only does the work inside a step; here the order is the same for every ticket. a is tempting if you treat 'agent' as 'anything with several model calls'; it is wrong because the number of calls says nothing about who picks the next step. c is tempting if you think the model deciding what the text says is deciding what happens next; it is wrong because the model controls content, not the sequence. d is tempting if you think a workflow cannot contain a model; it is wrong because workflows often call models inside their steps, as this one does.",
+      "distractors": {"a": "M1", "c": "M4", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "In an agent the model owns the control flow: each reply chooses the next tool or ends the run, and the code carries out the choice. a is tempting because the developer wrote the loop; it is wrong because the loop only repeats whatever the model chooses, so the path is not written in advance. b is tempting because the program does run each tool; it is wrong because running a step is not deciding which step comes next. c is tempting because each result leads to the next call; it is wrong because a result is only input, and the model decides what to do with it.",
+      "distractors": {"a": "M5", "b": "M11", "c": "M12"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "When the steps and their order are known in advance, a fixed workflow is the better choice: it is more predictable and cheaper, since no model calls are spent deciding what to do next. b is tempting if you think an agent is the right design whenever a model is present; it is wrong because the model can still be used inside fixed steps. c is tempting if you confuse how hard a step is with how unpredictable the path is; it is wrong because a model can do the summary step inside a workflow. d is tempting if you think agents are the lean option; it is wrong because an agent spends extra model calls choosing its steps, so it needs more calls, not fewer.",
+      "distractors": {"b": "M2", "c": "M6", "d": "M13"}
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Control flow can be owned at different levels: here the code fixes the order of the three steps, and the model chooses its own searches only inside step 2, so the system is a workflow with an agent-like step. a is tempting if you think one looping step makes the whole system an agent; it is wrong because the model never decides whether steps 1 and 3 happen. b is tempting if you think the system must be wholly one kind; it is wrong because inside step 2 the model, not the code, picks each query and when to stop. d is tempting if you think a mixed system cannot be described; it is wrong because ownership can be assigned level by level, as in c.",
+      "distractors": {"a": "M8", "b": "M8", "d": "M9"}
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "A fixed workflow's call count is set by the code, so it is guaranteed to stay at 3, within the budget of 4; an agent's count depends on its own choices and can reach 10. a is tempting because agents can finish early on easy requests; it is wrong because a budget is a limit on every request, not on the average. b is tempting if you trust the model to respect a budget unprompted; it is wrong because a limit must be enforced by the code, and cutting the agent off at 4 would stop a task that needs more. c is tempting if you only compare the price of one call; it is wrong because the number of calls differs, so the total cost differs.",
+      "distractors": {"a": "M2", "b": "M14", "c": "M13"}
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "Booking a confirmed slot is the same ordered sequence every time, so code can own the order, which is cheaper and more predictable. b is tempting if you assume every task fits a workflow; it is wrong because diagnosis follows clues and has no fixed path. c is tempting for the same reason; it is wrong because a vague request means the needed steps are not known in advance. d is tempting if you think workflows are for tasks models find easy; it is wrong because the deciding factor is whether the path is predictable, and open questions may need unpredictable lookups.",
+      "distractors": {"b": "M7", "c": "M7", "d": "M6"}
+    }
+  ]
+}

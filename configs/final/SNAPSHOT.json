@@ -1,0 +1,28 @@
+{
+  "name": "final",
+  "hash": "sha256:8a252ce33ef196226d4555d44062e7a4dfd62f714c751435e4b6c06f5c367637",
+  "created_at": "2026-12-10T03:16:05Z",
+  "files": [
+    ".claude/agents/README.md",
+    ".claude/agents/grader.md",
+    ".claude/agents/lesson-designer.md",
+    ".claude/agents/quiz-reviewer.md",
+    ".claude/hooks/keys_guard.py",
+    ".claude/settings.json",
+    ".claude/skills/grade/SKILL.md",
+    ".claude/skills/quiz/SKILL.md",
+    ".claude/skills/teach/SKILL.md",
+    ".claude/skills/teach/references/GLOSSARY-FORMAT.md",
+    ".claude/skills/teach/references/GRADING.md",
+    ".claude/skills/teach/references/LEARNING-RECORD-FORMAT.md",
+    ".claude/skills/teach/references/LESSONS.md",
+    ".claude/skills/teach/references/MISSION-FORMAT.md",
+    ".claude/skills/teach/references/QUIZZES.md",
+    ".claude/skills/teach/references/RESOURCES-FORMAT.md",
+    ".claude/skills/teach/references/TUTORING.md",
+    ".claude/skills/teach/references/lesson-template.html",
+    ".claude/skills/tutor/SKILL.md",
+    "CLAUDE.md",
+    "PREFERENCES.md"
+  ]
+}

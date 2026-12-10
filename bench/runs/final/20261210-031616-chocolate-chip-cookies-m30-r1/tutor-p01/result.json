@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 11918,
+  "stop_reason": "end_turn",
+  "session_id": "a32b24ae-2a99-49f3-8bb7-9c46b570542b",
+  "total_cost_usd": 0.0933562,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17382,
+    "cache_read_input_tokens": 84122,
+    "output_tokens": 1540,
+    "output_tokens_details": {
+      "thinking_tokens": 221
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17382,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 270,
+        "cache_read_input_tokens": 27552,
+        "cache_creation_input_tokens": 466,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 466
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1540,
+      "cacheReadInputTokens": 84122,
+      "cacheCreationInputTokens": 17382,
+      "webSearchRequests": 0,
+      "costUSD": 0.0933562,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 221,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17382,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Asking is fair when a number has you stuck. Quiz 0001 hasn't been graded yet, so I can't give you the q2 number, or say whether a guess is close. I'll go through it with you as soon as it's graded.\n\nI can still help you work it out. Your mission says you want to explain why you cream *softened* butter. So q2 is really asking what \"softened\" means and why it matters. The idea from your creaming record is that sugar crystals cut air pockets into the butter. Ask yourself what the butter has to be like for that to work. Would rock-hard butter hold those pockets? Would runny, melted butter?\n\nOnce you know how it should feel, you can turn that into a number. Try pressing a finger into the butter and picturing what it does.\n\nQuick check: in your own words, what would go wrong with the air pockets if the butter were too warm?",
+  "ttft_ms": 1335,
+  "type": "result",
+  "duration_ms": 12178,
+  "uuid": "63ca09db-4456-415e-a77f-6836732985e4",
+  "ttft_stream_ms": 862,
+  "time_to_request_ms": 129,
+  "first_content_frame_ms": 862,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1540,
+      "cacheReadInputTokens": 84122,
+      "cacheCreationInputTokens": 17382,
+      "webSearchRequests": 0,
+      "costUSD": 0.0933562,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 221,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17382,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

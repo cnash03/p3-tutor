@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows versus agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A bakery's Python script reads each incoming email. It calls a model to label the email as order, complaint or other. The code then branches: for an order it calls the model to extract the items, for a complaint it calls the model to draft an apology, and anything else is forwarded to the owner. Which description fits this system best?",
+      "options": [
+        {"id": "a", "text": "An agent, because it calls the model several times per email"},
+        {"id": "b", "text": "An agent, because the model's label decides which path runs"},
+        {"id": "c", "text": "A workflow, because the code fixes the paths and their order"},
+        {"id": "d", "text": "Neither, because a workflow cannot contain any model calls"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A script always does the same three things: (1) call a weather API with the city, (2) paste the forecast into a prompt, (3) call a model to write a packing list. A teammate says, \"It uses a tool, so it is an agent.\" Is the teammate right?",
+      "options": [
+        {"id": "a", "text": "No, because the code makes every call and the model picks no step"},
+        {"id": "b", "text": "Yes, because any system that calls a tool counts as an agent"},
+        {"id": "c", "text": "Yes, because its output changes with the live forecast it reads"},
+        {"id": "d", "text": "No, because an agent needs a larger model than a list writer"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Students type requests such as \"book the laser cutter Friday at 3\". A model call reads the machine, day and time out of the text. After that, every booking follows the same steps: check the calendar, book the slot if it is free, then send a confirmation. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "An agent with all the tools, because a model can handle any order"},
+        {"id": "b", "text": "An agent, because the task needs calls to more than one tool"},
+        {"id": "c", "text": "An agent, because students can word their requests in many ways"},
+        {"id": "d", "text": "A fixed workflow, because the steps and their order are known ahead"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every model call in this system costs $0.02. A fixed workflow makes exactly 2 model calls per request. An agent doing the same job makes 6 calls per request on average, and up to 10 at most. Over 1,000 requests, how much more does the agent cost than the workflow on average?",
+      "options": [
+        {"id": "a", "text": "$40"},
+        {"id": "b", "text": "$80"},
+        {"id": "c", "text": "$120"},
+        {"id": "d", "text": "$200"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which feature of a task is the strongest reason to build an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "The task comes up thousands of times a day, so it must be flexible"},
+        {"id": "b", "text": "The task must finish within a second or two, so the model should hurry"},
+        {"id": "c", "text": "The task uses several tools, such as a calendar and a manual search"},
+        {"id": "d", "text": "The next step depends on earlier results, and no list of steps can be written ahead"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A design has fixed code steps: (1) read the student's question, (2) call a model loop that picks its own manual searches until it can answer, (3) code logs the answer and sends it. Who owns the control flow?",
+      "options": [
+        {"id": "a", "text": "The code owns all of it, because the overall sequence of steps is fixed"},
+        {"id": "b", "text": "The model owns all of it, because one step contains a model-driven loop"},
+        {"id": "c", "text": "The code owns the sequence of steps, and the model owns the order of searches in step 2"},
+        {"id": "d", "text": "Neither owns it, because the search results that come back decide what happens"}
+      ]
+    }
+  ]
+}

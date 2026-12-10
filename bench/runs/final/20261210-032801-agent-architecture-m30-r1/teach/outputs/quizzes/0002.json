@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant's system prompt and tool definitions total 1,200 tokens. A request takes 5 model calls, and the tool results and requests add 800 tokens to the context after every call except the last. Counting only the input sent to the model, how many tokens are sent across all 5 calls?",
+      "options": [
+        {"id": "a", "text": "5,200 tokens, from the 1,200 plus the four additions of 800"},
+        {"id": "b", "text": "6,000 tokens, from the 1,200 sent five times over"},
+        {"id": "c", "text": "14,000 tokens, from each call resending all earlier material"},
+        {"id": "d", "text": "10,000 tokens, from every call getting a full 800 more"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with your assistant on Monday and says they prefer afternoon slots. On Wednesday they start a new chat and the assistant offers a morning slot. Nothing in the program saves anything after a chat ends. What is the best explanation?",
+      "options": [
+        {"id": "a", "text": "The model forgot Monday because its context window had filled up by then"},
+        {"id": "b", "text": "Monday's chat was never in this new context, and nothing put it there"},
+        {"id": "c", "text": "The model's training data was out of date, so it could not know the preference"},
+        {"id": "d", "text": "The model stored Monday in its weights, but the booking tool overrode it"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant has been running for 30 steps. Most of its context is old search results it has already used, and each call is getting slower and more expensive. Which change is the best response?",
+      "options": [
+        {"id": "a", "text": "Switch to a model with a bigger window so the old results fit comfortably"},
+        {"id": "b", "text": "Save every old result to a file so the assistant can always find them"},
+        {"id": "c", "text": "Clear or summarize the finished results so later calls send much less"},
+        {"id": "d", "text": "Repeat the student's question at the end so the model attends to it"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The makerspace has 12 machine manuals, about 300,000 tokens in total. Students ask about one machine at a time. Which design keeps cost per request lowest while still answering from the manuals?",
+      "options": [
+        {"id": "a", "text": "Put all 12 manuals in the system prompt so nothing is ever missed"},
+        {"id": "b", "text": "Put the manuals in the model's training so it knows them already"},
+        {"id": "c", "text": "Search the manuals for the right chunks and put only those in context"},
+        {"id": "d", "text": "Ask the student to paste the relevant manual page into the chat"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which statement about who does what in retrieval is correct for your assistant?",
+      "options": [
+        {"id": "a", "text": "The model scans the manuals itself and picks the relevant page to read"},
+        {"id": "b", "text": "The model reads the manuals as it needs them, from the context window"},
+        {"id": "c", "text": "The search tool runs in your program and returns text for the model to read"},
+        {"id": "d", "text": "The context window searches the manuals and keeps the pages it matched"}
+      ]
+    }
+  ]
+}

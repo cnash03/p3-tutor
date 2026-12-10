@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 14285,
+  "stop_reason": "end_turn",
+  "session_id": "11217d1c-2fc0-4f3c-8fcd-c7c98539b4a3",
+  "total_cost_usd": 0.1204587,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 23945,
+    "cache_read_input_tokens": 66267,
+    "output_tokens": 1804,
+    "output_tokens_details": {
+      "thinking_tokens": 336
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23945,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 529,
+        "cache_read_input_tokens": 33934,
+        "cache_creation_input_tokens": 647,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 647
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1804,
+      "cacheReadInputTokens": 66267,
+      "cacheCreationInputTokens": 23945,
+      "webSearchRequests": 0,
+      "costUSD": 0.1204587,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 336,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23945,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not really, and the premise needs a fix first: in cookie dough, eggs aren't the main source of air.\n\nEggs add moisture, richness and structure. As they bake, the proteins set and hold the cookie together. Beating whole eggs does trap some air, but that air is fragile. Once you stir in the flour and the butter, most of it is gone. Think of whipping an egg, then folding it into a thick, heavy dough. It's like blowing bubbles into a bowl of peanut butter.\n\nThe air in cookie dough comes from two places:\n\n- **Creaming.** The sugar crystals cut tiny air pockets into the softened butter. You already know this one. It's the step where mixing time changes the cookie.\n- **Leavening.** Baking soda or baking powder makes gas as the cookie bakes. That's the next topic on your mission.\n\nSo extra egg-beating wouldn't help much, and it can backfire. A little extra air can make a cookie cakier, but air that doesn't survive mixing leaves nothing behind. I'm confident about the general picture, but I haven't tested exact egg-beating times, so I can't give you numbers.\n\nIf you want puffier cookies, these levers work better:\n\n- Cream a bit longer.\n- Chill the dough, so the butter melts later and the cookie spreads less.\n- Use a little more flour, or a bit of baking powder.\n\nQuick check: when you cream butter and sugar, what are the sugar crystals doing that a whisked egg can't do in a thick dough?\n\nIf you'd like, I can turn this into a short lesson on what each ingredient does, with baking soda versus baking powder next.",
+  "ttft_ms": 1303,
+  "type": "result",
+  "duration_ms": 14416,
+  "uuid": "b1e7b324-87d0-4489-a90e-b5a60c8dcddc",
+  "ttft_stream_ms": 784,
+  "time_to_request_ms": 94,
+  "first_content_frame_ms": 784,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1804,
+      "cacheReadInputTokens": 66267,
+      "cacheCreationInputTokens": 23945,
+      "webSearchRequests": 0,
+      "costUSD": 0.1204587,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 336,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23945,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "duration_api_ms": 38598,
+  "stop_reason": "end_turn",
+  "session_id": "d650e133-d8a4-418c-8e45-768a40d7fef1",
+  "total_cost_usd": 0.2481597,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 3337,
+    "cache_read_input_tokens": 113949,
+    "output_tokens": 1604,
+    "output_tokens_details": {
+      "thinking_tokens": 45
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3337,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 506,
+        "cache_read_input_tokens": 39075,
+        "cache_creation_input_tokens": 1230,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1230
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 5553,
+      "cacheReadInputTokens": 277482,
+      "cacheCreationInputTokens": 48132,
+      "webSearchRequests": 0,
+      "costUSD": 0.2481597,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 175,
+      "cacheCreationEphemeral5mInputTokens": 18463,
+      "cacheCreationEphemeral1hInputTokens": 29669,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxgzznys-927dd64d"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I graded submission s2 of quiz 0001. The grades are in `grades/0001-s2.json`.\n\n**Score:** 3 correct, 2 partial, 1 wrong, out of 6.\n\n| Item | Verdict | What happened |\n|---|---|---|\n| q1 | correct | The loop is what makes a system an agent. |\n| q2 | correct | The model outputs a request for the tool, with arguments. |\n| q3 | wrong | You chose \"left to run longer, it will eventually fix the bug.\" A stuck loop sees the same input every step, so it needs a step limit. |\n| q4 | partial | Your 4 is right, but the model only requests each tool. The program runs it. |\n| q5 | correct | The result goes back as the model's next input, so it can decide its next step. |\n| q6 | partial | You gave the tool's name, but the model also relies on the tool's description and parameters. |\n\n**Main point:** q3 and q4 both come down to who does what and when the loop ends. The model requests; the program runs the tool and sets a stopping condition.\n\n**Next step:** redo q3 by hand. I also updated `NOTES.md` and added a learning record, `0003-loop-structure-solid-stop-and-split-open.md`.\n\n**Practice question** (a fresh one on stopping):\nAn agent repeats the same failing search 30 times. Which fix stops it?\n- (a) A bigger context window\n- (b) A step limit\n- (c) Wait longer\n- (d) A longer prompt\n\nBring me your answer and your reason.",
+  "ttft_ms": 1135,
+  "type": "result",
+  "duration_ms": 11472,
+  "uuid": "bee5095e-8fde-46c8-a666-a5b01b3fd8cc",
+  "ttft_stream_ms": 640,
+  "time_to_request_ms": 14,
+  "first_content_frame_ms": 640,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {}
+}

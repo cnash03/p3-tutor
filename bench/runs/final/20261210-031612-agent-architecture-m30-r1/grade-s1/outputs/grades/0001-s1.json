@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: what makes it an agent is the loop. The model picks an action, the program runs it, and the result comes back. A longer prompt or bigger model only changes what one call can do. Next idea: who does each part of that loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'opening the booking system on its own', as if the model itself reaches out and runs the tool. That is tempting because the answer appears to come from the model. But a model only outputs text. Here that text is a request: check_calendar, laser cutter, tomorrow's date. The program around it runs the tool and sends the result back."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The agent keeps getting the same failure, so more steps add nothing, and all 40 steps already fit in its context. What it needs is a stopping condition, such as a step limit, that ends the loop and reports back. That is the 'way to stop' part of the loop."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You wrote 1 call, with the model running the 3 tools itself. That is the same belief as q2: the model runs tools. Rule: each model call ends with one tool request or the final answer, and the program runs the tools between calls. Here, 3 tool requests are 3 calls and the final answer is a 4th, so 3 + 1 = 4. Equivalently, one call for the question and one for each of the 3 results."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "'It sends it back to the model' is the right what. The why is missing. The program puts the result into the model's next input and calls the model again, so the model can use it to choose its next step or write the final answer. Without that, the model never sees what the tool found."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Right: the model gets a list of tools, each with a name and a short description, and picks the one that fits. Wrong: 'it remembers on its own which tool it picked in earlier sessions'. A model keeps nothing between sessions unless the program gives it that text again. Its choice comes from the descriptions in front of it."
+    }
+  ],
+  "summary": "You have the loop and its stopping condition (q1, q3), and you know tools are chosen from descriptions (q6). The pattern is M4: you let the model run the tools (q2, q4). It only writes a request, and the program runs the tool. Redo your q4 trace by hand, marking each step as 'model call' or 'program runs tool'. Practice: a model requests tool A, then tool B, then answers. How many model calls were there? (a) 2 (b) 3 (c) 4"
+}

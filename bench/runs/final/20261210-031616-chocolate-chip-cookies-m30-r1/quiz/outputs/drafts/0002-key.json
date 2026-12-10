@@ -1,0 +1,23 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "b",
+     "rationale": "Semi-sweet has more sugar than dark and less than milk, so it gives a balanced mix of sweetness and bitterness between the two. a is tempting if you take 'semi-sweet' to mean the most bitter (M3, semi-sweet placed at an end); it is wrong because that is dark chocolate. c is tempting if you read 'sweet' in the name as 'sweetest' (M3); it is wrong because milk chocolate is sweeter. d is tempting if you think chips only add color (M1, chip type does not matter); it is wrong because the sugar and cocoa levels change the taste.",
+     "distractors": {"a": "M3", "c": "M3", "d": "M1"}},
+    {"id": "q2", "answer": "c",
+     "rationale": "Dark chocolate has more cocoa and less sugar than semi-sweet, so the cookie tastes more bitter and intense. a is tempting if you read 'darker' as 'richer and sweeter' (M2, direction of cocoa and sugar reversed); it is wrong because dark chips hold less sugar. b is tempting if you think more cocoa tastes smoother (M2); it is wrong because cocoa is the bitter part. d is tempting if you treat chips as interchangeable (M1); it is wrong because the flavor clearly shifts.",
+     "distractors": {"a": "M2", "b": "M2", "d": "M1"}},
+    {"id": "q3", "answer": "a",
+     "rationale": "Milk chocolate has more sugar and dairy and less cocoa than semi-sweet, so the cookie tastes sweeter, milder and creamier. b is tempting if you think milk is the richer chocolate (M4, milk chips hold more cocoa); it is wrong because they hold the least. c is tempting if you think chips only differ in look (M1); it is wrong because the taste changes. d is tempting if you lump semi-sweet and milk together (M3, semi-sweet treated as the same as another type); it is wrong because milk is clearly sweeter and milder, not just a little.",
+     "distractors": {"b": "M4", "c": "M1", "d": "M3"}},
+    {"id": "q4", "answer": "c",
+     "rationale": "Sugar and dairy brown and burn at lower heat than cocoa does, and milk chips hold the most of both, so they burn first. a is tempting if you blame cocoa for burning (M5, burning put down to cocoa or bitterness); it is wrong because milk chips have the least cocoa. b is tempting if you link taste to cooking speed (M5); it is wrong because a mild taste does not make chocolate cook faster. d is tempting if you treat all chocolate as the same (M1); it is wrong because the sugar and dairy differ.",
+     "distractors": {"a": "M5", "b": "M5", "d": "M1"}},
+    {"id": "q5", "answer": "b",
+     "rationale": "Milk chips are the sweetest, creamiest and mildest, which suits a sweet, creamy cookie for people who dislike bitterness. a is tempting if you read 'dark' as 'rich and smooth' (M2); it is wrong because dark is the most bitter. c is tempting if you read 'semi-sweet' as 'sweetest' (M3); it is wrong because milk is sweeter. d is tempting if you think semi-sweet and dark are close enough (M3); it is wrong because both carry noticeable bitterness.",
+     "distractors": {"a": "M2", "c": "M3", "d": "M3"}},
+    {"id": "q6", "answer": "c",
+     "rationale": "Dark chips have the least sugar, so they are the most bitter against very sweet dough and have the least sugar to brown and burn. a is tempting if you think creaminess offsets sweetness (M6, creamy treated as balancing sweet); it is wrong because milk chips add more sweetness and burn first. b is tempting if you treat semi-sweet as the strongest because of its name (M3); it is wrong because it sits in the middle for both taste and burning. d is tempting if you think type is irrelevant (M1); it is wrong because sugar changes both taste and burning.",
+     "distractors": {"a": "M6", "b": "M3", "d": "M1"}}
+  ]
+}

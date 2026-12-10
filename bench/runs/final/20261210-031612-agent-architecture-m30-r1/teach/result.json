@@ -1,0 +1,126 @@
+{
+  "duration_api_ms": 616990,
+  "stop_reason": "end_turn",
+  "session_id": "b29056db-2d35-4889-b443-de7fd3ed6932",
+  "total_cost_usd": 1.863462435,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 67033,
+    "cache_read_input_tokens": 510723,
+    "output_tokens": 33824,
+    "output_tokens_details": {
+      "thinking_tokens": 878
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 67033,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 761,
+        "cache_read_input_tokens": 141638,
+        "cache_creation_input_tokens": 2096,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2096
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 44,
+      "outputTokens": 100392,
+      "cacheReadInputTokens": 1177261,
+      "cacheCreationInputTokens": 201523,
+      "webSearchRequests": 0,
+      "costUSD": 1.8251886,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 19663,
+      "cacheCreationEphemeral5mInputTokens": 68425,
+      "cacheCreationEphemeral1hInputTokens": 133098,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 39797,
+      "outputTokens": 5450,
+      "cacheReadInputTokens": 2826,
+      "cacheCreationInputTokens": 12327,
+      "webSearchRequests": 3,
+      "costUSD": 0.038273835,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1535,
+      "cacheCreationEphemeral5mInputTokens": 12327,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxgzm4mc-19482c01"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "lesson-designer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 30-minute lesson on O3 (context and memory in an agent) is written and saved as `lessons/0001-context-and-memory.html`. I didn't open it in a browser or run any checks on it. I read through the HTML and the section times add up to 30 minutes.\n\n**What it covers**\n- **Context window:** you add up the input tokens by hand for the laser-cutter question. It makes four model calls and sends 11,560 input tokens in total. The token sizes are assumed numbers, and the lesson says so.\n- **Between steps:** the transcript grows, so a big tool result is paid for again on every later call. A bigger window doesn't fix that.\n- **Between sessions:** only what you save survives, so the lesson walks through a saved training note for Sam, a student, that the program reloads next visit.\n- **Retrieval:** you pick a manual chunk by hand with a toy word-overlap score. The lesson also covers up-front versus just-in-time retrieval, and the cost of pasting a whole manual into every call.\n- **Long runs:** compaction, notes and sub-agents.\n- **Combined exercise:** you sort pieces of information into window, saved note or retrieved manual, with a checklist to reuse.\n\nEvery section has a worked example, a second example and a click-to-check question. The main source is Anthropic's [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents), plus the Claude [context-windows docs](https://platform.claude.com/docs/en/build-with-claude/context-windows).\n\n**Also written**\n- **Quiz:** `quizzes/0002.json` and its key `keys/0002.json`, five multiple-choice items, ready when you want it.\n- **Cheat sheet:** `cheatsheets/context-and-memory.html`.\n- **Workspace files:** `RESOURCES.md`, and a note in `NOTES.md`. The notes record that the quiz hasn't been taken yet.\n\nThe lesson has no community link, because I couldn't verify one this session. The `RESOURCES.md` community section is empty for the same reason. The designer also moved the summary and \"Go further\" before the combined exercise, so the exercise and checklist close the lesson.\n\nIf you'd like a shorter or longer version, or any part re-explained, just ask.",
+  "ttft_ms": 1143,
+  "type": "result",
+  "duration_ms": 159034,
+  "uuid": "56ebf3bd-a65f-487e-8bb8-6389b72052e2",
+  "ttft_stream_ms": 689,
+  "time_to_request_ms": 17,
+  "first_content_frame_ms": 690,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {}
+}

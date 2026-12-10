@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The difference between a workflow and an agent is who decides the next step: here the code does, in an order written in advance, so it is a workflow even though the model is called twice. a is tempting if you treat several model calls as the sign of an agent; it is wrong because a fixed script can call a model many times. c is tempting if you treat the model writing content as the model steering; it is wrong because the model's text never changes which step runs next. d is tempting if you think agents are just longer chains; it is wrong because step count does not decide it, ownership of the order does.",
+      "distractors": {"a": "M1", "c": "M3", "d": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "In an agent the model chooses the next action after each result, so the model owns the control flow; the program only carries out the choice and enforces limits. a is tempting if you think the program is in charge because it runs the tools and the loop; it is wrong because running a requested tool is not choosing it. b is tempting if you think the tool list is a script; it is wrong because the list only says what is available, not the order. c is tempting if you think the user's request dictates the steps; it is wrong because the user states a goal and the model picks the steps.",
+      "distractors": {"a": "M8", "b": "M7", "c": "M9"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "When the steps are known and the same every time, a fixed workflow is cheaper and more predictable, and the model is still used inside the step that needs language (reading the fields). b is tempting if you think agents are strictly more capable; it is wrong because that flexibility is not needed and costs extra model calls on every invoice. c is tempting if you treat tools or several model calls as the mark of an agent; it is wrong because a workflow can have both. d is tempting if you think only agents can use a model; it is wrong because a workflow can call a model at any step it defines.",
+      "distractors": {"b": "M2", "c": "M1", "d": "M5"}
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "An agent earns its extra cost when the needed steps cannot be listed ahead because each next step depends on what the last result showed. a is tempting if you think the cheaper design always wins; it is wrong because a fixed list of checks cannot follow this kind of branching investigation. b is tempting if you think agents are better in general; it is wrong because agents are not more accurate by default, they are more flexible and cost more. d is tempting if you think tool use needs an agent; it is wrong because workflows can call tools, so tools are not the reason.",
+      "distractors": {"a": "M6", "b": "M2", "d": "M11"}
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Control flow is still owned by code: the possible paths were written in advance and the model only picks a label among them, with no loop where it chooses further steps. This is a workflow pattern, often called routing. a is tempting if you treat any model choice as the model owning the flow; it is wrong because the choice is limited to branches code defined. b is tempting if you think more paths means an agent; it is wrong because branch count does not decide it. c is tempting if you think workflows cannot involve model judgement; it is wrong because a workflow can call a model at a step, including to classify.",
+      "distractors": {"a": "M3", "b": "M4", "c": "M5"}
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "Fixed steps in a known order, where a mistake is costly, suit a workflow because code cannot skip or reorder them; open-ended manual questions have no fixed list of steps, so a model choosing its steps suits them. a is tempting if you think one agent is simply more capable; it is wrong because the agent could skip or reorder a booking step and pays for choices that job never needs. c is tempting if you think the cheaper design always wins; it is wrong because manual questions do not have a fixed list of steps. d is tempting if you get the roles reversed; it is wrong because the open-ended part is the manual questions, and the bookings are the fixed one.",
+      "distractors": {"a": "M2", "c": "M6", "d": "M10"}
+    }
+  ]
+}

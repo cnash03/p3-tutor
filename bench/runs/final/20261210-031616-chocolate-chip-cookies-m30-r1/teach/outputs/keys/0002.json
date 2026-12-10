@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "Baking powder is baking soda plus a dry acid plus a starch, so moisture alone starts the reaction. Soda is only the base. Option b treats powder as a stronger soda.",
+      "distractors": {"b": "M11"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Soda is a base and makes gas when it meets a moist acid such as sour cream. Option a assumes soda makes gas from heat alone with no acid.",
+      "distractors": {"a": "M12"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Soda makes the dough more alkaline, which browns and spreads it, so swapping in some soda moves a pale tall cookie toward golden and flatter. Option b assumes powder browns the cookie.",
+      "distractors": {"b": "M11"}
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Double-acting powder has a fast acid that reacts when wet and a slow acid that waits for oven heat, so gas comes in two stages. Option a confuses it with strength.",
+      "distractors": {"a": "M11"}
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Powder carries its own acid so it works with no acidic ingredient and keeps colour pale. Soda needs an acid, and the oven does not supply one (option c).",
+      "distractors": {"b": "M12", "c": "M12"}
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: what makes it an agent is the loop structure (model picks an action, the program runs it, the result comes back), not a longer prompt or a bigger model. Those change what one call can do. Next: q2 asks who does each part of that loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the model only outputs a structured request, here the tool name check_calendar plus the laser cutter and date as arguments. The program around it runs the tool. That split is what makes the loop work."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose 'left to run longer, it will eventually fix the bug', treating the loop as if it always converges. It is tempting because each step feels like progress. But the same edit gets the same failing test, so step 41 gets the same input as step 40 and nothing changes. A loop needs a stopping condition, such as a step limit, that ends it and reports back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your 4 is right, and so is the 4th call writing the answer. The reasoning is off: you said the model 'runs' check_calendar, search_manuals and check_training_record itself. It only requests each one; the program runs them. Count calls this way: 3 tool requests = 3 calls, plus 1 final answer = 4."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, you gave both parts: the result goes back as the model's next input (your group-chat reply), and the model uses it to decide its next step. The 'why' is the key point: the model can only act on what is in front of it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You gave the name, which is part of it: check_calendar does hint at its purpose. Missing is the rest of the tool description: what it does and what parameters it takes. The model relies on the whole description, and a name alone can mislead, for example two similarly named tools."
+    }
+  ],
+  "summary": "You have the loop structure down (q1, q2, q5) and got the count of 4 in q4. Your main gap is the program-versus-model split and stopping: in q4 you had the model running tools (M4), and in q3 you assumed the loop would end by itself (M6). Next, redo q3 by hand, then try this: an agent repeats the same failing search 30 times. Which fix stops it? (a) a bigger context window, (b) a step limit, (c) wait longer, (d) a longer prompt."
+}

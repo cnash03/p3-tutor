@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "What separates a workflow from an agent is who owns the control flow: here the developer's code fixes the steps and the branch, and the model only does the work inside each step, so it is a workflow. a is tempting if you treat 'calls the model, even several times' as 'agent'; it is wrong because a workflow can call the model many times. c is tempting if you think a path that depends on model output is the model's choice; it is wrong because the if-statement in code, not the model, picks the path. d is tempting if you sort systems by difficulty; it is wrong because the line is who decides the next step, not how hard the task is.",
+      "distractors": {"a": "M7", "c": "M11", "d": "M16"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "In an agent the model owns the control flow: the program only loops and runs tools, so the model picks the next action from the tool result and its goal. a is tempting if you think listing order is execution order; it is wrong because the list only tells the model what exists. b is tempting if you think developers script every outcome; it is wrong because a hand-written rule per result would make this a workflow, and this loop has none. d is tempting if you think a person must approve each step; it is wrong because the loop runs the tool without asking.",
+      "distractors": {"a": "M17", "b": "M14", "d": "M15"}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "When the steps and their order are known in advance, a fixed workflow is the better choice: it makes a predictable number of model calls, so cost is low and behavior is the same every run. a is tempting if you think agents are always the more capable choice; it is wrong because flexibility the job never needs only adds cost and unpredictability. b is tempting if you think a model call only happens inside an agent; it is wrong because a workflow can call the model as one fixed step. c is tempting if you think using a tool makes something an agent; it is wrong because code can call tools in a fixed order.",
+      "distractors": {"a": "M8", "b": "M9", "c": "M10"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "An agent pays off when the steps cannot be listed in advance because each next step depends on what the last one found, as in investigating a crash. b is tempting if you think any task with a decision in it needs an agent; it is wrong because choosing one of three queues is one classification step that a workflow can route. c is tempting because it has several model steps; it is wrong because the order is fixed and the same each time. d is tempting if you think any task with tools or a send step needs an agent; it is wrong because it is identical fixed steps for every file.",
+      "distractors": {"b": "M11", "c": "M7", "d": "M10"}
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Keep the fixed parts as a workflow, which is cheap and predictable, and give the model control only where the path is open-ended, here the page search. a is tempting if you think agents are better everywhere; it is wrong because the other two stages never vary, so letting a model choose them spends budget for nothing. b is tempting if you think enough branches can cover any variety; it is wrong because searches that differ widely per question cannot be listed in advance. d is tempting if you think a workflow cannot hold model calls; it is wrong because plain code cannot do the flexible search.",
+      "distractors": {"a": "M8", "b": "M12", "d": "M9"}
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "It becomes an agent when control passes from your code to the model, which then picks the next step. a is tempting if you treat 'has tools' as 'is an agent'; it is wrong because the code still runs all four in a fixed order. c is tempting if you think a stronger model makes an agent; it is wrong because a bigger model in a fixed step changes quality, not who owns the control flow. d is tempting if you think any condition adds flexibility; it is wrong because the if-statement is still your code deciding.",
+      "distractors": {"a": "M10", "c": "M7", "d": "M11"}
+    }
+  ]
+}

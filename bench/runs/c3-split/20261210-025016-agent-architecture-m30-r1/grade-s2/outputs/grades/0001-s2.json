@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: an agent is the loop, where the model picks an action, the program runs it, and the result comes back. A longer prompt or bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the model only writes a request naming check_calendar with its arguments (the values passed in: laser cutter, tomorrow's date). The program then runs the tool."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose 'left to run longer, it will eventually fix the bug', believing more steps will get there. It is tempting because each step feels like progress. Rule: a loop needs a stopping condition (a limit that ends it), because the same input gives the same output. The agent has seen the same failing test 40 times. A step limit (b) ends the loop and reports back to a person. Ask yourself: what would change on step 41?"
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your 4 is right: 3 tool requests + 1 final answer. The reason is off: 'the model... runs check_calendar'. It is tempting because the model chooses the tool, but the model only requests it; the program runs it, and those runs are not model calls. Check yourself: which of the four steps are model calls, and which does the program do?"
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and you gave both halves: the result goes back in as the next input (the what), so the model can decide its next step (the why)."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You said the model goes by the name alone. A name like check_calendar does hint at the job, which makes this tempting, but the program gives the model a full description: what the tool does and its parameters. The model picks the tool whose description fits the request. search_manual and search_manuals look alike by name. What would the model compare to choose?"
+    }
+  ],
+  "summary": "3 of 6 fully right (q1, q2, q5), 2 partial (q4, q6), 1 wrong (q3). You have the loop and why results go back in. Pattern: q3 and q4 both treat the loop as running itself: no stop needed, and the model running tools. Next: for each step of a request, say who acts, the model or the program. Practice: the model requests search_manuals, then check_calendar, then writes its answer. How many model calls? (a) 2 (b) 3 (c) 4 (d) 1"
+}

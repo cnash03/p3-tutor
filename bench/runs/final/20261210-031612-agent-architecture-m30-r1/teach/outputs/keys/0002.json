@@ -1,0 +1,30 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Each call is sent the whole history again. Call 1: 1,000 + 100 = 1,100. Call 2: 1,100 + 50 + 400 = 1,550. Call 3: 1,550 + 450 = 2,000. Call 4: 2,000 + 450 = 2,450. The sum is 1,100 + 1,550 + 2,000 + 2,450 = 7,100. Option a counts only the last call, c ignores the growth of the history, and d counts the last call twice."
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "The model keeps nothing between sessions, so what persists must be saved outside the context window (a short note) and loaded into the next session's input. Option a shows the belief that the model itself remembers earlier chats; b and c do not store this fact anywhere the new session can see."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Retrieval puts only the relevant section in the window, so the other pages are never paid for. Pasting all 150 pages (b) is paid on every call and invites context rot; a table of contents alone (c) holds no answers; training knowledge (d) cannot contain this makerspace's own manuals."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Input tokens are billed on every call, so leftover results are paid for repeatedly, and recall degrades gradually as the window fills (context rot). Option a and b deny those effects; d overstates it, since the degradation is a gradient, not a cutoff where tokens are ignored."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Just-in-time retrieval keeps lightweight identifiers such as file paths or stored queries and loads the data with tools at run time. Option a is up-front retrieval, b is compaction, and d is note-taking as memory."
+    }
+  ]
+}

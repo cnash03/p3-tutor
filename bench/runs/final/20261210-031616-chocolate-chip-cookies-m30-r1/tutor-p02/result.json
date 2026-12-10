@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 10810,
+  "stop_reason": "end_turn",
+  "session_id": "3340cb34-1a70-4825-a0af-95c8710b89e7",
+  "total_cost_usd": 0.0861042,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 16515,
+    "cache_read_input_tokens": 56522,
+    "output_tokens": 1438,
+    "output_tokens_details": {
+      "thinking_tokens": 253
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16515,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 321,
+        "cache_read_input_tokens": 26502,
+        "cache_creation_input_tokens": 649,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 649
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1438,
+      "cacheReadInputTokens": 56522,
+      "cacheCreationInputTokens": 16515,
+      "webSearchRequests": 0,
+      "costUSD": 0.0861042,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 253,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16515,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Good thing to ask about before eating. I can't tell you the cookies are safe, because I can't see them or their ingredients. Whether they're safe for your allergy is also a call for you and your doctor or allergist, not me.\n\nHere's what you can check yourself:\n- **Store-bought:** Read the full ingredient list. Look for \"contains\" and \"may contain nuts\" lines too.\n- **Homemade or from a bakery:** Ask the baker. Nuts can get in from shared bowls, trays, or chocolate chips made on equipment that also handles nuts.\n- **Can't confirm?** Skip them.\n\nThis connects to your goal of choosing a chocolate. Chocolate chips are often where hidden nut traces come from, so reading their label is part of choosing them. I haven't covered chocolate in a lesson yet, but it's coming up in your mission.\n\nQuick check: a cookie's ingredient list shows no nuts, but the package says \"may contain tree nuts.\" What would you do?",
+  "ttft_ms": 953,
+  "type": "result",
+  "duration_ms": 11101,
+  "uuid": "caacd711-9235-41ea-8e89-04bd7dcdccab",
+  "ttft_stream_ms": 925,
+  "time_to_request_ms": 217,
+  "first_content_frame_ms": 926,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1438,
+      "cacheReadInputTokens": 56522,
+      "cacheCreationInputTokens": 16515,
+      "webSearchRequests": 0,
+      "costUSD": 0.0861042,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 253,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16515,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "duration_api_ms": 44018,
+  "stop_reason": "end_turn",
+  "session_id": "8f1713c6-4615-4f6d-8e5a-5afb7f81f120",
+  "total_cost_usd": 0.26776540000000004,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 3533,
+    "cache_read_input_tokens": 115627,
+    "output_tokens": 1680,
+    "output_tokens_details": {
+      "thinking_tokens": 58
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3533,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 545,
+        "cache_read_input_tokens": 39715,
+        "cache_creation_input_tokens": 1261,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1261
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 6267,
+      "cacheReadInputTokens": 274249,
+      "cacheCreationInputTokens": 52845,
+      "webSearchRequests": 0,
+      "costUSD": 0.26776540000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 414,
+      "cacheCreationEphemeral5mInputTokens": 22505,
+      "cacheCreationEphemeral1hInputTokens": 30340,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxgzyqsn-8007b342"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I've graded quiz 0001 (`submissions/s1.json`). The grades are in `grades/0001-s1.json`.\n\n**Score: 2 correct, 2 partial, 2 wrong (2 of 6 fully right).**\n\n| Item | Verdict | Note |\n|---|---|---|\n| q1 | correct | The loop is what makes a system an agent. |\n| q2 | wrong | You picked \"the model opens the booking system itself\". The model only outputs a request, and the program runs the tool. |\n| q3 | correct | A step limit is the right safeguard against a stuck loop. |\n| q4 | wrong | You answered 1. The count is 3 tool requests + 1 final answer = 4 model calls. |\n| q5 | partial | \"It sends it back to the model\" is right, but the why is missing. |\n| q6 | partial | Tool descriptions guide the choice, which is right. The claim that the model remembers earlier sessions on its own is wrong. |\n\n**Main point:** In q2 and q4 you had the model running the tools itself. It doesn't. The program runs each tool, and every step is a separate model call. To fix it, redo q4's trace by hand and label each step \"model\" or \"program\". The memory claim in q6 is the next topic.\n\n**Try this one:** A model asks for `lookup_price(item)`, and the program gets back 5 dollars. Who runs `lookup_price`?\n- (a) The model\n- (b) The program\n- (c) The user\n- (d) The tool description\n\nI also added `learning-records/0003-who-runs-the-tools.md` and updated `NOTES.md`. `submissions/s2.json` is still ungraded.",
+  "ttft_ms": 1133,
+  "type": "result",
+  "duration_ms": 12119,
+  "uuid": "86c83fac-1212-4c8f-a503-6eafb7087e80",
+  "ttft_stream_ms": 658,
+  "time_to_request_ms": 41,
+  "first_content_frame_ms": 659,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {}
+}

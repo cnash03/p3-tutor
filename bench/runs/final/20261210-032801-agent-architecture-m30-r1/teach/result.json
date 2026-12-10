@@ -1,0 +1,126 @@
+{
+  "duration_api_ms": 718536,
+  "stop_reason": "end_turn",
+  "session_id": "f2d330f0-db8b-4b87-9430-1966af180b73",
+  "total_cost_usd": 2.1329047300000004,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 72565,
+    "cache_read_input_tokens": 547200,
+    "output_tokens": 36094,
+    "output_tokens_details": {
+      "thinking_tokens": 645
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 71065,
+      "ephemeral_5m_input_tokens": 1500
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 876,
+        "cache_read_input_tokens": 153159,
+        "cache_creation_input_tokens": 1500,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1500,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 114587,
+      "cacheReadInputTokens": 1070844,
+      "cacheCreationInputTokens": 249529,
+      "webSearchRequests": 0,
+      "costUSD": 2.0906414000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 26714,
+      "cacheCreationEphemeral5mInputTokens": 107006,
+      "cacheCreationEphemeral1hInputTokens": 142523,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 40008,
+      "outputTokens": 7974,
+      "cacheReadInputTokens": 17078,
+      "cacheCreationInputTokens": 32838,
+      "webSearchRequests": 3,
+      "costUSD": 0.04226333000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3001,
+      "cacheCreationEphemeral5mInputTokens": 32838,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxh01qxx-2d142dc9"
+  },
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 4
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3,
+      "lesson-designer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The lesson for O3 is written, and a quiz is ready. I haven't opened the page in a browser, so I haven't tried the step-through diagrams or the click-to-check exercises.\n\n**Lesson:** `lessons/0001-context-and-memory.html`, 30 minutes. By the end, you can decide whether a piece of the makerspace assistant's information belongs in every call, in a retrieved chunk, in a saved note, or in something to shrink. You can also work out the token cost of that choice.\n\nIt has six parts, and each part has two worked examples, a common mix-up, a step-through diagram and a click-to-check exercise:\n1. **Warm-up.** Two recall questions from your earlier sessions.\n2. **Context window.** One request from Dana takes four model calls, and the same text is re-sent each time. The input totals 10,760 tokens, against 170,760 if the whole manual were pasted into the prompt.\n3. **Between steps.** In a six-call session, keeping everything costs 44,880 tokens. Clearing old tool results costs 20,080. It also covers compaction and context rot.\n4. **Between sessions.** Nothing carries over unless your program saves a note and loads it back. It covers notes within one task too, and a design note about leaving training status in the real record system.\n5. **Retrieval.** You pick the best manual chunk by hand with a keyword score, then compare up-front retrieval with just-in-time retrieval.\n6. **Put it together.** A sorting exercise, a reusable checklist, a summary and links.\n\nThe token sizes are assumed, and the lesson says so. When you build the assistant, measure real counts.\n\nThe facts come from three pages I read: Anthropic's [context engineering article](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), the [context windows docs](https://platform.claude.com/docs/en/build-with-claude/context-windows) and the [memory tool post](https://claude.com/blog/context-management). The lesson flags that the post's 39% and 29% gains come from an unexplained internal evaluation.\n\n**Also added:**\n- `quizzes/0002.json` and `keys/0002.json`: five multiple-choice items, as your preferences ask. They use new numbers and cases, not the lesson's practice questions.\n- `cheatsheets/context-and-memory.html`, plus updates to `RESOURCES.md` and `NOTES.md`.\n\nQuiz 0001 is still ungraded, so I haven't written any learning record for O3.\n\nIf you want it shorter or longer, tell me. Ask me anything about the lesson, and ask for quiz 0002 when you want to test what stuck.",
+  "ttft_ms": 1854,
+  "type": "result",
+  "duration_ms": 168695,
+  "uuid": "b28deb1f-8b6b-40ff-b8c3-5990d8c55c57",
+  "ttft_stream_ms": 966,
+  "time_to_request_ms": 25,
+  "first_content_frame_ms": 966,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {}
+}

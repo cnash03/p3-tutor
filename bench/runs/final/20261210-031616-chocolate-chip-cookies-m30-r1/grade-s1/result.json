@@ -1,0 +1,109 @@
+{
+  "duration_api_ms": 42007,
+  "stop_reason": "end_turn",
+  "session_id": "12d46ec3-64f3-49b4-8fec-b4fee8d70333",
+  "total_cost_usd": 0.24089519999999998,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 3955,
+    "cache_read_input_tokens": 108048,
+    "output_tokens": 2286,
+    "output_tokens_details": {
+      "thinking_tokens": 377
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3955,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 489,
+        "cache_read_input_tokens": 36953,
+        "cache_creation_input_tokens": 2038,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2038
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 6153,
+      "cacheReadInputTokens": 251497,
+      "cacheCreationInputTokens": 44654,
+      "webSearchRequests": 0,
+      "costUSD": 0.24089519999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 500,
+      "cacheCreationEphemeral5mInputTokens": 16299,
+      "cacheCreationEphemeral1hInputTokens": 28355,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxgzjku5-fb3d483e"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded quiz 0001: 1 item correct, 1 partial and 1 wrong. The grades are in `grades/0001-s1.json`.\n\n| Item | Verdict | Why |\n|---|---|---|\n| q1 | Correct | The sugar crystals cutting air pockets into the fat is right. |\n| q2 | Wrong | You answered about 80°F. Butter that warm starts to melt and can't hold air. It should be about 65°F, soft but still solid. |\n| q3 | Partial | \"Longer creaming gives a cakier cookie\" is right. The \"less creaming gives a denser, chewier cookie\" half is missing. So is the reason: baking soda, baking powder and steam only inflate bubbles that creaming already made. |\n\nNone of the mistakes matched a misconception id the workspace already uses, so all three are marked `null`.\n\nYou understand what creaming does. The gap is why butter has to stay solid while you cream it, and why the amount of air sets how much the cookie rises. I added a learning record (`learning-records/0002-butter-temperature-and-creaming-time.md`) and updated `NOTES.md`. I also trimmed the grader's summary by hand to fit the word cap.\n\n**Try this one:** butter at 78°F gives glossy dough and a flat cookie. Why?\n- (a) Warm butter holds more air\n- (b) It is too melted to hold air pockets\n- (c) Sugar dissolves into steam\n- (d) Baking soda reacts early",
+  "ttft_ms": 1067,
+  "type": "result",
+  "duration_ms": 14938,
+  "uuid": "4049cdbd-cce7-48f6-b67d-9da29e339591",
+  "ttft_stream_ms": 586,
+  "time_to_request_ms": 31,
+  "first_content_frame_ms": 587,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {}
+}

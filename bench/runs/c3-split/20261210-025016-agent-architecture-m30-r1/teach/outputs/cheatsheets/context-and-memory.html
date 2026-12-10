@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory in an agent</title>
+<style>
+  :root { --bg:#fffdf8; --text:#1f1d1a; --muted:#6b665e; --rule:#e4dfd4; --accent:#9a4517; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --muted:#a49e93; --rule:#36332e; --accent:#eaa77a; } }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Charter,Georgia,serif; line-height:1.5; font-size:17px; }
+  main { max-width:44rem; margin:0 auto; padding:2rem 1.25rem; }
+  h1 { font-size:1.6rem; } h2 { font-size:1.1rem; margin-top:1.6rem; }
+  table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.4rem 0.5rem; border-bottom:1px solid var(--rule); }
+  th { font-family:system-ui,sans-serif; font-size:0.75rem; text-transform:uppercase; color:var(--muted); }
+  a { color:var(--accent); } .muted { color:var(--muted); font-size:0.85rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Context and memory in an agent</h1>
+<p class="muted">Cheat sheet for <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>, objective O3.</p>
+
+<h2>Where information lives</h2>
+<table>
+<tr><th>Kind</th><th>Where</th><th>Makerspace example</th></tr>
+<tr><td>Needed on almost every call</td><td>Context (system prompt, message list)</td><td>Booking rules; the student's question</td></tr>
+<tr><td>Must outlast the session, small</td><td>Saved note, read back in</td><td>"Jordan: trained on laser cutter, 2026-12-07"</td></tr>
+<tr><td>Long, only parts matter</td><td>Index, retrieve top few chunks</td><td>80-page laser manual via search_manuals</td></tr>
+<tr><td>Changes by the minute</td><td>Fetch with a tool, do not store</td><td>check_calendar</td></tr>
+<tr><td>Finished and bulky</td><td>Clear from the message list</td><td>Old calendar results</td></tr>
+</table>
+
+<h2>Token arithmetic</h2>
+<p>Input of call n = everything sent so far (system prompt + tools + all earlier messages, requests and results). Total input = sum over calls, because each call re-reads the whole list. Check: the worked example gives 1,030 + 1,220 + 2,760 = 5,010.</p>
+
+<h2>Terms</h2>
+<ul>
+<li><b>Token</b>: the small chunk of text a model reads or writes.</li>
+<li><b>Context window</b>: everything the model reads for one call, including its own output.</li>
+<li><b>Context rot</b>: recall gets worse as the context fills.</li>
+<li><b>Tool result clearing / compaction</b>: drop old tool outputs / summarize and restart with the summary.</li>
+<li><b>Chunk, index, retrieval</b>: a piece of a long document; what search runs over; fetching the top few chunks.</li>
+<li><b>Contextual retrieval</b>: put the machine name and section title in front of each chunk before indexing.</li>
+</ul>
+<p class="muted">Sources: <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic: Effective context engineering</a>; <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude docs: Context windows</a>; <a href="https://anthropic.com/news/contextual-retrieval">Anthropic: Contextual Retrieval</a>.</p>
+</main>
+</body>
+</html>

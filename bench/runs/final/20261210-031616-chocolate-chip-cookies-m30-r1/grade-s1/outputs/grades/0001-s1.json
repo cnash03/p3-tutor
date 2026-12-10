@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: sharp sugar crystals cut air pockets into the solid butter as it's beaten. Baking soda and steam can't make new bubbles; they only inflate pockets creaming already made. That link is why creaming time changes the cookie (q3)."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You answered 80°F because 'really soft' seemed best. Soft is right, but too far: butter that warm starts to melt and turn greasy. Rule: creaming needs butter that is soft yet still solid, because only solid fat holds the pockets the sugar cuts. Target about 65°F, anywhere in the 60s (60 to 70 is accepted). At 80°F the fat can't hold air, so the cookie loses lift and spreads."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right: 'creaming longer puts more air in, so the cookies rise more and get cakey.' Two parts are missing. You skipped the other half: creaming less traps fewer bubbles, so the cookie is denser and chewier. You also gave no why: leavening gas and steam only inflate bubbles already there, so air count sets the rise."
+    }
+  ],
+  "summary": "You have down what creaming does: sugar cuts air into butter (q1), and more air means a cakier cookie (q3). Gaps: butter at 80°F is too warm, since it must stay solid to hold air (q2); and say both directions of creaming time plus why (q3). Next, reread why butter must stay solid. Practice: butter at 78°F gives glossy dough and a flat cookie. Why? (a) Warm butter holds more air; (b) it is too melted to hold air pockets; (c) sugar dissolves into steam; (d) baking soda reacts early."
+}

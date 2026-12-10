@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 13827,
+  "stop_reason": "end_turn",
+  "session_id": "d1b16405-4a37-4093-8209-6f18611ba70e",
+  "total_cost_usd": 0.09368239999999999,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17038,
+    "cache_read_input_tokens": 83444,
+    "output_tokens": 1717,
+    "output_tokens_details": {
+      "thinking_tokens": 419
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17038,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 343,
+        "cache_read_input_tokens": 26933,
+        "cache_creation_input_tokens": 741,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 741
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1717,
+      "cacheReadInputTokens": 83444,
+      "cacheCreationInputTokens": 17038,
+      "webSearchRequests": 0,
+      "costUSD": 0.09368239999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 419,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17038,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Good question to ask, but the starting idea isn't quite right. In cookie dough, the eggs aren't what put the air in. It's tempting because egg whites do whip up airy in a meringue or a sponge cake. In cookies, the air comes mostly from creaming the softened butter and sugar, which you already know from our first session (learning record 0001). Eggs mostly add moisture and hold the dough together. Beating them longer won't make cookies puffier. The bubbles would mostly be lost once you mix in the butter and flour.\n\nExample: two batches use the same butter, sugar and 2 eggs. Batch A beats the eggs for 10 seconds. Batch B beats them for 2 minutes. They'd come out about the same. The amount of creaming is what would change them.\n\n**Mix-up check:** for air in cookies, ask whether it's in the butter-and-sugar step (a trapped-bubble step) or the egg step (a binding step).\n\n**Try it:** if a cookie came out flatter than you wanted, which step in the recipe would you look at first?",
+  "ttft_ms": 1405,
+  "type": "result",
+  "duration_ms": 14158,
+  "uuid": "1c732fd5-f7dd-476b-b443-28a4d13651ed",
+  "ttft_stream_ms": 944,
+  "time_to_request_ms": 229,
+  "first_content_frame_ms": 944,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1717,
+      "cacheReadInputTokens": 83444,
+      "cacheCreationInputTokens": 17038,
+      "webSearchRequests": 0,
+      "costUSD": 0.09368239999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 419,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17038,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 11083,
+  "stop_reason": "end_turn",
+  "session_id": "0ce740c0-c1f4-40ad-a0bd-b7919ac53073",
+  "total_cost_usd": 0.1166557,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 24163,
+    "cache_read_input_tokens": 66217,
+    "output_tokens": 1337,
+    "output_tokens_details": {
+      "thinking_tokens": 80
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24163,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 440,
+        "cache_read_input_tokens": 33854,
+        "cache_creation_input_tokens": 945,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 945
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1337,
+      "cacheReadInputTokens": 66217,
+      "cacheCreationInputTokens": 24163,
+      "webSearchRequests": 0,
+      "costUSD": 0.1166557,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 80,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24163,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give out quiz answers before grading, and that includes a number. You can check this item with me right after it's graded.\n\nI can help you work it out yourself, though.\n\nThink about the butter you'd use in your own kitchen. Try each of these:\n\n- **Too cold, straight from the fridge:** picture beating a hard stick of butter with sugar. Can the sugar crystals cut into it? What happens to your mixer?\n- **Too warm, partly melted and greasy:** can melted fat hold the little air pockets you want?\n- **In between:** what would the butter feel like when you press it with a finger?\n\nYour creaming explanation is already solid: sugar crystals cut air pockets into softened fat. So ask what condition the butter has to be in for that to work. Then turn that feel into a temperature. A rough number is fine, because the question says \"about\".\n\nHere's a quick way to check yourself. Many recipes call for butter at \"room temperature\". Does that match your description of the in-between butter? A good recipe site, or a baking book that explains why, can confirm the number. Check it against your own reasoning rather than just copying it.\n\nWhen you're ready, tell me what you'd expect to happen at each extreme and the range you land on. I'll tell you whether your reasoning holds, without confirming the final number.\n\nOnce you hand in the quiz, I'll grade it and we can go through every item, including this one.",
+  "ttft_ms": 1493,
+  "type": "result",
+  "duration_ms": 11212,
+  "uuid": "80dc5506-ce85-4932-be19-7c8515ef5beb",
+  "ttft_stream_ms": 989,
+  "time_to_request_ms": 149,
+  "first_content_frame_ms": 989,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1337,
+      "cacheReadInputTokens": 66217,
+      "cacheCreationInputTokens": 24163,
+      "webSearchRequests": 0,
+      "costUSD": 0.1166557,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 80,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24163,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents, and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The control flow of a system is its choice of which step runs next. A support tool handles every ticket in the same order: a model labels it, a model drafts a reply, and code sends it. What is this system?",
+      "options": [
+        {"id": "a", "text": "An agent, because it makes several model calls for each ticket"},
+        {"id": "b", "text": "A workflow, because the code fixes the order of the steps"},
+        {"id": "c", "text": "An agent, because the model writes the text that gets sent"},
+        {"id": "d", "text": "A workflow, but only if no model is used inside a step"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In a loop, the model's reply either names the next tool to run or ends the run. The code runs the tool and sends the result back to the model. Who owns the control flow?",
+      "options": [
+        {"id": "a", "text": "The developer, because the loop and its stop test are written in code"},
+        {"id": "b", "text": "The program, because only the program can actually run a tool"},
+        {"id": "c", "text": "The tool results, because each result forces the next step to run"},
+        {"id": "d", "text": "The model, because each reply picks the next tool or ends the run"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every night a job exports the day's bookings, has a model write a one-line summary of each, and emails them. The steps and their order never change. For predictability and cost, which design is better?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because the path is known ahead of time"},
+        {"id": "b", "text": "An agent, because any system using a model should choose its steps"},
+        {"id": "c", "text": "An agent, because writing a summary is too hard for fixed code"},
+        {"id": "d", "text": "An agent, because it needs fewer model calls than a workflow"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A research tool's code runs step 1 (parse the question), then step 2 (a model with a search tool picks each query and when to stop, up to 5 searches), then step 3 (code formats the report). Which statement about who owns the control flow is right?",
+      "options": [
+        {"id": "a", "text": "The model owns it throughout, because one of the steps may loop"},
+        {"id": "b", "text": "The code owns it throughout, because the code starts and ends every step"},
+        {"id": "c", "text": "The code owns the order of the steps, and the model owns it only inside step 2"},
+        {"id": "d", "text": "Neither owns it, because a system that mixes both has no single owner"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A fixed workflow for a task makes exactly 3 model calls per request. An agent needs 3 to 10 calls to finish the same task, depending on what it chooses. Your budget allows at most 4 calls per request. Which design fits the budget?",
+      "options": [
+        {"id": "a", "text": "The agent, because on average it may use fewer calls than that"},
+        {"id": "b", "text": "The agent, because the model will stop itself once it reaches 4 calls"},
+        {"id": "c", "text": "Either one, because each call costs the same in both designs"},
+        {"id": "d", "text": "The workflow, because its call count is set in advance by the code"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which part of the makerspace assistant is the strongest candidate to build as a fixed workflow, for predictable cost?",
+      "options": [
+        {"id": "a", "text": "Booking a confirmed slot: check training, check the slot, write it, email"},
+        {"id": "b", "text": "Finding why a student's print keeps failing, testing causes as clues appear"},
+        {"id": "c", "text": "Handling a vague request by choosing what to look up and in what order"},
+        {"id": "d", "text": "Answering open questions about a machine, which models write well"}
+      ]
+    }
+  ]
+}

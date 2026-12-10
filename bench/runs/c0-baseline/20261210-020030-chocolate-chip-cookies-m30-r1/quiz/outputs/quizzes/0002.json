@@ -1,0 +1,43 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Semi-sweet, dark and milk chocolate in a cookie",
+  "items": [
+    {"id": "q1", "type": "mcq", "objective": "O3",
+     "stem": "You bake three batches from the same dough and change only the chips: semi-sweet, 70% dark, and milk. Which batch tastes the sweetest?",
+     "options": [
+       {"id": "a", "text": "The 70% dark batch, since it has the most cocoa"},
+       {"id": "b", "text": "The milk chocolate batch, since it has the most sugar"},
+       {"id": "c", "text": "The semi-sweet batch, since it is named sweet"},
+       {"id": "d", "text": "All three, since the dough supplies the sweetness"}
+     ]},
+    {"id": "q2", "type": "mcq", "objective": "O3",
+     "stem": "Your cookies made with semi-sweet chips taste too sweet. You want a more bitter, deeper chocolate flavor and change nothing but the chips. Which swap fits?",
+     "options": [
+       {"id": "a", "text": "Switch to dark chips with a higher cacao percentage"},
+       {"id": "b", "text": "Switch to milk chocolate chips, which are richer"},
+       {"id": "c", "text": "Switch to semi-sweet chips from another brand"},
+       {"id": "d", "text": "Keep the semi-sweet chips and add more chips"}
+     ]},
+    {"id": "q3", "type": "short", "objective": "O3",
+     "stem": "In a classic chocolate chip cookie, what does semi-sweet chocolate do for the cookie's sweetness compared with milk and dark chocolate?"},
+    {"id": "q4", "type": "mcq", "objective": "O3",
+     "stem": "Milk chocolate chips give a creamier, smoother bite than semi-sweet chips. What ingredient difference mainly causes this?",
+     "options": [
+       {"id": "a", "text": "Milk chocolate has less sugar than semi-sweet"},
+       {"id": "b", "text": "Milk chocolate has more cocoa solids than semi-sweet"},
+       {"id": "c", "text": "Milk chocolate has added baking soda for softness"},
+       {"id": "d", "text": "Milk chocolate has added milk solids and milk fat"}
+     ]},
+    {"id": "q5", "type": "mcq", "objective": "O3",
+     "stem": "A bag of dark chocolate chips is labeled 70% cacao. Compared with semi-sweet chips, what does that number tell you about the cookie?",
+     "options": [
+       {"id": "a", "text": "Seventy percent of the chip is sugar, so it is sweeter"},
+       {"id": "b", "text": "Seventy percent of the chip is cocoa, so there is less sugar"},
+       {"id": "c", "text": "Seventy percent of the chips melt, so the cookie spreads"},
+       {"id": "d", "text": "Seventy percent of the chip is milk, so it tastes creamy"}
+     ]},
+    {"id": "q6", "type": "short", "objective": "O3",
+     "stem": "A friend likes a cookie that is sweet and soft-tasting, not bitter. Which of semi-sweet, dark or milk chips would you suggest, and why?"}
+  ]
+}

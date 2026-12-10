@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Baking soda and baking powder in a cookie",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Which ingredient does baking powder contain that plain baking soda does not?",
+      "options": [
+        {"id": "a", "text": "A dry acid that reacts with moisture"},
+        {"id": "b", "text": "A stronger form of sodium bicarbonate"},
+        {"id": "c", "text": "Yeast that feeds on the sugar"},
+        {"id": "d", "text": "Extra salt that makes the dough brown"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A cookie dough contains sour cream and baking soda and no baking powder. What reacts to make the gas that lifts the cookie?",
+      "options": [
+        {"id": "a", "text": "The soda alone, once the oven heats it"},
+        {"id": "b", "text": "The soda with the acid in the sour cream"},
+        {"id": "c", "text": "The sour cream with the butter and sugar"},
+        {"id": "d", "text": "The soda with the starch in the flour"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A batch of cookies came out pale, thick and tall, and the recipe used only baking powder. Which change would push the next batch toward golden and flatter?",
+      "options": [
+        {"id": "a", "text": "Use some baking soda in place of part of the powder"},
+        {"id": "b", "text": "Use more baking powder to make it brown"},
+        {"id": "c", "text": "Cream the butter and sugar for much less time"},
+        {"id": "d", "text": "Leave out all leaveners and chill the dough"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "What does it mean that a baking powder is double-acting?",
+      "options": [
+        {"id": "a", "text": "It makes twice as much gas as soda does"},
+        {"id": "b", "text": "It both browns the cookie and lifts it"},
+        {"id": "c", "text": "It releases gas first when wet, then when heated"},
+        {"id": "d", "text": "It works in both acidic and alkaline doughs"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A recipe has no acidic ingredient. You want a cookie that rises a little and stays pale. Which leavener do you pick?",
+      "options": [
+        {"id": "a", "text": "Baking powder, since it brings its own acid"},
+        {"id": "b", "text": "Baking soda, since it browns more strongly"},
+        {"id": "c", "text": "Baking soda, since the oven supplies acid"},
+        {"id": "d", "text": "Neither, since every cookie spreads anyway"}
+      ]
+    }
+  ]
+}

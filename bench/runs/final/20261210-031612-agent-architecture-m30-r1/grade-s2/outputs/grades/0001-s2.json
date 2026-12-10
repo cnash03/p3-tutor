@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes a system an agent is its structure: a loop where the model picks an action, the program runs it, and the result comes back. A longer prompt or bigger model only changes what one call can do. This loop is what q3 asks you to stop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only outputs a structured request: the tool name plus arguments (laser cutter, tomorrow's date). The program around it runs check_calendar. The model never touches the booking system, which is why q4 counts calls differently."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose c, 'left to run longer, it will eventually fix the bug', treating the loop as if it ends itself. That is tempting because each step looks like progress. Rule: every loop needs a stopping condition, since the model sees the same failure and has no new information. After 40 identical steps, step 41 will repeat too. A step limit (b) ends the loop and reports back."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your 4 is right: 3 tool requests + 1 final answer = 4 calls. The reason is off: you wrote that the model 'runs' check_calendar, search_manuals and check_training_record. The model only requests each one; the program runs it. Each call ends in one request or the answer, so you count calls, not tool runs."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, you gave both halves. What: the result goes back in as the model's next input. Why: so it can decide its next step. Your group-chat picture fits: the model sees only what is in front of it, so the result must be put there."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You gave one part: the name does help (check_calendar suggests the calendar). Missing: the model is given each tool's whole description, meaning its name, what it does and its parameters. A name alone can mislead, such as a vague 'lookup'. Write clear descriptions for your tools; they are all the model sees."
+    }
+  ],
+  "summary": "You have the loop and the program/model split down (q1, q2, q5), and your count in q4 is right. Two things to tighten: the model requests tools and the program runs them (q4), and every loop needs a stopping condition (q3). Next, reread the lesson's stopping-condition part and sketch where a step limit goes in your assistant's loop. Practice: an agent has made the same failed booking request 25 times. What best stops it? (a) a bigger context window, (b) a cap of 10 steps that then reports to a person, (c) wait for more steps, (d) a stricter 'do not fail' prompt."
+}

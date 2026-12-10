@@ -1,0 +1,245 @@
+<!-- CONTENT DRAFT for lesson 0001, objective O3, 30 minutes, learner: Riley (makerspace assistant). Plain HTML, one <section> per piece. DESIGN notes in comments say which figure/interaction each needs. Every MCQ: options in data form (text | correct? | why). -->
+
+<header>
+<p>Lesson 1 · 30 minutes · Objective O3: context and memory in an agent</p>
+<h1>What the assistant sees, what it keeps, and how it finds the right page</h1>
+<p>By the end of this lesson you can decide, for any piece of information in the makerspace assistant, whether it belongs in the context for this call, in a saved note for the next visit, or in a manual that is searched only when needed, and you can work out what that choice costs in tokens.</p>
+<p>Why this matters for you: your design review will ask three things: what the assistant keeps in context, what it saves between sessions, and how it finds the right page in a long manual. This lesson gives you a method and the numbers to answer all three, and the numbers are what you need to defend the small model budget.</p>
+</header>
+
+<!-- DESIGN: table of contents with the 6 parts and minutes. Palette: accent = key terms, warn = common mix-ups. -->
+
+<section id="warm-up">
+<h2>Warm-up (2 min)</h2>
+<p>Two questions from earlier sessions. Answer from memory first, then reveal.</p>
+<!-- DESIGN: two recall boxes, answers in <details>. -->
+<p><strong>Recall 1.</strong> Your notes say a language model knows only what it learned in training plus what is in the text it is given. So when the assistant answers "Is the laser cutter free Friday?", where does the Friday booking information come from?</p>
+<p><em>Answer:</em> From the text it is given. The model was never trained on your calendar, so the program has to put the calendar result into the text the model reads. Today's whole lesson is about that text.</p>
+<p><strong>Recall 2.</strong> In the agent loop, a tool has just run and produced a result. What happens to the result next?</p>
+<p><em>Answer:</em> The program (not the model) adds it to the conversation and calls the model again. That "adds it" is what we now look at closely: where it is added, how much room there is, and what it costs.</p>
+</section>
+
+<section id="s1">
+<h2>1. The context window: everything the model reads on one call (5 min)</h2>
+<!-- DESIGN: Figure 1, step-through diagram. A horizontal stacked bar "what is sent on each model call" with blocks: system prompt (500), tool definitions (600), user message (30), then for steps 2-4 the blocks appended: request (40), calendar result (300), request (40), manual result (2,500), request (40), training result (100). Step buttons Call 1 / Call 2 / Call 3 / Call 4; the bar grows; the running total printed under it (1,130 / 1,470 / 4,010 / 4,150). -->
+<h3>Worked example: one request, four model calls</h3>
+<p>A student, Dana, asks the makerspace assistant: "Is the laser cutter free Friday at 3 pm, and do I need training?" The assistant has three tools: <code>check_calendar</code>, <code>search_manuals</code>, <code>check_training_record</code>. Every number below is made up to be easy to follow (a real system would count them with a tokenizer), but the pattern is real.</p>
+<p>First, a term. A <dfn>token</dfn> is the unit a model reads and writes: a chunk of text, often a short word or part of a word. Models count their input and output in tokens, and so do their price lists and their size limits. The <dfn>context window</dfn> is all the text the model can look at when it writes a response, including the response itself; Anthropic's documentation calls it the model's "working memory", and says it is not the same thing as the training data (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude docs: context windows</a>).</p>
+<p>What counts toward it? The docs list everything in the request: "the system prompt, every message in <code>messages</code> (including tool results, images, and documents), and your tool definitions", plus the output the model generates. Our assumed sizes:</p>
+<table>
+<tr><th>Piece</th><th>Tokens (assumed)</th></tr>
+<tr><td>System prompt (the assistant's role and rules)</td><td>500</td></tr>
+<tr><td>Three tool definitions, 200 each (3 × 200)</td><td>600</td></tr>
+<tr><td>Dana's message</td><td>30</td></tr>
+<tr><td>One tool request written by the model</td><td>40</td></tr>
+<tr><td>Calendar result</td><td>300</td></tr>
+<tr><td>Manual search result (a few chunks of text)</td><td>2,500</td></tr>
+<tr><td>Training record result</td><td>100</td></tr>
+</table>
+<p>Now step through the loop. Each time the program calls the model, it sends everything so far, because "each user message and assistant response accumulates within the context window, and previous turns are preserved completely" (same docs page).</p>
+<ol>
+<li><strong>Call 1.</strong> Input = system 500 + tools 600 + Dana 30 = <strong>1,130</strong>. The model replies with a request for <code>check_calendar</code> (40 tokens of output).</li>
+<li><strong>Call 2.</strong> The program ran the tool. Input = 1,130 + request 40 + calendar result 300 = <strong>1,470</strong>. The model requests <code>search_manuals</code>.</li>
+<li><strong>Call 3.</strong> Input = 1,470 + request 40 + manual result 2,500 = <strong>4,010</strong>. The model requests <code>check_training_record</code>.</li>
+<li><strong>Call 4.</strong> Input = 4,010 + request 40 + training result 100 = <strong>4,150</strong>. The model writes the final answer.</li>
+</ol>
+<p>Total input over the four calls: 1,130 + 1,470 + 4,010 + 4,150 = <strong>10,760 tokens</strong>, even though the whole conversation holds only 4,150 tokens of input text. The same words are read again on every call.</p>
+<p><strong>The idea.</strong> The model has no memory of its own between calls: whatever it should know on a call must be in that call's context, so the program resends it every time. That is why context size sets both what the assistant can know right now and what each call costs. (Prompt caching can make repeated text cheaper to pay for, but the docs are clear that it "changes what you pay for those tokens, not whether they count" toward the window.)</p>
+
+<h3>A second case: what if the whole manual were pasted in?</h3>
+<p>Suppose the laser cutter manual is 40,000 tokens (assumed) and we paste it in the system prompt instead of searching. Every call carries it: each of the four calls is 40,000 larger. The total becomes 10,760 + 4 × 40,000 = <strong>170,760 tokens</strong>, about 16 times the 10,760 of the search version (170,760 ÷ 10,760 ≈ 15.9). And with several machines' manuals the prompt would soon outgrow the window. What stays the same: the context is resent each call. What changes: only what we choose to put in it.</p>
+
+<div class="misconception">
+<p><strong>Common mix-up: "the model remembers the earlier steps."</strong> It is tempting because the conversation feels continuous. But each call is separate; the earlier steps are there only because the program sent them again. Delete a tool result from what you send, and on the next call the model has never seen it.</p>
+</div>
+
+<div class="check">
+<p><strong>Check yourself.</strong> A different request: Dana asks "Is the 3D printer free Saturday?" Dana's message is 25 tokens; system prompt and tools are the same as above (1,100 together). Call 1 input is 1,125. The model requests <code>check_calendar</code> (40 tokens), the result is 300 tokens, and call 2 writes an 80-token answer. How many input tokens were sent across both calls?</p>
+<!-- DESIGN: click-to-check MCQ -->
+<ul>
+<li>a) 1,465 tokens, the size of the last call only. WRONG: both calls are sent in full, so you pay for the first call's input too.</li>
+<li>b) 2,590 tokens, call 1 plus call 2 in full. RIGHT: call 1 = 1,125. Call 2 = 1,125 + 40 + 300 = 1,465. Total = 1,125 + 1,465 = 2,590. The 80-token answer is output, and it would only become input if there were a call 3.</li>
+<li>c) 1,545 tokens, every piece of text counted once. WRONG: this is the "words exist once" view (1,125 + 40 + 300 + 80). The model re-reads them on each call.</li>
+<li>d) 2,930 tokens, call 2 counted twice over. WRONG: this doubles the last call (1,465 × 2) as though both calls were equally large; call 1 did not yet contain the tool request or result.</li>
+</ul>
+</div>
+</section>
+
+<section id="s2">
+<h2>2. Between steps: context grows, so decide what stays (5 min)</h2>
+<!-- DESIGN: Figure 2: line chart / bar chart with two series for calls 1 to 6, "keep everything" vs "clear old results": 1,130 / 3,670 / 6,210 / 8,750 / 11,290 / 13,830 versus 1,130 / 3,670 / 3,730 / 3,790 / 3,850 / 3,910. Totals shown: 44,880 vs 20,080. Step-through: add one call at a time. -->
+<h3>Worked example: a long session</h3>
+<p>Between steps, the agent keeps everything the loop has added: each request and each tool result. Suppose Dana's session needs six calls, and calls 1 to 5 each end with a <code>search_manuals</code> request (40 tokens) and a result (2,500 tokens). Each step therefore adds 40 + 2,500 = 2,540 tokens. Starting from 1,130:</p>
+<table>
+<tr><th>Call</th><th>Input if we keep everything</th><th>How it is computed</th></tr>
+<tr><td>1</td><td>1,130</td><td>system + tools + Dana</td></tr>
+<tr><td>2</td><td>3,670</td><td>1,130 + 2,540</td></tr>
+<tr><td>3</td><td>6,210</td><td>3,670 + 2,540</td></tr>
+<tr><td>4</td><td>8,750</td><td>6,210 + 2,540</td></tr>
+<tr><td>5</td><td>11,290</td><td>8,750 + 2,540</td></tr>
+<tr><td>6</td><td>13,830</td><td>11,290 + 2,540</td></tr>
+</table>
+<p>The total over six calls is 1,130 + 3,670 + 6,210 + 8,750 + 11,290 + 13,830 = <strong>44,880 tokens</strong>. Each call is bigger than the last, so cost grows faster than the number of steps.</p>
+<p>It is not only a bill problem. Anthropic's engineers describe <dfn>context rot</dfn>: "as the number of tokens in the context window increases, the model's ability to accurately recall information from that context decreases", and they treat context as "a finite resource" with an "attention budget" that every new token uses up (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>). The docs agree: "more context isn't automatically better." The goal is "the smallest possible set of high-signal tokens".</p>
+<p><strong>Two ways to shrink the context</strong> (both are things your program does, not the model):</p>
+<ul>
+<li><dfn>Clearing old tool results.</dfn> Replace results the model has finished with by a short placeholder. Say each cleared result becomes a 20-token placeholder, so an old step costs 40 + 20 = 60 tokens. Call 2 stays 3,670, but call 3 = 1,130 + 60 + 2,540 = 3,730, call 4 = 3,790, call 5 = 3,850 and call 6 = 3,910. The total is 1,130 + 3,670 + 3,730 + 3,790 + 3,850 + 3,910 = <strong>20,080 tokens</strong>, less than half of 44,880. The cost: a cleared result is gone. If the model needed a number from it, it must have used it already, or search again.</li>
+<li><dfn>Compaction.</dfn> When the context gets large, ask the model to summarize it, then start a fresh context holding the summary. Claude Code, for example, keeps "architectural decisions, unresolved bugs, and implementation details" and drops redundant tool output (same Anthropic article). The docs call server-side compaction "the primary strategy" for long-running agent work.</li>
+</ul>
+<p><strong>The idea.</strong> Context accumulates by default, and nothing removes old material unless your program does. Since every kept token is re-read and re-paid on every later call, keep what the next call needs and shrink the rest.</p>
+
+<h3>A second case: a short session where clearing would hurt</h3>
+<p>In Dana's first request (section 1), four calls and a 4,150-token context, clearing the 2,500-token manual result before call 4 would save tokens but could erase the training rules the model needs to write the answer. With short sessions, do nothing; shrinking pays only when the context is large and the old results are finished with. Same idea, opposite decision.</p>
+
+<div class="misconception">
+<p><strong>Common mix-up: "a bigger window means I can keep everything."</strong> It is tempting because windows are now very large (the docs list models with 1M tokens). But a bigger window only raises the limit. Cost still rises with every kept token, and recall degrades as the context fills.</p>
+</div>
+
+<div class="check">
+<p><strong>Check yourself.</strong> At call 6 the context is 13,830 tokens, of which 1,100 are the system prompt and tool definitions. Your program compacts: it keeps the 1,100, drops everything else, and adds a 700-token summary that already includes Dana's question. How big is the input to call 7, assuming no new tool results yet?</p>
+<ul>
+<li>a) 1,800 tokens. RIGHT: the old messages are replaced, so 1,100 + 700 = 1,800.</li>
+<li>b) 14,530 tokens. WRONG: this adds the summary on top of the old context (13,830 + 700). That would make the context bigger, not smaller.</li>
+<li>c) 700 tokens. WRONG: this forgets that the system prompt and tool definitions must be sent on every call; without them the model has no rules and no tools.</li>
+<li>d) 13,130 tokens. WRONG: this subtracts the summary (13,830 − 700) as if it were what got removed.</li>
+</ul>
+</div>
+</section>
+
+<section id="s3">
+<h2>3. Between sessions: nothing is kept unless your program saves it (5 min)</h2>
+<!-- DESIGN: Figure 3: two columns "Session 1 (Tuesday)" and "Session 2 (next Monday)". Between them a box "saved file: students/dana.md". Step-through: (1) session 1 ends, context thrown away; (2) program writes note; (3) session 2 starts with empty context; (4) program loads the note into the new context. A toggle "without memory" shows the assistant asking Dana the training question again. -->
+<h3>Worked example: Dana comes back</h3>
+<ol>
+<li><strong>Tuesday, session 1.</strong> Dana finishes laser cutter training with a staff member, and the assistant records it. When the chat ends, the context (all 4,150 tokens of it) is simply gone; the program holds nothing for the model.</li>
+<li><strong>Before it ends, the program saves a short note.</strong> It appends one line to a file for Dana: <code>laser cutter training: passed 2026-12-08</code>. (The date is just our example.)</li>
+<li><strong>Next Monday, session 2.</strong> A new context starts with the 1,130 tokens of system prompt, tools and Dana's new message. The model has no trace of Tuesday: its learned knowledge does not change between sessions either (your learning record 0001: training plus the text it is given).</li>
+<li><strong>The program loads the note.</strong> It reads Dana's file and puts the line, about 15 tokens, in the context, or lets the model read it with a tool. Now the assistant can say "You've passed laser cutter training, so let's find a time."</li>
+</ol>
+<p>Without steps 2 and 4, the assistant asks the same training question every visit. That is what "memory" means for an agent: <dfn>memory</dfn> is information the program stores outside the context window and puts back into a later context. Anthropic's memory tool works exactly this way: Claude can "create, read, update, and delete files in a dedicated memory directory stored in your infrastructure that persists across conversations", and it "operates entirely client-side": you run the storage (<a href="https://claude.com/blog/context-management">Anthropic: managing context</a>).</p>
+<p><strong>The idea.</strong> Between sessions, the only things that persist are things your program wrote to storage. So "what does the assistant remember" is a design decision: what to write, in what form, and when to load it.</p>
+
+<h3>A second case: notes inside one long task</h3>
+<p>The same trick works within a task that outgrows a single context. Anthropic calls it <dfn>structured note-taking</dfn>: "the agent regularly writes notes persisted to memory outside of the context window", and pulls them back in later. In their example, an agent playing a video game keeps tallies over thousands of steps, and after its context is reset it "reads its own notes" and carries on. For the makerspace, a booking agent juggling a multi-machine project could keep a running list of "slots held, slots still to find". What changes from Dana's case: the note is for the same task rather than the next visit. What stays: the context is wiped, the file is not.</p>
+
+<div class="misconception">
+<p><strong>Common mix-up: "the model remembers me from last time."</strong> It is tempting because chatbots seem to know you in a long chat. But inside one chat the earlier messages are being resent (section 1), and across chats nothing is, unless your program adds a saved note.</p>
+</div>
+
+<div class="check">
+<p><strong>Check yourself.</strong> Which of these should your program save for next visit, so the assistant stays useful without bloating the next context?</p>
+<ul>
+<li>a) The full transcript of every chat Dana has had. WRONG: it is huge, mostly useless detail, and reloading it brings the cost and rot problems of section 2.</li>
+<li>b) One line: laser cutter training passed on a date. RIGHT: a short fact that changes what the assistant does next time, at about 15 tokens.</li>
+<li>c) The 2,500-token manual pages Dana searched. WRONG: the manual is already stored and can be searched again; copying it into notes duplicates it and goes stale if the manual changes.</li>
+<li>d) The model's in-the-moment wording of its answers. WRONG: phrasing is not a fact the assistant needs later.</li>
+</ul>
+</div>
+<p><em>Design note for your review:</em> a student's official training status probably belongs in the makerspace's real record system, which the assistant reads with a tool such as <code>check_training_record</code>, not only in the assistant's own notes. A note can be wrong or stale; the source of truth should stay the source of truth. Use notes for what no other system holds, such as "prefers morning slots".</p>
+</section>
+
+<section id="s4">
+<h2>4. Retrieval: finding the right page without loading the manual (6 min)</h2>
+<!-- DESIGN: Figure 4: a funnel/pipeline: manual split into chunks -> question -> scoring each chunk -> top 1 or 2 into the context. Step-through with the toy scoring table below. Second small figure/comparison: "up front" vs "just in time" side by side, colored. -->
+<h3>Worked example: pick the best chunk by hand</h3>
+<p><dfn>Retrieval</dfn> means finding the few pieces of a large collection that matter for this question and putting only those in the context. It is how the assistant avoids the 170,760-token manual-in-the-prompt from section 1. The usual first step is to split each manual into <dfn>chunks</dfn>: pieces of a few paragraphs, each of which can be scored and fetched separately.</p>
+<p>Here is the smallest possible version, keyword matching, done by hand. Dana asks: "What speed should I use for acrylic on the laser cutter?" Take the question's key words: <strong>laser, acrylic, speed</strong>. The score of a chunk is how many of those three words it contains. Four chunks (invented):</p>
+<table>
+<tr><th>Chunk</th><th>Text</th><th>Matches</th><th>Score</th></tr>
+<tr><td>A</td><td>Laser cutter startup: turn on the exhaust fan, insert the key</td><td>laser</td><td>1</td></tr>
+<tr><td>B</td><td>Acrylic on the laser cutter: speed 12 mm/s, power 80 percent for a 6 mm sheet</td><td>laser, acrylic, speed</td><td>3</td></tr>
+<tr><td>C</td><td>Band saw: blade speed for acrylic is 800 feet per minute</td><td>acrylic, speed</td><td>2</td></tr>
+<tr><td>D</td><td>3D printer: bed temperature for PLA</td><td>none</td><td>0</td></tr>
+</table>
+<ol>
+<li>Count matches for each chunk: A 1, B 3, C 2, D 0.</li>
+<li>Take the highest: chunk B. Put it in the context (maybe 800 tokens) instead of the whole manual.</li>
+<li>The model answers from B: 12 mm/s, 80 percent, for 6 mm acrylic.</li>
+</ol>
+<p>Notice chunk C almost won: it matches "acrylic" and "speed" but is about the wrong machine. Real systems usually match by meaning rather than exact words, using <dfn>embeddings</dfn> (lists of numbers that put texts with similar meaning close together; Anthropic's article calls this the common "embedding-based pre-inference time retrieval"). They also can pick near-misses, which is why you keep the top two or three chunks and test with real questions.</p>
+
+<h3>Two ways to do it: up front or just in time</h3>
+<table>
+<tr><th></th><th>Up front</th><th>Just in time</th></tr>
+<tr><td>Who retrieves</td><td>The program, before the model's first call</td><td>The model, by calling a tool such as <code>search_manuals</code> in the loop</td></tr>
+<tr><td>Strength</td><td>Fast: one call, no exploring</td><td>The model can refine: search again with better words, open the next page</td></tr>
+<tr><td>Weakness</td><td>One guess at the right chunks, made before the model sees the question's details</td><td>Slower, and an agent without good tool guidance can waste context</td></tr>
+</table>
+<p>Anthropic describes the trade-off: just-in-time agents keep "lightweight identifiers (file paths, stored queries, web links)" and load data at runtime, but "runtime exploration is slower than retrieving pre-computed data", and a hybrid is common: some data up front "for speed", more at the agent's discretion (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>). In your assistant, the loop from lesson O1 already gives you the just-in-time version: <code>search_manuals</code> is a retrieval tool, and its result lands in the context like any other tool result, which is why section 2's shrinking applies to it too.</p>
+<p><strong>The idea.</strong> Retrieval turns "the manual is too big for the context" into "the right chunk goes in only when needed". Its quality depends on how well the manual is split and how well questions are matched to chunks.</p>
+
+<div class="misconception">
+<p><strong>Common mix-up: "retrieval means the model looks through the manuals."</strong> The model sees only what is put in its context. The search runs in your program (a tool), and the model reads the result it returns.</p>
+</div>
+
+<div class="check">
+<p><strong>Check yourself.</strong> Dana asks: "How do I clean the 3D printer bed?" and then, a minute later, "And what temperature for PETG?". Which design fits best for these follow-ups where the second question depends on what the first answer showed?</p>
+<ul>
+<li>a) Up front only, one search on the first message. WRONG: it cannot respond to the follow-up, which needs different chunks than the first question.</li>
+<li>b) Whole manual in the system prompt, every call. WRONG: it works but repeats a huge cost on every call, as in section 1.</li>
+<li>c) A search tool the model can call again. RIGHT: just in time lets the model search anew for PETG when the follow-up arrives, and only that chunk enters the context.</li>
+<li>d) A saved note holding the last answer. WRONG: a note remembers a past result; it cannot find a new page for a new question.</li>
+</ul>
+</div>
+</section>
+
+<section id="s5">
+<h2>5. Putting it together: the assistant's context plan (4 min)</h2>
+<!-- DESIGN: Figure 5: a four-bucket sorting diagram: "In every call", "Retrieved when needed", "Saved between sessions", "Shrunk or dropped". Items appear in the buckets when the learner opens the answer. -->
+<div class="worked">
+<p><strong>Worked example.</strong> Dana (returning) says: "Book the laser cutter Friday 3 pm. Did I finish training?" Sort five items into four buckets:</p>
+<ol>
+<li><strong>System prompt and the three tool definitions (1,100 tokens).</strong> The model needs them on every call, so: <em>in every call</em>. Keep them short, since 1,100 × the number of calls is a standing cost.</li>
+<li><strong>The laser cutter manual (40,000 tokens).</strong> Too big and rarely needed in full: <em>retrieved when needed</em>, via <code>search_manuals</code>.</li>
+<li><strong>Dana's training status.</strong> A fact the real record holds, which Dana's visit needs next time: <em>saved between sessions</em> (read through <code>check_training_record</code> or a short note).</li>
+<li><strong>The calendar result for Friday (300 tokens).</strong> Needed now, stale tomorrow: <em>in the context for this session, never saved</em>.</li>
+<li><strong>Old search results after the booking is made.</strong> Finished with: <em>shrunk or dropped</em> (cleared or summarized).</li>
+</ol>
+</div>
+<div class="check">
+<p><strong>Your turn, with the steps faded.</strong> A new request comes in: "Can I use the vinyl cutter? I think I need to renew training, and I always prefer afternoon slots." Sort these four items into the four buckets. Step 1 is done for you: the system prompt is in every call.</p>
+<ol>
+<li>Vinyl cutter manual (30,000 tokens): ?</li>
+<li>Dana's long-standing preference for afternoon slots: ?</li>
+<li>Vinyl cutter calendar result: ?</li>
+<li>Raw manual chunks already read and used in the answer, now 20 steps back: ?</li>
+</ol>
+<details><summary>Show a solution</summary>
+<p>1. Retrieved when needed (too large, search it). 2. Saved between sessions (no other system holds it; short and stable). 3. In the context for this session only (needed now, stale soon). 4. Shrunk or dropped (finished with; clear it or summarize it).</p>
+</details>
+</div>
+<h3>Checklist for any new piece of information</h3>
+<ol>
+<li>Does the model need it on <em>every</em> call? If yes, it goes in the system prompt or tools, and you pay for it every call.</li>
+<li>Is it big and needed only sometimes? Retrieve it with a tool.</li>
+<li>Will the next visit need it, and does no other system hold it? Save a short note; otherwise read the real system.</li>
+<li>Is it finished with and getting old? Clear it or summarize it.</li>
+<li>Cost check: tokens kept × number of calls remaining.</li>
+</ol>
+</section>
+
+<section id="summary">
+<h2>Summary (2 min)</h2>
+<ul>
+<li>The context window is everything the model reads on one call: system prompt, tool definitions, messages, tool results, and its own output.</li>
+<li>Between steps, it grows, and the whole context is resent on every call; cost and recall both get worse, so clear or compact what is finished.</li>
+<li>Between sessions, nothing is kept unless your program saves it and loads it back; save short, useful facts, not transcripts.</li>
+<li>Retrieval finds the few chunks that matter, either up front or just in time; the model reads only what your program puts in the context.</li>
+</ul>
+<p><strong>Say it in your own words:</strong> without looking, explain to a teammate why the assistant "forgets" Dana between visits, and the one thing you would add so it does not.</p>
+</section>
+
+<section id="further">
+<h2>Go further</h2>
+<p><strong>Read next:</strong> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>, Anthropic, Sept 2025. The primary source for this lesson: context rot, just-in-time retrieval, compaction, note-taking, and sub-agents (those come in a later lesson).</p>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude docs: Context windows</a>: what counts toward the window, how turns accumulate, context editing and compaction.</li>
+<li><a href="https://claude.com/blog/context-management">Managing context on the Claude Developer Platform</a>: the memory tool and context editing. Its 39% and 29% improvements come from an internal evaluation the article does not describe in detail, so treat them as a hint, not a benchmark.</li>
+</ul>
+<p>Test it with others: ask your team to name, for each piece of information the assistant uses, which bucket it belongs in, and argue about the ones you disagree on.</p>
+</section>
+
+<footer>
+<p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+<p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+</footer>

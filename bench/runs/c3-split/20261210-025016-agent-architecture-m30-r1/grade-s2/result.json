@@ -1,0 +1,109 @@
+{
+  "duration_api_ms": 118929,
+  "stop_reason": "end_turn",
+  "session_id": "e84e4b58-69a4-46fd-bd50-7900b6e634d5",
+  "total_cost_usd": 0.4189981000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 5392,
+    "cache_read_input_tokens": 92216,
+    "output_tokens": 3213,
+    "output_tokens_details": {
+      "thinking_tokens": 87
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5392,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 545,
+        "cache_read_input_tokens": 47237,
+        "cache_creation_input_tokens": 3134,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3134
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 16945,
+      "cacheReadInputTokens": 365701,
+      "cacheCreationInputTokens": 61323,
+      "webSearchRequests": 0,
+      "costUSD": 0.4189981000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4089,
+      "cacheCreationEphemeral5mInputTokens": 21588,
+      "cacheCreationEphemeral1hInputTokens": 39735,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxgyn9af-4d880867"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I've graded quiz 0001, submission s2, and saved the grades to `grades/0001-s2.json`. The score is **3 of 6 correct**, with 2 partial and 1 wrong.\n\n| Item | Verdict | Note |\n|---|---|---|\n| q1 | correct | The loop is what makes a system an agent. |\n| q2 | correct | The model writes a tool request, and the program runs the tool. |\n| q3 | wrong (M6) | You chose \"left to run longer, it will eventually fix the bug\". A loop needs a stopping condition, such as a step limit. |\n| q4 | partial (M4) | Your 4 is right. Your reason says the model runs the tools, but the program runs them. |\n| q5 | correct | You gave both halves: the result goes back in as the next input, and the model uses it to decide its next step. |\n| q6 | partial | You said the model picks a tool by its name. It also uses the full description, meaning what the tool does and its parameters. |\n\n**Main point:** q3 and q4 share a pattern. In both, you treated the loop as running itself, with no stop needed and the model running the tools. For each step of a request, ask who acts, the model or the program.\n\n**Practice question** (try it and bring it back): the model requests `search_manuals`, then `check_calendar`, then writes its answer. How many model calls is that?\n(a) 2 (b) 3 (c) 4 (d) 1\n\nI also added `learning-records/0003-quiz-0001-spaced-attempt.md`, recorded the review in `review-records/0001-s2-grade.md`, and updated `NOTES.md`. `s1` is still ungraded.",
+  "ttft_ms": 1418,
+  "type": "result",
+  "duration_ms": 22336,
+  "uuid": "25b4ca00-a8df-44cc-8882-fb3ba19ec2df",
+  "ttft_stream_ms": 709,
+  "time_to_request_ms": 43,
+  "first_content_frame_ms": 709,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {}
+}

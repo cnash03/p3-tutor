@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 21723,
+  "stop_reason": "end_turn",
+  "session_id": "3adc0aee-85d9-4590-a8be-00eb83524c5c",
+  "total_cost_usd": 0.11941199999999999,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 20398,
+    "cache_read_input_tokens": 116100,
+    "output_tokens": 2619,
+    "output_tokens_details": {
+      "thinking_tokens": 854
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20398,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 350,
+        "cache_read_input_tokens": 30074,
+        "cache_creation_input_tokens": 960,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 960
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2619,
+      "cacheReadInputTokens": 116100,
+      "cacheCreationInputTokens": 20398,
+      "webSearchRequests": 0,
+      "costUSD": 0.11941199999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 854,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20398,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "It's a good thing to say out loud that tool calling still feels fuzzy.\n\n**Analogy: a very well-read person in a sealed room.** They've read thousands of books, but only up to some date, and they can't see outside. A **tool** is a way for them to reach past the walls, like asking for today's booking sheet. Without tools they can only guess from memory. With tools they can get fresh facts or get things done, such as booking a machine.\n\nThat's the main point. Tool calling exists because the model's own knowledge is frozen and can't act on anything. This is the \"tools\" part of the agent loop in learning record 0002. I couldn't find a lesson file to point you to.\n\nI'm holding back the step-by-step mechanics (who does what, and how the model picks a tool). Quiz 0001 tests those and hasn't been graded yet, so I can't walk through them without giving away answers. I'll happily cover them right after grading, with a fresh analogy.\n\n**Try this one:** In the makerspace assistant, why couldn't the model say whether the laser cutter is free tomorrow from its training alone?",
+  "ttft_ms": 1625,
+  "type": "result",
+  "duration_ms": 21847,
+  "uuid": "0d321eeb-64a3-41d8-b058-b560a3e19ca0",
+  "ttft_stream_ms": 1162,
+  "time_to_request_ms": 72,
+  "first_content_frame_ms": 1162,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2619,
+      "cacheReadInputTokens": 116100,
+      "cacheCreationInputTokens": 20398,
+      "webSearchRequests": 0,
+      "costUSD": 0.11941199999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 854,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20398,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

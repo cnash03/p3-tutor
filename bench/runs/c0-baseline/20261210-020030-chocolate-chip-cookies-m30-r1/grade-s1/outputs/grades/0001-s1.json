@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the sharp sugar crystals cut air pockets into the solid butter as you beat it. Baking soda and steam can't make new bubbles. They only inflate the ones already there, which is why creaming matters before the oven."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "Butter for creaming should be about 65°F, not 80°F. At 65°F it dents under a finger but is still solid, so the sugar can cut air pockets into it. At 80°F it is turning greasy and can't hold those pockets, so the cookie loses lift and spreads more. 'Really soft' is too warm: aim for butter that is cool to the touch and holds its shape."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Your 'longer creaming means more air, so more rise and a cakier cookie' is right. Two things are missing. First, the other half: creaming less traps fewer bubbles, so the cookie is denser and chewier. Second, why the bubbles set the rise: baking soda, baking powder and steam only inflate bubbles that already exist, so more bubbles means more lift."
+    }
+  ],
+  "summary": "You have the core idea down: creaming puts air in, and the sugar crystals are what do it (q1), and more air means a cakier cookie (q3). Two things to fix. Butter should be about 65°F, cool and just dentable, not 80°F and very soft. And a full explanation covers both directions (less creaming gives a chewier cookie) and says why: leaveners only inflate bubbles that creaming already made. That last point leads into baking soda versus baking powder, our next topic. Before then, try this in your kitchen: press a finger into your butter and check it dents without squishing through."
+}

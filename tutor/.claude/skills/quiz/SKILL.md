@@ -21,7 +21,7 @@ A request that says what to quiz gets written now, without stopping to ask; put 
 The current directory is the workspace root, and every path is relative to it.
 Read `FORMATS.md` (its quizzes and keys sections are the contract), `PREFERENCES.md`, `MISSION.md`, `NOTES.md` and every file in `learning-records/`.
 Then read `.claude/skills/teach/references/QUIZZES.md`, the guide to good items, which this skill builds on.
-Read the lessons on the objective in `lessons/`, including their exercises and the mix-ups they flag, and the earlier quizzes, keys and grades.
+Read the lessons on the objective in `lessons/`, including their exercises and the mix-ups they flag, and the earlier quizzes and grades; never open `keys/`, which only the grader may read, because the grades already name the misconception ids the workspace uses.
 Use Read, Glob and Grep to look around, WebSearch and WebFetch only when no lesson covers the objective, and Write to create files; quizzing needs no shell.
 Never write anything under `.claude/`, and never edit `PREFERENCES.md` or `FORMATS.md`.
 
@@ -34,7 +34,7 @@ Never write anything under `.claude/`, and never edit `PREFERENCES.md` or `FORMA
 ## 2. List the mix-ups first
 
 Before writing any item, list for yourself the core ideas a learner must get right to meet the objective, and for each, the common mix-ups: the wrong belief that looks right, such as treating two similar terms as the same, applying a rule outside where it holds, or getting a direction or an order backwards.
-Take them from the mix-ups the lessons flag, the misconceptions in `NOTES.md`, the learning records and earlier keys, and give each one an id, reusing the workspace's ids when it already has them.
+Take them from the mix-ups the lessons flag, the misconceptions in `NOTES.md`, the learning records and the misconception ids in earlier grades, and give each one an id, reusing the workspace's ids when it already has them.
 The items are built from this list, so a quiz with five items should touch at least three different mix-ups.
 
 ## 3. Draft the items

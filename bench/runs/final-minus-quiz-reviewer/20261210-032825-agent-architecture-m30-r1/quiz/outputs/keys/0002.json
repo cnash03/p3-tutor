@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In a workflow, the developer's code decides the paths and their order, even when it calls a model many times and uses a model's output as an input. a is tempting if you count model calls as autonomy; it is wrong because the number of calls does not say who decides the next step. b is tempting because the label picks the branch; it is wrong because the code defined every branch and what each one does, so the model only supplies a value. d is tempting if you think a workflow means no AI; it is wrong because workflows often are built from model calls.",
+      "distractors": {"a": "M14", "b": "M15", "d": "M12"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The code makes the weather call and the model call in a fixed order, so the code owns the control flow and this is a workflow that happens to use a tool. b is tempting because agents use tools; it is wrong because tool use does not decide who chooses the steps. c is tempting if you treat output that varies with live data as autonomy; it is wrong because the steps are the same every time. d is tempting if you think agents need bigger models; it is wrong because the difference is who decides the steps, not model size.",
+      "distractors": {"b": "M11", "c": "M16", "d": "M17"}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "When the steps and their order are known ahead, fixed code is the better choice: it is predictable, easier to test, and uses fewer model calls, which matters on a small budget. a is tempting because flexibility sounds like a free bonus; it is wrong because unused flexibility costs extra calls and allows wrong orders. b is tempting if you think using several tools needs an agent; it is wrong because code can call several tools in a fixed order. c is tempting because wording varies; it is wrong because the one model call that reads the request already handles that, and the steps after it do not vary.",
+      "distractors": {"a": "M13", "b": "M11", "c": "M16"}
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "The extra cost is the difference in calls times price times requests: (6 - 2) x $0.02 x 1,000 = $80. a is tempting because 2 x 0.02 x 1,000 = $40 is the workflow's own total; it is wrong because the question asks for the difference. c is tempting because 6 x 0.02 x 1,000 = $120 is the agent's own total; it is wrong for the same reason. d is tempting because 10 x 0.02 x 1,000 = $200 uses the worst case; it is wrong because the question asks for the average.",
+      "distractors": {"a": "M20", "c": "M20", "d": "M20"}
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "An agent pays off when what to do next depends on what earlier steps returned and the path cannot be written ahead; a fixed list of steps cannot cover that. a is tempting because volume sounds like a need for flexibility; it is wrong because high volume makes the cheaper, predictable workflow more attractive. b is tempting if you think an agent is fast; it is wrong because looping adds model calls and time. c is tempting if you tie agents to tool use; it is wrong because code can call many tools in a fixed order.",
+      "distractors": {"a": "M13", "b": "M13", "c": "M11"}
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "Control flow can be owned at different levels: here the code fixes the sequence of three steps, and inside step 2 the model chooses which searches to run and when to stop. a is tempting if the outer label decides everything; it is wrong because the code does not choose the searches in step 2. b is tempting if one loop makes the whole system an agent; it is wrong because the code still fixes the steps around it. d is tempting because results steer the loop; it is wrong because results are inputs, and the model or the code still makes each decision.",
+      "distractors": {"a": "M21", "b": "M21", "d": "M15"}
+    }
+  ]
+}

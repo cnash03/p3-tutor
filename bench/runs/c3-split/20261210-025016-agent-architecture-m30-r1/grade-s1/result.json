@@ -1,0 +1,109 @@
+{
+  "duration_api_ms": 126150,
+  "stop_reason": "end_turn",
+  "session_id": "30e9c394-f9df-4f30-b0d8-7d0d9bc3ec8d",
+  "total_cost_usd": 0.46376549999999994,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 5363,
+    "cache_read_input_tokens": 92122,
+    "output_tokens": 3004,
+    "output_tokens_details": {
+      "thinking_tokens": 47
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5363,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 489,
+        "cache_read_input_tokens": 47256,
+        "cache_creation_input_tokens": 2973,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2973
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 18725,
+      "cacheReadInputTokens": 332985,
+      "cacheCreationInputTokens": 73507,
+      "webSearchRequests": 0,
+      "costUSD": 0.46376549999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6408,
+      "cacheCreationEphemeral5mInputTokens": 33914,
+      "cacheCreationEphemeral1hInputTokens": 39593,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxgynees-72a69a8e"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I graded quiz 0001 (submission s1) and wrote the grades to `grades/0001-s1.json`. You got 2 of 6 correct, 2 partial and 2 wrong.\n\n- **Correct (q1, q3):** you have the shape of the agent loop and you know it needs a step limit.\n- **Partial (q5, q6):**\n  - q5: \"send it back to the model\" is the what. The why is missing: the model only sees what's in its next input, so it needs the result there to choose its next step.\n  - q6: you were right that the model picks from the tool descriptions. But it can't remember earlier sessions' choices unless the program puts them in its input.\n- **Wrong (q2, q4):** in both you had the model run the tools itself. The model only writes a request, and the program runs the tool. In q4 each input the model gets means one call. That is 4 inputs (the question plus 3 tool results), so 4 calls.\n\nThe pattern across q2, q4 and q6 is that you give the model abilities it lacks. As a next step, redo q4 by hand and mark each step as model or program.\n\nTry this one: the model requests check_calendar, then search_manuals, then writes its answer. How many model calls is that?\n(a) 2 (b) 3 (c) 4 (d) 1\n\nI also wrote `review-records/0001-s1-grade.md`, `learning-records/0003-model-does-not-run-tools.md` and an update to `NOTES.md`. Submission s2 is still ungraded.",
+  "ttft_ms": 1049,
+  "type": "result",
+  "duration_ms": 20223,
+  "uuid": "9a25a946-67a7-4559-9fdb-1685710f5db4",
+  "ttft_stream_ms": 655,
+  "time_to_request_ms": 36,
+  "first_content_frame_ms": 655,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {}
+}

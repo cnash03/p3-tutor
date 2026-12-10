@@ -1,0 +1,109 @@
+{
+  "duration_api_ms": 41803,
+  "stop_reason": "end_turn",
+  "session_id": "c06598f7-b8dc-4dec-a0d0-8f1d8b0896e9",
+  "total_cost_usd": 0.2640261,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 3598,
+    "cache_read_input_tokens": 112631,
+    "output_tokens": 1667,
+    "output_tokens_details": {
+      "thinking_tokens": 103
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3598,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 499,
+        "cache_read_input_tokens": 38684,
+        "cache_creation_input_tokens": 1407,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1407
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 6110,
+      "cacheReadInputTokens": 257181,
+      "cacheCreationInputTokens": 53191,
+      "webSearchRequests": 0,
+      "costUSD": 0.2640261,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 369,
+      "cacheCreationEphemeral5mInputTokens": 23736,
+      "cacheCreationEphemeral1hInputTokens": 29455,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxgzji8n-a39b7a8d"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I graded quiz 0001 (`submissions/s1.json`). The grades are in `grades/0001-s1.json`.\n\n**Score: 2 correct, 2 partial, 2 wrong (2 of 6).**\n- **Correct:** q1 (the loop is what makes it an agent) and q3 (a step limit stops a stuck loop).\n- **Partial:**\n  - q5: \"it sends it back to the model\" is right, but you didn't say why. The model needs the result to choose its next step or write the final answer.\n  - q6: the tool list with names and descriptions is right. The claim that the model remembers its tool choices from earlier sessions is wrong (tagged M3).\n- **Wrong:** q2 and q4, both from the same belief (M4). You treated the model as running the tools itself.\n  - The model only writes a request, such as `check_calendar(laser cutter, tomorrow)`. The program around it runs the tool.\n  - In q4 that gives 3 tool requests plus the final answer, so 4 model calls, not 1.\n\n**Next step:** Redo your q4 trace by hand. Mark each step as \"model call\" or \"program runs tool\".\n\n**Practice question:** A model requests tool A, then tool B, then writes its answer. How many model calls were there?\n- (a) 2\n- (b) 3\n- (c) 4\n\nI also added learning record `learning-records/0003-model-requests-program-runs-tools.md` and updated `NOTES.md`. `submissions/s2.json` is still ungraded.",
+  "ttft_ms": 1058,
+  "type": "result",
+  "duration_ms": 11780,
+  "uuid": "26dd19eb-f874-480d-b490-400c68171ff4",
+  "ttft_stream_ms": 568,
+  "time_to_request_ms": 16,
+  "first_content_frame_ms": 568,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {}
+}

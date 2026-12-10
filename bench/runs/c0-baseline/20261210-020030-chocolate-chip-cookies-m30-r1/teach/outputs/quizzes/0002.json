@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Baking soda and baking powder in cookies",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Which statement correctly describes the difference between baking soda and baking powder?",
+      "options": [
+        {"id": "a", "text": "Baking powder is a weaker, more finely ground baking soda"},
+        {"id": "b", "text": "Baking soda needs an acid; baking powder includes its own"},
+        {"id": "c", "text": "Baking soda needs heat; baking powder needs only moisture"},
+        {"id": "d", "text": "Baking powder is a base; baking soda is a mild acid"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A cookie dough has white sugar, butter, flour and egg, and no acidic ingredient. The recipe asks for baking soda only. What is the most likely result?",
+      "options": [
+        {"id": "a", "text": "A tall cookie with a soft cakey crumb"},
+        {"id": "b", "text": "A cookie with weak lift and a soapy taste"},
+        {"id": "c", "text": "A normal cookie, since the egg is an acid"},
+        {"id": "d", "text": "A pale cookie that does not spread at all"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O2",
+      "stem": "Your cookies spread into thin, dark, crisp discs, and you wanted thicker, softer ones. Should you move toward more baking soda or more baking powder?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Which pair of effects does baking soda have on a cookie dough that baking powder has to a lesser degree?",
+      "options": [
+        {"id": "a", "text": "It lowers the pH and speeds up browning"},
+        {"id": "b", "text": "It raises the pH and weakens the gluten"},
+        {"id": "c", "text": "It raises the pH and strengthens the gluten"},
+        {"id": "d", "text": "It lowers the pH and slows down spreading"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "In one sentence, what does a leavener do to the air pockets that creaming made in the dough?"
+    }
+  ]
+}

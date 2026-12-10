@@ -1,0 +1,30 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Every call resends the whole context. Call 1 = 1,200; call 2 = 2,000; call 3 = 2,800; call 4 = 3,600; call 5 = 4,400; total 14,000. Option b forgets the additions; option a counts each piece once; option d adds a flat 800 to every call (5 x 1,200 + 5 x 800 = 10,000) instead of letting the additions pile up."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "A new chat starts with a fresh context, and the model's weights do not change between chats, so Monday exists only if the program saves a note and loads it. Option a blames window overflow, but a new chat is nearly empty; option c and d invent training or weight storage."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Finished results are resent and paid for on every call and add noise (context rot), so clearing or summarizing them cuts cost and helps recall. A bigger window (a) only raises the limit; saving everything (b) does not shrink what is sent; repeating the question (d) does not remove the bulk."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Retrieval puts only the relevant chunks in context, so each call carries a few thousand tokens instead of 300,000 (and it would be resent on every call). Option a is the costly one; b is out of scope and not how this is done; d pushes the work onto the student and does not answer from the manuals reliably."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "The model sees only what is in its context. The search is a tool run by the program, and its result is added to the context for the model to read. Options a and b give the model direct access to the manuals; option d gives the window an active role it does not have."
+    }
+  ]
+}

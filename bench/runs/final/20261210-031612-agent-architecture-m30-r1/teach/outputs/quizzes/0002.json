@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A run makes 4 model calls. The system prompt and tool descriptions are 1,000 tokens and the question is 100. Each of the first 3 calls ends in a 50-token tool request, answered by a 400-token tool result that is added to the context. How many input tokens are sent across the 4 calls in total?",
+      "options": [
+        {"id": "a", "text": "2,450 tokens, the size of the last call's input"},
+        {"id": "b", "text": "7,100 tokens, the sum of every call's input"},
+        {"id": "c", "text": "4,400 tokens, four calls at the same 1,100"},
+        {"id": "d", "text": "9,550 tokens, every call plus the last again"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells the assistant she prefers instructions in Spanish. On Friday she starts a new chat. What must your program do for the assistant to follow that preference on Friday?",
+      "options": [
+        {"id": "a", "text": "Nothing, because the model remembers her from Monday's chat"},
+        {"id": "b", "text": "Switch to a larger model with a much longer context window"},
+        {"id": "c", "text": "Retrain the model on Monday's transcript before Friday's chat"},
+        {"id": "d", "text": "Save a short note on Monday and load it into Friday's context"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant must answer from a 150-page manual set, and each student asks about one machine at a time. Which design keeps the cost per request lowest while still answering from the manuals?",
+      "options": [
+        {"id": "a", "text": "A search tool that returns only the best-matching section"},
+        {"id": "b", "text": "All 150 pages pasted into the system prompt on every call"},
+        {"id": "c", "text": "Only the table of contents, with no manual text at all"},
+        {"id": "d", "text": "No manuals, relying on what the model learned in training"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate says: \"Our model's context window is huge, so we can leave every tool result in the context for the whole run and skip trimming.\" What is the best reply?",
+      "options": [
+        {"id": "a", "text": "Agreed, because a model uses every token in its window equally well"},
+        {"id": "b", "text": "Agreed, because input tokens are free once the window is paid for"},
+        {"id": "c", "text": "No, because each call pays for every token and recall can degrade"},
+        {"id": "d", "text": "No, because tokens past half the window are ignored entirely"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which of these describes just-in-time retrieval in an agent?",
+      "options": [
+        {"id": "a", "text": "Loading every possibly relevant document into the window before the model starts"},
+        {"id": "b", "text": "Summarizing the conversation when the window is close to its limit"},
+        {"id": "c", "text": "Keeping lightweight pointers and loading the data with tools when needed"},
+        {"id": "d", "text": "Writing the model's notes to a file that the next session reads"}
+      ]
+    }
+  ]
+}

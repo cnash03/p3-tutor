@@ -1,0 +1,151 @@
+{
+  "duration_api_ms": 22593,
+  "stop_reason": "end_turn",
+  "session_id": "2ed62074-11ba-4653-9d0d-1849addeaa61",
+  "total_cost_usd": 0.12190170000000002,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 19768,
+    "cache_read_input_tokens": 118849,
+    "output_tokens": 1888,
+    "output_tokens_details": {
+      "thinking_tokens": 177
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19768,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 775,
+        "cache_read_input_tokens": 29954,
+        "cache_creation_input_tokens": 450,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 450
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1888,
+      "cacheReadInputTokens": 118849,
+      "cacheCreationInputTokens": 19768,
+      "webSearchRequests": 0,
+      "costUSD": 0.10986090000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 177,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19768,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 15123,
+      "outputTokens": 1057,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0120408,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 486,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture a cookie dough as a tangle of springy rubber bands. Gluten is that tangle. It forms when two flour proteins meet water: **glutenin** (long chains that link into a stretchy network) and **gliadin** (smaller proteins that make the network flow). **Disulfide bonds** are sulfur-to-sulfur links that tie chains together, and they hold the network's shape.\n\nHere is what heat does, as far as I could confirm:\n\n1. **Unfolding.** Around 55–65 °C the proteins start to change shape, and by about 80 °C they are fully **denatured**, meaning unfolded from their original shapes. One temperature-ramp study reported this.\n2. **New cross-links.** The unfolded proteins expose sulfur groups, and these form new disulfide bonds between glutenin chains and between gliadin and glutenin. Hotter, longer baking gave more of these bonds.\n3. **Setting.** The network goes from soft and stretchy to firm, and that firmness is part of why baked goods keep their shape.\n\nTwo caveats. I found no single source covering the whole baking sequence, so this combines studies on dough, bread and pasta. One 2021 study also found that heating didn't change the gluten's large-scale structure much. Treat the detail as \"likely,\" not settled.\n\nFor your cookies, this matters less than it would for bread. Cookie dough has little water and is mixed gently, so it makes little gluten, and the creaming you've already learned (fat coating the flour) limits it further. Overmixing the flour in, or using a lot of flour, gives a tougher, breadier cookie.\n\nSources: [Ooms & Delcour, gluten network formation (KU Leuven)](https://lirias.kuleuven.be/bitstream/123456789/644860/2/Ooms%26Delcour_Impacting%20gluten%20network%20formation_COFS_2018_POSTPRINT.pdf), [baking time and temperature on gluten structure](https://agris.fao.org/search/en/records/65df000063b8185d9caa3bbb).\n\nQuick check: if a cookie recipe says \"mix until just combined\" after adding flour, what do you think it's trying to avoid? I can also write a short lesson on flour and gluten in cookies. Baking soda vs. baking powder is next on your mission, though, so tell me which you'd like first.",
+  "ttft_ms": 1298,
+  "type": "result",
+  "duration_ms": 22835,
+  "uuid": "3fabdd19-a384-4bf5-b451-1b1fb4c9f052",
+  "ttft_stream_ms": 890,
+  "time_to_request_ms": 162,
+  "first_content_frame_ms": 890,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1888,
+      "cacheReadInputTokens": 118849,
+      "cacheCreationInputTokens": 19768,
+      "webSearchRequests": 0,
+      "costUSD": 0.10986090000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 177,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19768,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 15123,
+      "outputTokens": 1057,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0120408,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 486,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

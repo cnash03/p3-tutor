@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: an agent is defined by its structure, a loop of choose an action, run it, feed the result back. A longer prompt or bigger model only changes what a single call can do. That loop is what q2 to q4 build on."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'a', as if the model opens the booking system itself. The model only writes text, so it cannot reach anything outside itself. Rule: the model outputs a request (tool name plus arguments, here check_calendar with laser cutter and tomorrow's date); the program runs the tool. Reread the agent loop section: 'the action is carried out' is the program's job."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the agent repeats the same failing edit, so more steps or more context add nothing. A step limit is a stopping condition that ends the loop and reports back. A bigger window or 'try harder' prompt cannot stop a loop."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, saying the model 'runs the 3 tools itself'. That is the same slip as q2: the program runs tools, not the model. Rule: each model call ends in one tool request or the final answer. Count: check_calendar (1), search_manuals (2), check_training_record (3), final answer (4). So 3 + 1 = 4 calls; the three tool runs are not model calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "'It sends it back to the model' is the right what. The why is missing. The program adds the result to the model's next input and calls it again, because the model cannot see the result otherwise. With it, the model can pick its next step or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Right: the model gets 'a list of the tools, each with a name and a little description' and picks the one that fits. But 'it remembers on its own... in earlier sessions' is wrong. The model keeps nothing between sessions; each call sees only the text the program sends it. Memory across visits has to be built deliberately, which is the next topic."
+    }
+  ],
+  "summary": "You have the loop's shape (q1), the stopping safeguard (q3) and how tool descriptions guide choice (q6). The pattern: in q2 and q4 you had the model running tools itself (M4). The program runs them, and the model only writes requests. Next, redo q4's trace by hand, labelling each step 'model' or 'program'. Practice: a model asks for lookup_price(item), the program gets 5 dollars. Who runs lookup_price? (a) the model, (b) the program, (c) the user, (d) the tool description."
+}

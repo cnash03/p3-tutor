@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 22818,
+  "stop_reason": "end_turn",
+  "session_id": "2f3060a2-d365-45a1-b652-598e6eb231db",
+  "total_cost_usd": 0.1617451,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 28920,
+    "cache_read_input_tokens": 102191,
+    "output_tokens": 3583,
+    "output_tokens_details": {
+      "thinking_tokens": 95
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28920,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 439,
+        "cache_read_input_tokens": 37147,
+        "cache_creation_input_tokens": 2409,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2409
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3583,
+      "cacheReadInputTokens": 102191,
+      "cacheCreationInputTokens": 28920,
+      "webSearchRequests": 0,
+      "costUSD": 0.1617451,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 95,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28920,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded quiz 0001 and wrote the grades to `grades/0001-s1.json`.\n\n- **q1: correct.** Sugar crystals cut the air pockets into the butter. Baking soda and steam only inflate bubbles that are already there.\n- **q2: wrong.** You said 80°F, \"really soft\". Butter for creaming should be about 65°F. At that temperature it dents under a finger but is still solid. At 80°F it turns greasy and can't hold air, so the cookie spreads more and loses lift.\n- **q3: partial.** \"Longer creaming puts in more air, so more rise and a cakier cookie\" is right. Two parts are missing:\n  - Less creaming traps fewer bubbles, so the cookie is denser and chewier.\n  - Leaveners only inflate bubbles that creaming already made. That is why the amount of air matters.\n\nNone of the three responses showed a misconception from the workspace's list, so each item's `misconception` is `null`.\n\nI also added `learning-records/0002-creaming-butter-temperature-and-both-directions.md` and updated `NOTES.md` with what you know and what is still open.\n\n**Next step:** check your butter with a finger press. It should dent without squishing through. Then we move on to baking soda versus baking powder, which builds on the point that leaveners only inflate existing bubbles.",
+  "ttft_ms": 1408,
+  "type": "result",
+  "duration_ms": 23074,
+  "uuid": "84fad47a-e6f6-4ff8-a5f2-fd99a4bbb2e2",
+  "ttft_stream_ms": 987,
+  "time_to_request_ms": 184,
+  "first_content_frame_ms": 987,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3583,
+      "cacheReadInputTokens": 102191,
+      "cacheCreationInputTokens": 28920,
+      "webSearchRequests": 0,
+      "costUSD": 0.1617451,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 95,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28920,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

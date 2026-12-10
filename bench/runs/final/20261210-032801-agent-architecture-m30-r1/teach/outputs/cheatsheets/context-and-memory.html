@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory in an agent</title>
+<style>
+  body { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Charter, Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+  h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #e4dfd4; vertical-align: top; }
+  code { background: #f3efe6; padding: 0.1em 0.3em; border-radius: 4px; }
+  @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } code { background: #23211e; } }
+</style>
+</head>
+<body>
+<h1>Context and memory: one-page reference</h1>
+<p>From <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>. All token numbers in the lesson are assumed examples.</p>
+
+<h2>Terms</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Token</td><td>The unit a model reads and writes; sizes, limits and prices are counted in tokens.</td></tr>
+<tr><td>Context window</td><td>All the text the model can look at on one call, including system prompt, tool definitions, messages, tool results and its own output.</td></tr>
+<tr><td>Context rot</td><td>Recall gets worse as the context fills, so more is not automatically better.</td></tr>
+<tr><td>Memory</td><td>Information the program stores outside the context and puts back into a later context.</td></tr>
+<tr><td>Retrieval</td><td>Finding the few chunks that matter and putting only those in the context.</td></tr>
+</table>
+
+<h2>Cost rule</h2>
+<p>Every call resends the whole context. Call n input = everything kept so far. Total input = the sum over calls, not the size of the last call.<br>
+Example: 1,130 + 1,470 + 4,010 + 4,150 = 10,760 tokens.</p>
+
+<h2>Where does each piece of information go?</h2>
+<table>
+<tr><th>Question</th><th>Bucket</th></tr>
+<tr><td>Needed on every call?</td><td>System prompt or tool definitions (paid every call)</td></tr>
+<tr><td>Big, needed sometimes?</td><td>Retrieve with a tool (<code>search_manuals</code>), up front or just in time</td></tr>
+<tr><td>Needed next visit, held by no other system?</td><td>Save a short note; load it next session</td></tr>
+<tr><td>Held by a real record system?</td><td>Read it with a tool; do not copy it</td></tr>
+<tr><td>Finished with, and the context is large?</td><td>Clear old tool results or compact (summarize and restart)</td></tr>
+</table>
+<p>Source: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>.</p>
+</body>
+</html>

@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Control flow is the choice of which step runs next. A receipt app always calls the model to read the total, then code checks if it is over $500 and, if so, calls the model to draft a note. What is it?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model is called more than once per receipt"},
+        {"id": "b", "text": "A workflow, because the code decides each step and the branch"},
+        {"id": "c", "text": "An agent, because the path depends on what the model returned"},
+        {"id": "d", "text": "A workflow, because it is simple and agents are for harder tasks"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A support assistant has the tools lookup_order, issue_refund and send_email, and a loop that runs tools. After lookup_order shows a late delivery, what picks the next tool?",
+      "options": [
+        {"id": "a", "text": "The order in which the tools are listed in the program"},
+        {"id": "b", "text": "A rule the developers wrote for late deliveries"},
+        {"id": "c", "text": "The model, from the lookup result and its goal"},
+        {"id": "d", "text": "The user, who approves each step before it runs"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace job always lists tomorrow's bookings, has a model write a reminder for each, then emails them. For low cost and predictable behavior, which design is better?",
+      "options": [
+        {"id": "a", "text": "An agent, so it can adapt if the process changes later"},
+        {"id": "b", "text": "A workflow, because model calls need an agent loop to run"},
+        {"id": "c", "text": "An agent, because sending emails is a tool and needs an agent"},
+        {"id": "d", "text": "A workflow, because the steps and order are known upfront"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which task most needs the model to choose its own next step, so that an agent beats a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Finding why a server crashed, where the next log to open is unknown"},
+        {"id": "b", "text": "Sorting each incoming email into one of three queues by its topic"},
+        {"id": "c", "text": "Summarizing each uploaded report, translating it and emailing the result"},
+        {"id": "d", "text": "Converting every uploaded CSV file to JSON and posting it to an address"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student-question pipeline has three stages: clean up the question, find the manual pages (the searches needed differ widely per question), format the answer. With a small budget, which design is best?",
+      "options": [
+        {"id": "a", "text": "One agent that decides every stage, since it can handle all of them"},
+        {"id": "b", "text": "A fixed workflow that hard-codes the page search with many if-branches"},
+        {"id": "c", "text": "A fixed workflow whose page-search step is itself an agent loop"},
+        {"id": "d", "text": "A fixed workflow made only of plain code, with no model calls at all"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your code runs search_manuals, then a model summary, then check_calendar, always in that order. Which change would turn this into an agent?",
+      "options": [
+        {"id": "a", "text": "Adding a fourth tool, such as book_machine, at the end of the sequence"},
+        {"id": "b", "text": "Moving the choice of each next step from your code to the model"},
+        {"id": "c", "text": "Swapping in a larger model for the summary step in the sequence"},
+        {"id": "d", "text": "Adding an if-statement that skips check_calendar when nothing was found"}
+      ]
+    }
+  ]
+}
